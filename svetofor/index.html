@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Светофор рисков недвижимости — проверьте квартиру перед покупкой</title>
+  <meta name="description" content="Экспресс-оценка юридических рисков при покупке квартиры на вторичном рынке: 12 вопросов о продавце, истории объекта и расчётах. Зелёный, жёлтый или красный сигнал и чек-лист документов.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://uristsokolov.ru/svetofor/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/styles.css" as="style">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#183c45">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Светофор рисков недвижимости — проверьте квартиру перед покупкой">
+  <meta property="og:description" content="12 вопросов по документам и продавцу. Алгоритм покажет уровень риска и список документов, которые стоит запросить до сделки.">
+  <meta property="og:url" content="https://uristsokolov.ru/svetofor/">
+  <meta property="og:image" content="https://uristsokolov.ru/assets/social-preview.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      important: "#svetofor-root",
+      corePlugins: { preflight: false, container: false }
+    };
+  </script>
+  <style>
+    #svetofor-root { background: #f1f5f9; }
+    #svetofor-root button {
+      font-family: inherit;
+      font-size: 100%;
+      line-height: inherit;
+      margin: 0;
+      background-image: none;
+      border: 0;
+      cursor: pointer;
+    }
+    #svetofor-root h1,
+    #svetofor-root h2,
+    #svetofor-root h3 {
+      max-width: none;
+      letter-spacing: normal;
+      text-transform: none;
+      margin-top: 0;
+    }
+    .svetofor-note {
+      width: min(100% - 32px, 48rem);
+      margin: 4px auto 56px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .svetofor-note a { color: var(--brand); font-weight: 800; }
+    @media print {
+      .site-header,
+      .site-footer,
+      .skip-link { display: none !important; }
+      body, #svetofor-root { background: #fff !important; }
+      #svetofor-root, #svetofor-root * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #svetofor-root .flex.flex-col.sm\:flex-row { display: none !important; }
+      .svetofor-note { margin-bottom: 0; }
+      @page { margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="На главную">
+        <span class="brand__mark">ЮС</span>
+        <span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Основная навигация" data-nav>
+        <a href="/#services">Услуги</a>
+        <a href="/#process">Как работаю</a>
+        <a href="/#about">Обо мне</a>
+        <a href="/#prices">Цены</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/svetofor/" aria-current="page">Светофор</a>
+        <a href="/#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="text-link" href="/#contacts" data-goal="click_telegram">Telegram</a>
+        <a class="btn btn--small" href="/#consultation">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="svetofor-root">
+      <div id="app" class="max-w-3xl mx-auto p-4 md:p-8"></div>
+    </div>
+    <p class="svetofor-note">Экспресс-оценка носит справочный характер и не заменяет изучение документов юристом. Если сигнал жёлтый или красный — <a href="/#consultation">запишитесь на консультацию</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand brand--footer" href="/"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
+        <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
+      </div>
+      <nav aria-label="Дополнительная навигация">
+        <a href="/#services">Услуги</a>
+        <a href="/#prices">Цены</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/svetofor/" aria-current="page">Светофор рисков</a>
+        <a href="/privacy/">Политика персональных данных</a>
+      </nav>
+      <div class="footer__legal">
+        <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>
+        <p>Кострома · консультации онлайн по России</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const scrollTool = () => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      };
+      ["startQuiz", "selectOption", "prevQuestion", "resetQuiz"].forEach((name) => {
+        const fn = window[name];
+        if (typeof fn !== "function") return;
+        window[name] = function () {
+          const result = fn.apply(this, arguments);
+          scrollTool();
+          return result;
+        };
+      });
+    });
+  </script>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        category: "История объекта",
+        title: "Основание права собственности",
+        hint: "Безвозмездные сделки (дарение, наследство) и недавние переходы права несут повышенный риск оспаривания третьими лицами или кредиторами.",
+        options: [
+          { text: "ДКП или ДДУ более 3 лет назад", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Покупка или дарение от близкого родственника менее 3 лет назад", score: 1, isRedFlag: false, lawRef: "ст. 170 ГК РФ", rec: "Запросить документы по предыдущему переходу права и подтверждение реальности расчетов." },
+          { text: "Свежее наследство или дарение от постороннего менее 3 лет назад", score: 3, isRedFlag: true, lawRef: "ст. 1155 ГК РФ", rec: "Проверить всех потенциальных наследников и обязательную долю, оформить титульное страхование." }
+        ]
+      },
+      {
+        id: 2,
+        category: "История объекта",
+        title: "Приватизация и отказники",
+        hint: "Лица, отказавшиеся от участия в приватизации, сохраняют бессрочное право пользования квартирой даже при смене собственника.",
+        options: [
+          { text: "Не приватизировалась либо все прописанные участвовали в приватизации", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Отказники от приватизации уже выписаны и имеют другое жилье", score: 1, isRedFlag: false, lawRef: "ст. 19 ФЗ № 189-ФЗ", rec: "Запросить архивную выписку из домовой книги и подтверждение прописки отказника по новому адресу." },
+          { text: "В квартире прописан человек, отказавшийся от приватизации", score: 3, isRedFlag: true, lawRef: "ст. 19 ФЗ № 189-ФЗ", rec: "КРИТИЧНО: жилец имеет бессрочное право пользования. Требовать его выписки и нотариального обязательства ДО сделки." }
+        ]
+      },
+      {
+        id: 3,
+        category: "Обременения и дети",
+        title: "Материнский капитал продавца",
+        hint: "Если маткапитал использовался, но доли детям не выделены, сделка может быть признана недействительной по иску прокуратуры или СФР.",
+        options: [
+          { text: "Маткапитал не использовался (есть справка СФР) или доли детям уже выделены", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Есть дети после 2007 г.р., продавец устно говорит, что маткапитал не тратил", score: 1, isRedFlag: false, lawRef: "ФЗ № 256-ФЗ", rec: "Запросить справку из СФР (Госуслуги) об остатке маткапитала и справку банка о погашении ипотеки без маткапитала." },
+          { text: "Маткапитал использовался, но доли детям НЕ выделены", score: 3, isRedFlag: true, lawRef: "ст. 10 ФЗ № 256-ФЗ", rec: "КРИТИЧНО: сделка оспорима СФР и прокуратурой. Требовать выделения долей детям и приказа опеки ДО сделки." }
+        ]
+      },
+      {
+        id: 4,
+        category: "Продавец",
+        title: "Продажа по доверенности",
+        hint: "Сделки по доверенности часто используются при мошеннических схемах, либо доверенность может быть отменена к моменту подписания ДКП.",
+        options: [
+          { text: "Собственник подписывает договор лично", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Доверенность только на сбор справок, на сделке собственник лично", score: 1, isRedFlag: false, lawRef: "ст. 185 ГК РФ", rec: "Проверить доверенность в реестре ФНП (reestr-dover.ru)." },
+          { text: "ДКП подписывает и деньги получает представитель по доверенности", score: 3, isRedFlag: true, lawRef: "ст. 188 ГК РФ", rec: "КРИТИЧНО: риск отзыва доверенности или мошенничества. Требовать личного участия или видеосвязи с собственником и перевода денег ТОЛЬКО на личный счет собственника." }
+        ]
+      },
+      {
+        id: 5,
+        category: "Продавец",
+        title: "Банкротство и долги продавца",
+        hint: "Если продавец обанкротится в течение 3 лет после сделки, квартиру могут изъять в конкурсную массу для погашения долгов перед кредиторами.",
+        options: [
+          { text: "Долгов в ФССП, судов в КАД Арбитр и записей в ЕФРСБ нет", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Мелкие долги в ФССП (штрафы, ЖКХ до 50 тыс. руб.)", score: 1, isRedFlag: false, lawRef: "ФЗ № 229-ФЗ", rec: "Потребовать квитанции о полном погашении долгов в ФССП до подписания ДКП." },
+          { text: "Долги свыше 300 тыс. руб., просрочки по кредитам или процедура банкротства", score: 3, isRedFlag: true, lawRef: "ст. 61.2 ФЗ № 127-ФЗ", rec: "КРИТИЧНО: сделка будет оспорена финансовым управляющим в процедуре банкротства. Отказаться от покупки." }
+        ]
+      },
+      {
+        id: 6,
+        category: "Расчеты",
+        title: "Цена в договоре (Занижение)",
+        hint: "Указание неполной стоимости в ДКП лишает покупателя защиты добросовестного приобретателя и ведет к потере денег при развороте сделки.",
+        options: [
+          { text: "В ДКП указывается полная рыночная стоимость", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Дисконт более 20% от рынка за «срочность»", score: 3, isRedFlag: true, lawRef: "ст. 61.2 ФЗ № 127-ФЗ", rec: "КРИТИЧНО: цена ниже рынка лишает покупателя статуса добросовестного приобретателя при банкротстве продавца." },
+          { text: "Занижение цены в ДКП для ухода от налога с распиской на разницу", score: 3, isRedFlag: true, lawRef: "ст. 170 ГК РФ", rec: "КРИТИЧНО: при реституции суд вернет только сумму из ДКП. Требовать указания полной стоимости в договоре." }
+        ]
+      },
+      {
+        id: 7,
+        category: "Продавец",
+        title: "Согласие супруга (бывшего супруга)",
+        hint: "Имущество, купленное в браке, является совместной собственностью, даже если оформлено на одного из супругов.",
+        options: [
+          { text: "Объект добрачный / безвозмездный ИЛИ есть нотариальное согласие супруга", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Штампа о браке нет, но на дату покупки продавец мог быть в браке", score: 1, isRedFlag: false, lawRef: "ст. 35 СК РФ", rec: "Запросить справку ЗАГС (форма № 15) об отсутствии зарегистрированного брака на дату покупки квартиры." },
+          { text: "Продавец в разводе менее 3 лет, раздел имущества не оформлен", score: 3, isRedFlag: true, lawRef: "ст. 34, 35 СК РФ", rec: "КРИТИЧНО: риск иска о разделе имущества. Требовать нотариальное согласие бывшего супруга или соглашение о разделе." }
+        ]
+      },
+      {
+        id: 8,
+        category: "Продавец",
+        title: "Возраст и адекватность продавца",
+        hint: "Сделки с пожилыми людьми или лицами под воздействием мошенников нередко оспариваются по статьям о пороке воли (ст. 177, 178 ГК РФ).",
+        options: [
+          { text: "Продавец трудоспособного возраста, на учете в ПНД/НД не состоит", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Продавец старше 65 лет", score: 1, isRedFlag: false, lawRef: "ст. 177 ГК РФ", rec: "Запросить справки из ПНД и НД с освидетельствованием в день сделки и провести нотариальную сделку с видеофиксацией." },
+          { text: "Продавец спешит, путается в причинах продажи, продает единственное жилье без покупки взамен", score: 3, isRedFlag: true, lawRef: "ст. 177, 178 ГК РФ", rec: "КРИТИЧНО: признаки продажи под влиянием телефонных мошенников. Высокий риск признания сделки недействительной." }
+        ]
+      },
+      {
+        id: 9,
+        category: "История объекта",
+        title: "Частота переходов права",
+        hint: "Цепочка быстрых перепродаж за короткий срок часто используется для создания видимости «добросовестного приобретателя» у проблемного объекта.",
+        options: [
+          { text: "В собственности более 3–5 лет", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "2 перехода права за последние 2 года", score: 1, isRedFlag: false, lawRef: "ст. 8.1 ГК РФ", rec: "Заказать выписку ЕГРН о переходе прав и проверить документы об оплате по предыдущему ДКП." },
+          { text: "3 и более перепродаж за последний год или покупка с торгов", score: 3, isRedFlag: true, lawRef: "ст. 302 ГК РФ", rec: "КРИТИЧНО: признак технического отмывания проблемного титула. Нужен судебный аудит всей цепочки собственников." }
+        ]
+      },
+      {
+        id: 10,
+        category: "Расчеты",
+        title: "Способ расчетов по сделке",
+        hint: "Безопасный способ расчетов гарантирует, что продавец получит деньги только после успешной государственной регистрации перехода права в ЕГРН.",
+        options: [
+          { text: "Безналичный аккредитив или СБР с раскрытием после регистрации в ЕГРН", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Банковская ячейка с доступом по зарегистрированному ДКП", score: 1, isRedFlag: false, lawRef: "ст. 861 ГК РФ", rec: "Заменить ячейку на безналичный аккредитив для неоспоримого подтверждения оплаты в суде." },
+          { text: "Передача денег до регистрации перехода права или на счет третьего лица", score: 3, isRedFlag: true, lawRef: "ст. 486 ГК РФ", rec: "КРИТИЧНО: риск потери денег при приостановке регистрации. Расчеты только через аккредитив на счет собственника." }
+        ]
+      },
+      {
+        id: 11,
+        category: "Обременения и дети",
+        title: "Прописанные лица на момент сделки",
+        hint: "Выписка зарегистрированных третьих лиц или несовершеннолетних детей после сделки через суд может занять от полугода и более.",
+        options: [
+          { text: "Никто не прописан (справка МВД / адресная справка чистая)", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Прописан только сам собственник, обязуется выписаться после сделки", score: 1, isRedFlag: false, lawRef: "ст. 292 ГК РФ", rec: "Удержать часть денег на отдельном аккредитиве под условие предоставления адресной справки о выписке." },
+          { text: "Прописаны несовершеннолетние дети или третьи лица, до сделки не выписываются", score: 3, isRedFlag: true, lawRef: "ст. 292 ГК РФ", rec: "КРИТИЧНО: требовать выписки всех зарегистрированных лиц (особенно детей) по новому адресу ДО подписания ДКП." }
+        ]
+      },
+      {
+        id: 12,
+        category: "Обременения и дети",
+        title: "Перепланировка и долги по ЖКХ",
+        hint: "Обязанность узаконить перепланировку или вернуть квартиру в исходное состояние ложится на нового собственника, как и долги за капремонт.",
+        options: [
+          { text: "Перепланировок нет, справки об отсутствии долгов по ЖКХ и капремонту получены", score: 0, isRedFlag: false, lawRef: "", rec: "" },
+          { text: "Косметическая перепланировка ненесущих перегородок без переноса мокрых зон", score: 1, isRedFlag: false, lawRef: "ст. 29 ЖК РФ", rec: "Проверить возможность узаконивания по эскизу и потребовать скидку на стоимость оформления." },
+          { text: "Снос несущих стен, перенос мокрых зон над жилыми комнатами или объединение газифицированной кухни с комнатой", score: 3, isRedFlag: true, lawRef: "ст. 29 ЖК РФ", rec: "КРИТИЧНО: неузакониваемая перепланировка. Риск предписания Жилинспекции и принудительной продажи квартиры с торгов." }
+        ]
+      }
+    ];
+
+    const state = {
+      screen: 'welcome',
+      currentIndex: 0,
+      answers: new Array(12).fill(null),
+      checkedDocs: {}
+    };
+
+    function calculateResult() {
+      let totalScore = 0;
+      let redFlagsCount = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const answerIndex = state.answers[i];
+        if (answerIndex !== null) {
+          const opt = QUESTIONS[i].options[answerIndex];
+          totalScore += opt.score;
+          if (opt.isRedFlag === true) { redFlagsCount++; }
+        }
+      }
+      let status = 'GREEN';
+      if (redFlagsCount > 0 || totalScore >= 7) {
+        status = 'RED';
+      } else if (redFlagsCount === 0 && totalScore >= 2 && totalScore <= 6) {
+        status = 'YELLOW';
+      }
+      return { totalScore, redFlagsCount, status };
+    }
+
+    function startQuiz() { state.screen = 'quiz'; state.currentIndex = 0; renderQuiz(); }
+
+    function selectOption(optIndex) {
+      state.answers[state.currentIndex] = optIndex;
+      if (state.currentIndex < QUESTIONS.length - 1) { state.currentIndex++; renderQuiz(); }
+      else { state.screen = 'result'; renderResult(); }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) { state.currentIndex--; renderQuiz(); }
+      else { state.screen = 'welcome'; renderWelcome(); }
+    }
+
+    function toggleDoc(docKey) { state.checkedDocs[docKey] = !state.checkedDocs[docKey]; renderResult(); }
+
+    function resetQuiz() {
+      state.screen = 'welcome'; state.currentIndex = 0;
+      state.answers = new Array(12).fill(null); state.checkedDocs = {};
+      renderWelcome();
+    }
+
+    function renderWelcome() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-10 border border-slate-200">
+          <div class="flex items-center justify-between mb-6">
+            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Due Diligence РФ</span>
+            <span class="text-slate-400 text-sm font-medium">12 параметров проверки</span>
+          </div>
+          <h1 class="text-2xl md:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">Светофор рисков недвижимости</h1>
+          <p class="text-slate-600 text-base md:text-lg mb-8 leading-relaxed">
+            Интерактивная система экспресс-оценки юридических рисков при покупке квартиры на вторичном рынке РФ. Ответьте на 12 вопросов по документам и продавцу, чтобы выявить скрытые стоп-факторы и сформировать чек-лист документов.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+              <div class="flex items-center gap-2 font-bold text-emerald-900 mb-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>Зеленый (0–1 балл)</div>
+              <p class="text-xs text-emerald-700">Низкий базовый риск. Стандартный пакет документов для выхода на сделку.</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl">
+              <div class="flex items-center gap-2 font-bold text-amber-900 mb-1"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>Желтый (2–6 баллов)</div>
+              <p class="text-xs text-amber-800">Умеренный риск. Требуются дополнительные справки и юридическая подстраховка.</p>
+            </div>
+            <div class="bg-red-50 border border-red-200 p-4 rounded-xl">
+              <div class="flex items-center gap-2 font-bold text-red-900 mb-1"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>Красный (7+ или флаг)</div>
+              <p class="text-xs text-red-700">Высокий риск потери титула или денег. Сделку в текущем виде проводить опасно.</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 mb-8">
+            <h2 class="font-bold text-slate-800 mb-3 text-sm uppercase tracking-wider">📄 Что проверяет алгоритм (12 пунктов):</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+              <div>✅ 1. Основание права собственности</div>
+              <div>✅ 2. Приватизация и отказники</div>
+              <div>✅ 3. Материнский капитал продавца</div>
+              <div>✅ 4. Продажа по доверенности</div>
+              <div>✅ 5. Банкротство и долги продавца</div>
+              <div>✅ 6. Цена в договоре (занижение)</div>
+              <div>✅ 7. Согласие супруга (бывшего супруга)</div>
+              <div>✅ 8. Возраст и адекватность продавца</div>
+              <div>✅ 9. Частота переходов права</div>
+              <div>✅ 10. Способ расчетов по сделке</div>
+              <div>✅ 11. Прописанные лица на момент сделки</div>
+              <div>✅ 12. Перепланировка и долги по ЖКХ</div>
+            </div>
+          </div>
+          <button onclick="startQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition duration-150 text-base md:text-lg">Начать проверку квартиры</button>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const app = document.getElementById('app');
+      const q = QUESTIONS[state.currentIndex];
+      const progressPercent = Math.round(((state.currentIndex + 1) / QUESTIONS.length) * 100);
+      const selectedAnswer = state.answers[state.currentIndex];
+      let optionsHtml = '';
+      for (let i = 0; i < q.options.length; i++) {
+        const opt = q.options[i];
+        const isSelected = selectedAnswer === i;
+        const borderClass = isSelected
+          ? 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-600/20'
+          : 'border-slate-200 hover:border-indigo-400 hover:bg-slate-50';
+        optionsHtml += `
+          <button onclick="selectOption(${i})" class="w-full text-left p-4 md:p-5 rounded-xl border ${borderClass} transition duration-150 flex items-start gap-4 group">
+            <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 transition">${i + 1}</span>
+            <span class="text-slate-800 font-medium text-sm md:text-base leading-snug">${opt.text}</span>
+          </button>
+        `;
+      }
+      app.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-10 border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">${q.category}</span>
+            <span class="text-sm font-bold text-slate-600">Вопрос ${state.currentIndex + 1} из ${QUESTIONS.length}</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-6">
+            <div class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: ${progressPercent}%"></div>
+          </div>
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-4">${q.id}. ${q.title}</h2>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 text-sm text-amber-900 leading-relaxed">
+            <span class="font-bold">⚠️ Почему это важно:</span> ${q.hint}
+          </div>
+          <div class="space-y-3 mb-8">${optionsHtml}</div>
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">← Назад</button>
+            <span class="text-xs text-slate-400">Выберите вариант ответа для перехода далее</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResult() {
+      const app = document.getElementById('app');
+      const result = calculateResult();
+      const redCircleClass = result.status === 'RED' ? 'bg-red-500 shadow-lg shadow-red-500/60' : 'bg-red-500 opacity-20';
+      const yellowCircleClass = result.status === 'YELLOW' ? 'bg-amber-400 shadow-lg shadow-amber-400/60' : 'bg-amber-400 opacity-20';
+      const greenCircleClass = result.status === 'GREEN' ? 'bg-emerald-500 shadow-lg shadow-emerald-500/60' : 'bg-emerald-500 opacity-20';
+
+      let verdictTitle = '';
+      let verdictDescription = '';
+      let verdictBoxClass = '';
+      if (result.status === 'RED') {
+        verdictTitle = '🚨 Высокий риск — сделку проводить опасно';
+        verdictDescription = 'Обнаружены критические стоп-факторы или высокая концентрация рисков. Выход на сделку в текущих условиях грозит оспариванием договора и потерей квартиры или денежных средств.';
+        verdictBoxClass = 'bg-red-50 border-red-300 text-red-900';
+      } else if (result.status === 'YELLOW') {
+        verdictTitle = '⚠️ Умеренный риск — нужны доп. документы';
+        verdictDescription = 'Критических стоп-факторов не обнаружено, однако есть юридические риски, которые необходимо закрыть документально до подписания договора купли-продажи.';
+        verdictBoxClass = 'bg-amber-50 border-amber-300 text-amber-900';
+      } else {
+        verdictTitle = '✅ Низкий базовый риск';
+        verdictDescription = 'По ключевым параметрам опасных триггеров не выявлено. Обязательно проверьте подлинность базовых правоустанавливающих документов и выписку ЕГРН перед сделкой.';
+        verdictBoxClass = 'bg-emerald-50 border-emerald-300 text-emerald-900';
+      }
+
+      let risksHtml = '';
+      let checklistHtml = '';
+      let riskyItemsCount = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ansIndex = state.answers[i];
+        if (ansIndex !== null) {
+          const opt = q.options[ansIndex];
+          if (opt.score > 0) {
+            riskyItemsCount++;
+            const badgeHtml = opt.isRedFlag
+              ? '<span class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-md uppercase">🚨 КРИТИЧЕСКИЙ РИСК</span>'
+              : '<span class="bg-amber-400 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-md uppercase">⚠️ ВНИМАНИЕ</span>';
+            const cardBorder = opt.isRedFlag ? 'border-red-300 bg-red-50/40' : 'border-amber-300 bg-amber-50/40';
+            risksHtml += `
+              <div class="p-4 md:p-5 rounded-xl border ${cardBorder}">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  ${badgeHtml}
+                  <span class="text-xs font-bold text-slate-600 bg-white px-2.5 py-1 rounded border border-slate-200">Норма: ${opt.lawRef}</span>
+                </div>
+                <div class="text-xs text-slate-500 font-semibold uppercase mb-1">${q.category} — ${q.title}</div>
+                <div class="text-sm md:text-base font-bold text-slate-900 mb-2">${opt.text}</div>
+                <div class="text-xs md:text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
+                  <span class="font-bold">Рекомендация:</span> ${opt.rec}
+                </div>
+              </div>
+            `;
+            const docKey = 'doc_' + q.id;
+            const isChecked = !!state.checkedDocs[docKey];
+            const textStrike = isChecked ? 'line-through text-slate-400' : 'text-slate-800';
+            checklistHtml += `
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-indigo-400 transition">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleDoc('${docKey}')" class="mt-1 w-5 h-5 accent-indigo-600 rounded cursor-pointer shrink-0">
+                <div class="text-sm leading-snug ${textStrike}"><span class="font-bold">${q.title}:</span> ${opt.rec}</div>
+              </label>
+            `;
+          }
+        }
+      }
+
+      if (riskyItemsCount === 0) {
+        risksHtml = `
+          <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium">
+            ✅ По всем 12 пунктам выбраны безопасные варианты ответов. Дополнительных факторов риска не зафиксировано.
+          </div>
+        `;
+        checklistHtml = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm">
+            📄 Запросите стандартный пакет для сделки: свежую выписку из ЕГРН об объекте и о переходе прав, правоустанавливающий документ (ДКП/ДДУ), паспорта собственников, адресную справку МВД об отсутствии зарегистрированных лиц и справки об отсутствии задолженностей по ЖКХ и капремонту.
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-10 border border-slate-200 space-y-8">
+          <div class="text-center">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-4">Итоговое заключение «Светофора рисков»</h1>
+            <div class="bg-slate-900 p-4 rounded-2xl flex gap-4 items-center justify-center max-w-xs mx-auto mb-6">
+              <div class="w-12 h-12 rounded-full ${redCircleClass}"></div>
+              <div class="w-12 h-12 rounded-full ${yellowCircleClass}"></div>
+              <div class="w-12 h-12 rounded-full ${greenCircleClass}"></div>
+            </div>
+            <div class="p-5 rounded-2xl border ${verdictBoxClass} text-left">
+              <h2 class="text-lg md:text-xl font-extrabold mb-2">${verdictTitle}</h2>
+              <p class="text-sm md:text-base leading-relaxed mb-4">${verdictDescription}</p>
+              <div class="flex flex-wrap gap-3 text-xs md:text-sm font-bold">
+                <span class="bg-white/80 px-3 py-1.5 rounded-lg border border-black/10">Сумма баллов риска: ${result.totalScore}</span>
+                <span class="bg-white/80 px-3 py-1.5 rounded-lg border border-black/10">Критических триггеров (Red Flags): ${result.redFlagsCount}</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4">🚨 Выявленные риски (${riskyItemsCount})</h3>
+            <div class="space-y-4">${risksHtml}</div>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4">📄 Какие документы запросить у продавца</h3>
+            <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">${checklistHtml}</div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200">
+            <button onclick="resetQuiz()" class="flex-1 py-3.5 px-6 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm md:text-base transition">Пройти заново</button>
+            <button onclick="window.print()" class="flex-1 py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm md:text-base shadow-lg transition">📄 Печать отчета</button>
+          </div>
+        </div>
+      `;
+    }
+
+    renderWelcome();
+  </script>
+</body>
+</html>
