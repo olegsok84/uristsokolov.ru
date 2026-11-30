@@ -89,6 +89,8 @@ p { margin: 0; }
 .hero__note { margin-top: 16px; color: var(--muted); font-size: 15px; }
 .hero-card { background: rgba(255,255,255,.82); border: 1px solid rgba(229,222,211,.9); border-radius: 34px; padding: 16px; box-shadow: var(--shadow); }
 .portrait { background: linear-gradient(145deg, #eef1ee, #d9e0dd); border-radius: 26px; overflow: hidden; }
+.portrait picture { display: block; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 520 / 560; object-fit: cover; object-position: center top; }
 .hero-card__body { padding: 22px 6px 4px; }
 .quote { font-size: var(--text-lg); line-height: 1.35; font-weight: 800; color: var(--brand); }
 .mini-stats { display: grid; gap: 14px; margin: 18px 0 0; }

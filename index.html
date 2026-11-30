@@ -82,8 +82,11 @@
           <p class="hero__note">Не обещаю невозможного. Я изучаю документы, объясняю риски и предлагаю понятные варианты действий.</p>
         </div>
         <aside class="hero-card" aria-label="Профиль специалиста">
-          <div class="portrait" role="img" aria-label="Место для делового фото юриста">
-            <img src="/assets/portrait-placeholder.svg" width="520" height="560" alt="Олег Соколов, юрист по недвижимости и наследству" loading="eager">
+          <div class="portrait">
+            <picture>
+              <source srcset="/assets/portrait.webp" type="image/webp">
+              <img src="/assets/portrait.jpg" width="596" height="800" alt="Юрист Соколов" loading="eager" decoding="async" fetchpriority="high">
+            </picture>
           </div>
           <div class="hero-card__body">
             <p class="quote">«Сначала проверяем документы и риски — потом подписываем»</p>
