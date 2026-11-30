@@ -21,8 +21,11 @@
   {
     "@context": "https://schema.org",
     "@type": "LegalService",
-    "name": "Олег Соколов — юрист по недвижимости и наследству",
+    "name": "Соколов Олег Вячеславович — юрист по недвижимости и наследству",
     "url": "https://uristsokolov.ru/",
+    "telephone": "+7-920-382-95-93",
+    "email": "juristsokolov@mail.ru",
+    "taxID": "440124298308",
     "areaServed": ["Кострома", "Россия"],
     "priceRange": "от 3000 RUB",
     "description": "Проверка недвижимости перед покупкой, сопровождение сделок, консультации по наследству, брачным договорам и семейным имущественным вопросам.",
@@ -30,7 +33,14 @@
       "@type": "PostalAddress",
       "addressLocality": "Кострома",
       "addressCountry": "RU"
-    }
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    "sameAs": ["https://t.me/Juristsokolov"]
   }
   </script>
 </head>
@@ -56,7 +66,7 @@
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="header-actions">
-        <a class="text-link" href="#contacts" data-goal="click_telegram">Telegram</a>
+        <a class="text-link" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a class="btn btn--small" href="#consultation">Записаться</a>
       </div>
     </div>
@@ -392,12 +402,14 @@
           <h2>Опишите ситуацию — я отвечу в течение 30 минут в рабочее время</h2>
           <p>Можно начать с короткого сообщения: что покупаете или оформляете, какие документы уже есть и насколько срочно нужен ответ.</p>
           <div class="contact-cards">
-            <a href="#consultation" data-goal="click_phone"><span>Телефон</span><strong>добавить номер</strong></a>
-            <a href="#consultation" data-goal="click_telegram"><span>Telegram</span><strong>добавить ссылку</strong></a>
-            <a href="#consultation" data-goal="click_max"><span>MAX</span><strong>добавить ссылку</strong></a>
-            <a href="#consultation" data-goal="click_email"><span>Email</span><strong>добавить email</strong></a>
+            <a href="tel:+79203829593" data-goal="click_phone"><span>Телефон</span><strong>+7 920 382-95-93</strong></a>
+            <a href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>@Juristsokolov</strong></a>
+            <div class="contact-card"><span>Max</span><strong>+7 920 382-95-93</strong></div>
+            <a href="mailto:juristsokolov@mail.ru" data-goal="click_email"><span>Email</span><strong>juristsokolov@mail.ru</strong></a>
           </div>
-          <p class="small-note">Контакты, CRM, Telegram/MAX-уведомления, календарь записи и счётчик Яндекс Метрики подключаются после передачи фактических данных и доступов.</p>
+          <p>Кострома · приём по записи и онлайн</p>
+          <p>8:00–18:00, по записи</p>
+          <p class="small-note">Соколов Олег Вячеславович, ИНН 440124298308</p>
         </div>
         <form class="contact-form js-lead-form" id="consultation" data-form-name="consultation" novalidate>
           <h3>Заявка на консультацию</h3>
@@ -423,6 +435,15 @@
       <div>
         <a class="brand brand--footer" href="#top"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
         <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
+        <div class="footer__contacts">
+          <a href="tel:+79203829593">+7 920 382-95-93</a>
+          <a href="https://t.me/Juristsokolov" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <span>Max: +7 920 382-95-93</span>
+          <a href="mailto:juristsokolov@mail.ru">juristsokolov@mail.ru</a>
+          <span>Кострома · приём по записи и онлайн</span>
+          <span>8:00–18:00, по записи</span>
+          <span class="footer__requisites">Соколов Олег Вячеславович, ИНН 440124298308</span>
+        </div>
       </div>
       <nav aria-label="Дополнительная навигация">
         <a href="#services">Услуги</a>
@@ -433,7 +454,7 @@
       </nav>
       <div class="footer__legal">
         <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>
-        <p>Кострома · консультации онлайн по России</p>
+        <p>Кострома · приём по записи и онлайн</p>
       </div>
     </div>
   </footer>
@@ -448,10 +469,10 @@
       leadEndpoint: "",
       yandexMetrikaId: "",
       showCookieNotice: false,
-      telegramUrl: "",
-      maxUrl: "",
-      phone: "",
-      email: ""
+      telegramUrl: "https://t.me/Juristsokolov",
+      maxUrl: "", // нет проверенного deep-link на личный чат — на сайте текстом «Max: +7 920 382-95-93»
+      phone: "+79203829593",
+      email: "juristsokolov@mail.ru"
     };
   </script>
   <script src="/script.js" defer></script>
