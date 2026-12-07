@@ -1,5 +1,4 @@
 (() => {
-  const config = window.SITE_CONFIG || {};
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -14,112 +13,84 @@
       const open = nav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(open));
     });
-    $$("a", nav).forEach((link) => link.addEventListener('click', () => {
+    $$('a', nav).forEach((link) => link.addEventListener('click', () => {
       nav.classList.remove('is-open');
       navToggle.setAttribute('aria-expanded', 'false');
     }));
   }
 
-  const cookie = $('[data-cookie]');
-  const cookieAccept = $('[data-cookie-accept]');
-  const cookieNoticeEnabled = Boolean(config.showCookieNotice || config.yandexMetrikaId);
-  if (cookie && cookieNoticeEnabled && !localStorage.getItem('cookie-ok')) cookie.hidden = false;
-  if (cookieAccept) cookieAccept.addEventListener('click', () => {
-    localStorage.setItem('cookie-ok', '1');
-    cookie.hidden = true;
+  $$('[data-print]').forEach((button) => {
+    button.addEventListener('click', () => window.print());
   });
 
-  function track(goal) {
-    if (!goal) return;
-    const id = config.yandexMetrikaId;
-    if (id && window.ym) window.ym(id, 'reachGoal', goal);
-  }
-  $$('[data-goal]').forEach((link) => link.addEventListener('click', () => track(link.dataset.goal)));
-
-  function collectForm(form) {
-    const data = new FormData(form);
-    const payload = {
-      form: form.dataset.formName || 'form',
-      page: location.href,
-      date: new Date().toISOString(),
-      utm: Object.fromEntries(new URLSearchParams(location.search).entries()),
-      fields: {}
-    };
-    for (const [key, value] of data.entries()) {
-      if (value instanceof File) {
-        if (!value.name) continue;
-        payload.fields[key] = payload.fields[key] || [];
-        payload.fields[key].push({ name: value.name, size: value.size, type: value.type });
-      } else if (payload.fields[key]) {
-        payload.fields[key] = Array.isArray(payload.fields[key]) ? [...payload.fields[key], value] : [payload.fields[key], value];
-      } else {
-        payload.fields[key] = value;
+  $$('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const value = button.getAttribute('data-copy') || '';
+      const box = button.closest('.contact-actions');
+      const status = box ? $('[data-copy-status]', box) : null;
+      try {
+        await navigator.clipboard.writeText(value);
+        if (status) status.textContent = `Номер скопирован: ${value}`;
+      } catch (error) {
+        if (status) status.textContent = `Номер Max: ${value}`;
       }
-    }
-    return payload;
-  }
-
-  function validateFiles(form) {
-    const max = 20 * 1024 * 1024;
-    const fileInputs = $$('input[type="file"]', form);
-    for (const input of fileInputs) {
-      for (const file of input.files || []) {
-        if (file.size > max) {
-          input.setCustomValidity(`Файл «${file.name}» больше 20 МБ`);
-          input.reportValidity();
-          input.setCustomValidity('');
-          return false;
-        }
-      }
-    }
-    return true;
-  }
-
-  async function submitLead(form) {
-    const status = $('.form-status', form);
-    if (!form.reportValidity()) return;
-    if (!validateFiles(form)) return;
-    const payload = collectForm(form);
-    if (status) status.textContent = 'Отправляю заявку…';
-    track(payload.form === 'quiz' ? 'quiz_finish' : 'form_submit');
-    try {
-      if (config.leadEndpoint) {
-        const response = await fetch(config.leadEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      } else {
-        sessionStorage.setItem('lastLead', JSON.stringify(payload));
-      }
-      form.reset();
-      location.href = '/thank-you/';
-    } catch (error) {
-      console.error(error);
-      if (status) status.textContent = 'Не удалось отправить заявку автоматически. Пожалуйста, напишите в мессенджер или попробуйте позже.';
-    }
-  }
-
-  $$('.js-lead-form').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      submitLead(form);
     });
   });
+
+  const TOPIC_LINKS = {
+    'Покупка недвижимости': [
+      ['/voprosy/proverka-kvartiry/', 'Как проверить квартиру перед покупкой'],
+      ['/svetofor/', 'Светофор рисков'],
+      ['/chek-list/', 'Чек-лист документов']
+    ],
+    'Наследство': [
+      ['/voprosy/kak-vstupit-v-nasledstvo/', 'Как вступить в наследство'],
+      ['/voprosy/propushchen-srok-nasledstva/', 'Если срок принятия наследства пропущен']
+    ],
+    'Брачный договор': [['/#prices', 'Цены консультаций']],
+    'Семейное имущество': [['/#prices', 'Цены консультаций']],
+    'Другое': [['/#prices', 'Цены консультаций']]
+  };
+
+  const TOPIC_HINT = {
+    'Покупка недвижимости': 'На сайте уже есть разбор проверки квартиры, бесплатный тест рисков и список документов. Это общий ориентир, а не вывод по вашей квартире.',
+    'Наследство': 'На сайте есть разборы, как вступить в наследство и что делать, если срок пропущен. Это общий ориентир, а не вывод по вашим документам.',
+    'Брачный договор': 'Отдельного разбора по брачному договору на сайте нет. Первичная консультация — от 3 000 ₽, как в разделе цен.',
+    'Семейное имущество': 'Отдельного разбора по семейному имуществу на сайте нет. Первичная консультация — от 3 000 ₽, как в разделе цен.',
+    'Другое': 'Отдельного разбора по этой теме на сайте нет. Первичная консультация — от 3 000 ₽, как в разделе цен.'
+  };
+
+  const CHANNEL_HINT = {
+    Telegram: 'Вы выбрали Telegram — кнопка ниже открывает @Juristsokolov.',
+    MAX: 'Вы выбрали Max — напишите на номер +7 920 382-95-93. Отдельной ссылки на чат на сайте нет.',
+    'Телефон': 'Вы выбрали телефон — кнопка «Позвонить» набирает +7 920 382-95-93.',
+    Email: 'Вы выбрали почту — кнопка ниже открывает письмо на juristsokolov@mail.ru.'
+  };
 
   $$('.js-quiz').forEach((quiz) => {
     const steps = $$('[data-step]', quiz);
     const progress = $('[data-quiz-progress]', quiz);
     const prev = $('[data-quiz-prev]', quiz);
     const next = $('[data-quiz-next]', quiz);
+    const result = $('[data-quiz-result]', quiz);
+    const summary = $('[data-quiz-summary]', quiz);
+    const hint = $('[data-quiz-hint]', quiz);
+    const links = $('[data-quiz-links]', quiz);
+    const channelLine = $('[data-quiz-channel]', quiz);
     let current = 0;
+
+    function selected(name) {
+      const input = quiz.querySelector(`input[name="${name}"]:checked`);
+      return input ? input.value : '';
+    }
 
     function show(index) {
       current = Math.max(0, Math.min(index, steps.length - 1));
+      quiz.classList.remove('is-result');
+      if (result) result.hidden = true;
       steps.forEach((step, i) => step.classList.toggle('is-active', i === current));
-      quiz.classList.toggle('is-last', current === steps.length - 1);
       if (prev) prev.disabled = current === 0;
+      if (next) next.textContent = current === steps.length - 1 ? 'Показать результат' : 'Далее';
       if (progress) progress.style.width = `${((current + 1) / steps.length) * 100}%`;
     }
 
@@ -134,16 +105,62 @@
       return true;
     }
 
+    function showResult() {
+      const topic = selected('topic');
+      const task = selected('task');
+      const documents = selected('documents');
+      const urgency = selected('urgency');
+      const channel = selected('channel');
+      if (summary) {
+        summary.textContent = `Вы отметили: ${topic}. Нужно: ${task.charAt(0).toLowerCase()}${task.slice(1)}. Документы: ${documents}. Срочность: ${urgency}.`;
+      }
+      if (hint) hint.textContent = TOPIC_HINT[topic] || TOPIC_HINT['Другое'];
+      if (links) {
+        links.replaceChildren();
+        (TOPIC_LINKS[topic] || []).forEach(([href, label]) => {
+          const item = document.createElement('li');
+          const anchor = document.createElement('a');
+          anchor.href = href;
+          anchor.textContent = label;
+          item.append(anchor);
+          links.append(item);
+        });
+      }
+      if (channelLine) channelLine.textContent = CHANNEL_HINT[channel] || '';
+      steps.forEach((step) => step.classList.remove('is-active'));
+      quiz.classList.add('is-result');
+      if (result) {
+        result.hidden = false;
+        const title = $('h3', result);
+        if (title) {
+          title.setAttribute('tabindex', '-1');
+          title.focus();
+        }
+      }
+      if (progress) progress.style.width = '100%';
+    }
+
     if (prev) prev.addEventListener('click', () => show(current - 1));
     if (next) next.addEventListener('click', () => {
-      if (validateStep()) show(current + 1);
+      if (!validateStep()) return;
+      if (current === steps.length - 1) showResult();
+      else show(current + 1);
+    });
+    const edit = $('[data-quiz-edit]', quiz);
+    const restart = $('[data-quiz-restart]', quiz);
+    if (edit) edit.addEventListener('click', () => show(steps.length - 1));
+    if (restart) restart.addEventListener('click', () => {
+      $$('input', quiz).forEach((input) => { input.checked = false; });
+      show(0);
     });
     show(0);
   });
 
   $$('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (event) => {
-      const target = document.getElementById(anchor.getAttribute('href').slice(1));
+      const id = anchor.getAttribute('href').slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
       if (!target) return;
       event.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
