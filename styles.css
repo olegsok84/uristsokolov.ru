@@ -140,6 +140,11 @@ input[type="radio"], input[type="checkbox"] { width: auto; }
 .form-status { margin-top: 12px; color: var(--success); font-weight: 700; }
 .about__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(320px, .55fr); gap: 34px; align-items: start; }
 .about__grid p { color: var(--muted); margin-top: 16px; }
+.bio-facts__title { margin-top: 26px; color: var(--brand); }
+.bio-facts { margin: 14px 0 0; display: grid; gap: 12px; }
+.bio-facts div { display: grid; gap: 4px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.bio-facts dt { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.bio-facts dd { margin: 0; color: var(--ink); }
 .trust-grid { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .trust-grid span { padding: 14px 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line); font-weight: 750; }
 .about-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 14px 42px rgba(24,60,69,.06); }
@@ -272,6 +277,17 @@ details p { color: var(--muted); padding: 0 0 18px; }
 .article .eyebrow { margin-top: 0; }
 .article__byline { margin-top: 14px; color: var(--muted); font-size: 14px; }
 .article__byline time { font-weight: 700; }
+.author-box { margin-top: 18px; display: grid; gap: 4px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 18px; }
+.page-intro .author-box { max-width: 68ch; }
+.author-box__label { margin: 0; color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.author-box__name { margin: 0; color: var(--brand); font-weight: 800; }
+.author-box__meta { margin: 0; color: var(--muted); font-size: 14px; }
+.author-box a { justify-self: start; margin-top: 6px; color: var(--brand); font-weight: 800; text-decoration: none; }
+.author-box a:hover, .author-box a:focus-visible { text-decoration: underline; outline: none; }
+.article .author-box p, .page-intro .author-box p, .svetofor-guide .author-box p { margin-top: 0; }
+.article .author-box__name, .page-intro .author-box__name, .svetofor-guide .author-box__name { color: var(--brand); }
+.article .author-box__label, .page-intro .author-box__label, .svetofor-guide .author-box__label { color: var(--accent); }
+.article .author-box__meta, .page-intro .author-box__meta, .svetofor-guide .author-box__meta { color: var(--muted); }
 .article__answer { margin-top: 22px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 18px; }
 .article__answer p { margin-top: 0; color: var(--ink); }
 .article__answer p + p { margin-top: 10px; }
