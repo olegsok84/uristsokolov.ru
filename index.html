@@ -250,20 +250,48 @@
     </section>
 
     <section class="section lead-magnet" id="checklist">
-      <div class="container lead-magnet__grid">
-        <div>
+      <div class="container">
+        <div class="lead-magnet__intro">
           <p class="eyebrow">Бесплатный материал</p>
-          <h2>Чек-лист: 12 документов, которые нужно проверить перед покупкой квартиры</h2>
-          <p>Оставьте контакт — пришлю список документов и поясню, какие пункты особенно важны для вашей ситуации.</p>
+          <h2>Чек-лист документов перед покупкой квартиры</h2>
+          <p>Список уже на странице — тот же, что в разборе <a href="/voprosy/proverka-kvartiry/">«Как проверить квартиру перед покупкой»</a>. Контакт оставлять не нужно.</p>
         </div>
-        <form class="mini-form js-lead-form" data-form-name="lead-magnet" novalidate>
-          <label>Имя<input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
-          <label>Telegram или email<input type="text" name="contact" autocomplete="email" placeholder="@username или email" required></label>
-          <label class="checkbox"><input type="checkbox" name="privacy" required><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <a href="/privacy/">Политикой</a></span></label>
-          <label class="checkbox"><input type="checkbox" name="marketing"><span>Согласен(на) получить чек-лист и полезные материалы по теме</span></label>
-          <button class="btn" type="submit">Получить чек-лист</button>
-          <p class="form-note">Рассылка подключается отдельно и только при отдельном согласии.</p>
-        </form>
+        <div class="checklist-panel">
+          <p>Часть бумаг показывает продавец, часть вы смотрите сами. Задаток до свежей выписки, паспорта и понятного основания права лучше не передавать: вернуть его сложнее, чем обычный аванс.</p>
+          <div class="checklist-grid">
+            <div>
+              <h3>Просите у продавца</h3>
+              <ul class="check-list">
+                <li>паспорт и сверку с собственником в ЕГРН;</li>
+                <li>правоустанавливающий документ и, если покупка недавняя, подтверждение оплаты;</li>
+                <li>свидетельство о браке или разводе, брачный договор либо соглашение о разделе — если от этого зависит согласие;</li>
+                <li>нотариальное согласие супруга, когда оно нужно;</li>
+                <li>справку о зарегистрированных и архивную выписку из домовой книги;</li>
+                <li>справку Социального фонда о маткапитале, если в семье есть дети, и документы о выделении долей;</li>
+                <li>разрешение опеки, если продаётся доля ребёнка;</li>
+                <li>справки диспансеров, когда возраст или поведение продавца настораживают;</li>
+                <li>доверенность, если подписывает не собственник;</li>
+                <li>справку по ЖКУ и по взносам на капремонт;</li>
+                <li>поэтажный или технический план для сверки перепланировки.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Проверяете сами</h3>
+              <ul class="check-list">
+                <li>свежую выписку ЕГРН об объекте и выписку о переходе прав;</li>
+                <li>Федресурс по продавцу, удобнее по ИНН, который он сам показывает;</li>
+                <li>банк данных исполнительных производств;</li>
+                <li>картотеку арбитражных дел;</li>
+                <li>реестр доверенностей, если сделка не лично.</li>
+              </ul>
+            </div>
+          </div>
+          <p>Где тонко, подскажет бесплатный тест <a href="/svetofor/">«Светофор рисков»</a>. Это не заключение, а список того, что запросить.</p>
+          <div class="checklist-actions">
+            <a class="btn" href="/chek-list/">Версия для печати</a>
+            <a class="btn btn--secondary" href="/voprosy/proverka-kvartiry/">Читать разбор</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -353,14 +381,14 @@
         <div>
           <p class="eyebrow">Квиз</p>
           <h2>Ответьте на 5 вопросов — я подскажу, с чего начать проверку вашей ситуации</h2>
-          <p>Квиз помогает быстро понять тему обращения, срочность и удобный канал связи. Если есть документы, их можно будет передать после первичного контакта защищённым способом.</p>
+          <p>Квиз помогает понять тему и с чего начать. Ответы остаются на экране: сайт их не сохраняет и никуда не отправляет.</p>
           <ul class="check-list">
             <li>без сложных юридических терминов;</li>
             <li>занимает 2–3 минуты;</li>
-            <li>ответ в рабочее время — ориентировочно в течение 30 минут.</li>
+            <li>результат сразу на экране, без отправки контактов.</li>
           </ul>
         </div>
-        <form class="quiz js-quiz js-lead-form" data-form-name="quiz" novalidate>
+        <div class="quiz js-quiz">
           <div class="quiz__progress" aria-hidden="true"><span data-quiz-progress></span></div>
           <fieldset data-step="1" class="is-active">
             <legend>1. С чем связан вопрос?</legend>
@@ -379,7 +407,7 @@
           </fieldset>
           <fieldset data-step="3">
             <legend>3. Есть ли документы?</legend>
-            <label><input type="radio" name="documents" value="Да, могу загрузить" required> Да, могу загрузить</label>
+            <label><input type="radio" name="documents" value="Да, документы есть" required> Да, документы есть</label>
             <label><input type="radio" name="documents" value="Да, но пока не готов отправлять"> Да, но пока не готов отправлять</label>
             <label><input type="radio" name="documents" value="Нет"> Нет</label>
           </fieldset>
@@ -396,22 +424,31 @@
             <label><input type="radio" name="channel" value="Телефон"> Телефон</label>
             <label><input type="radio" name="channel" value="Email"> Email</label>
           </fieldset>
-          <fieldset data-step="6">
-            <legend>Контакты и описание</legend>
-            <label>Ваше имя<input type="text" name="name" autocomplete="name" placeholder="Имя" required></label>
-            <label>Телефон, мессенджер или email<input type="text" name="contact" autocomplete="tel" placeholder="+7…, @username или email" required></label>
-            <label>Описание ситуации<textarea name="message" rows="4" placeholder="Коротко опишите объект, документы или вопрос"></textarea></label>
-            <label>Документы, если уже готовы<input type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"></label>
-            <p class="form-note">Файлы до 20 МБ каждый. На статической версии сайта безопасная передача документов подключается через CRM/внешний защищённый сервис.</p>
-            <label class="checkbox"><input type="checkbox" name="privacy" required><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <a href="/privacy/">Политикой обработки персональных данных</a></span></label>
-          </fieldset>
           <div class="quiz__controls">
             <button class="btn btn--ghost" type="button" data-quiz-prev>Назад</button>
             <button class="btn" type="button" data-quiz-next>Далее</button>
-            <button class="btn" type="submit" data-quiz-submit>Отправить</button>
           </div>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+          <div class="quiz-result" data-quiz-result hidden>
+            <h3>Результат</h3>
+            <p data-quiz-summary></p>
+            <p data-quiz-hint></p>
+            <ul class="quiz-result__links" data-quiz-links></ul>
+            <p data-quiz-channel></p>
+            <p>Ответы остаются на этом экране и никуда не отправляются.</p>
+            <div class="contact-actions">
+              <button class="btn btn--stack" type="button" data-contact="copy">Написать в Max<small data-contact-text="phone"></small></button>
+              <a class="btn btn--secondary" data-contact="tel" data-goal="click_phone" href="/#contacts">Позвонить</a>
+              <a class="btn btn--secondary" data-contact="mailto" data-goal="click_email" href="/#contacts">Написать на почту</a>
+              <a class="btn btn--secondary" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+              <p class="form-note" data-contact-note="max">Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.</p>
+              <p class="form-note" data-copy-status role="status"></p>
+            </div>
+            <div class="quiz-result__again">
+              <button class="btn btn--ghost" type="button" data-quiz-edit>Изменить ответы</button>
+              <button class="btn btn--ghost" type="button" data-quiz-restart>Пройти ещё раз</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -420,7 +457,7 @@
         <div>
           <p class="eyebrow">FAQ</p>
           <h2>Ответы на частые вопросы</h2>
-          <p>Если не нашли свой вопрос, опишите ситуацию в форме — я подскажу, с чего начать.</p>
+          <p>Если не нашли свой вопрос, напишите или позвоните — я подскажу, с чего начать.</p>
         </div>
         <div class="faq-list">
           <details><summary>Можно ли работать дистанционно?</summary><p>Да. Я консультирую онлайн по всей России. Документы можно направить в электронном виде, а консультацию провести по видеосвязи или в мессенджере.</p></details>
@@ -470,30 +507,28 @@
           <h2>Опишите ситуацию — я отвечу в течение 30 минут в рабочее время</h2>
           <p>Можно начать с короткого сообщения: что покупаете или оформляете, какие документы уже есть и насколько срочно нужен ответ.</p>
           <div class="contact-cards">
-            <a href="tel:+79203829593" data-goal="click_phone"><span>Телефон</span><strong>+7 920 382-95-93</strong></a>
+            <a data-contact="tel" data-goal="click_phone" href="/#contacts"><span>Телефон</span><strong data-contact-text="phone"></strong></a>
             <a href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>@Juristsokolov</strong></a>
-            <div class="contact-card"><span>Max</span><strong>+7 920 382-95-93</strong></div>
-            <a href="mailto:juristsokolov@mail.ru" data-goal="click_email"><span>Email</span><strong>juristsokolov@mail.ru</strong></a>
+            <div class="contact-card js-phone"><span>Max</span><strong data-contact-text="phone"></strong></div>
+            <a data-contact="mailto" data-goal="click_email" href="/#contacts"><span>Email</span><strong data-contact-text="email"></strong></a>
+            <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
           </div>
           <p>Кострома · приём по записи и онлайн</p>
           <p>8:00–18:00, по записи</p>
           <p class="small-note">Соколов Олег Вячеславович, ИНН 440124298308</p>
         </div>
-        <form class="contact-form js-lead-form" id="consultation" data-form-name="consultation" novalidate>
+        <div class="contact-form" id="consultation">
           <h3>Заявка на консультацию</h3>
-          <label>Имя<input type="text" name="name" autocomplete="name" placeholder="Ваше имя" required></label>
-          <label>Телефон или мессенджер<input type="text" name="contact" autocomplete="tel" placeholder="+7…, @username или другой контакт" required></label>
-          <label>Email <span>необязательно</span><input type="email" name="email" autocomplete="email" placeholder="mail@example.ru"></label>
-          <label>Тема обращения<select name="topic" required>
-            <option value="">Выберите тему</option>
-            <option>Недвижимость</option><option>Наследство</option><option>Брачный договор</option><option>Семейный вопрос</option><option>Другое</option>
-          </select></label>
-          <label>Описание ситуации<textarea name="message" rows="5" placeholder="Коротко опишите вопрос, объект или документы"></textarea></label>
-          <label>Документы <span>опционально</span><input type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"></label>
-          <label class="checkbox"><input type="checkbox" name="privacy" required><span>Я согласен(на) на обработку персональных данных и ознакомлен(а) с <a href="/privacy/">Политикой обработки персональных данных</a></span></label>
-          <button class="btn" type="submit">Отправить заявку</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+          <p>Напишите или позвоните. Формы на сайте нет: имя, телефон и документы здесь не вводятся и никуда не отправляются.</p>
+          <div class="contact-actions">
+            <button class="btn btn--stack" type="button" data-contact="copy">Написать в Max<small data-contact-text="phone"></small></button>
+            <a class="btn btn--secondary" data-contact="tel" data-goal="click_phone" href="/#contacts">Позвонить</a>
+            <a class="btn btn--secondary" data-contact="mailto" data-goal="click_email" href="/#contacts">Написать на почту</a>
+            <a class="btn btn--secondary" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+            <p class="form-note" data-contact-note="max">Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.</p>
+            <p class="form-note" data-copy-status role="status"></p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -504,10 +539,11 @@
         <a class="brand brand--footer" href="#top"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
         <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
         <div class="footer__contacts">
-          <a href="tel:+79203829593">+7 920 382-95-93</a>
+          <a data-contact="tel" href="/#contacts"><span data-contact-text="phone"></span></a>
           <a href="https://t.me/Juristsokolov" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <span>Max: +7 920 382-95-93</span>
-          <a href="mailto:juristsokolov@mail.ru">juristsokolov@mail.ru</a>
+          <span class="js-phone">Max: <span data-contact-text="phone"></span></span>
+          <a data-contact="mailto" href="/#contacts"><span data-contact-text="email"></span></a>
+          <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
           <span>Кострома · приём по записи и онлайн</span>
           <span>8:00–18:00, по записи</span>
           <span class="footer__requisites">Соколов Олег Вячеславович, ИНН 440124298308</span>
@@ -520,6 +556,8 @@
         <a href="/voprosy/">Вопросы</a>
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/privacy/">Политика персональных данных</a>
+        <a href="/soglasie/">Согласие на обработку персональных данных</a>
+        <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
       </nav>
       <div class="footer__legal">
         <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>
@@ -528,22 +566,6 @@
     </div>
   </footer>
 
-  <div class="cookie" data-cookie hidden>
-    <p>Сайт может использовать cookie и сервисы аналитики для улучшения работы и оценки эффективности рекламы. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="/privacy/">Политикой</a>.</p>
-    <button class="btn btn--small" type="button" data-cookie-accept>Понятно</button>
-  </div>
-
-  <script>
-    window.SITE_CONFIG = {
-      leadEndpoint: "",
-      yandexMetrikaId: "",
-      showCookieNotice: false,
-      telegramUrl: "https://t.me/Juristsokolov",
-      maxUrl: "", // нет проверенного deep-link на личный чат — на сайте текстом «Max: +7 920 382-95-93»
-      phone: "+79203829593",
-      email: "juristsokolov@mail.ru"
-    };
-  </script>
   <script src="/script.js" defer></script>
 </body>
 </html>

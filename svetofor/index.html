@@ -17,6 +17,7 @@
   <meta property="og:description" content="12 вопросов по документам и продавцу. Алгоритм покажет уровень риска и список документов, которые стоит запросить до сделки.">
   <meta property="og:url" content="https://uristsokolov.ru/svetofor/">
   <meta property="og:image" content="https://uristsokolov.ru/assets/social-preview.svg">
+  <link rel="stylesheet" href="/svetofor/svetofor.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,13 +75,6 @@
       }
     ]
   }
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      important: "#svetofor-root",
-      corePlugins: { preflight: false, container: false }
-    };
   </script>
   <style>
     #svetofor-root { background: #f1f5f9; }
@@ -247,10 +241,11 @@
         <a class="brand brand--footer" href="/"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
         <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
         <div class="footer__contacts">
-          <a href="tel:+79203829593">+7 920 382-95-93</a>
+          <a data-contact="tel" href="/#contacts"><span data-contact-text="phone"></span></a>
           <a href="https://t.me/Juristsokolov" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <span>Max: +7 920 382-95-93</span>
-          <a href="mailto:juristsokolov@mail.ru">juristsokolov@mail.ru</a>
+          <span class="js-phone">Max: <span data-contact-text="phone"></span></span>
+          <a data-contact="mailto" href="/#contacts"><span data-contact-text="email"></span></a>
+          <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
           <span>Кострома · приём по записи и онлайн</span>
           <span>8:00–18:00, по записи</span>
           <span class="footer__requisites">Соколов Олег Вячеславович, ИНН 440124298308</span>
@@ -263,6 +258,8 @@
         <a href="/voprosy/">Вопросы</a>
         <a href="/svetofor/" aria-current="page">Светофор рисков</a>
         <a href="/privacy/">Политика персональных данных</a>
+        <a href="/soglasie/">Согласие на обработку персональных данных</a>
+        <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
       </nav>
       <div class="footer__legal">
         <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>
