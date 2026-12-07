@@ -1,5 +1,5 @@
 (() => {
-  const METRIKA_ID = '';
+  const METRIKA_ID = 114937792;
   const COOKIE_KEY = 'cookie-choice';
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -24,13 +24,27 @@
   function loadMetrika() {
     if (!METRIKA_ID || window.__metrikaOn) return;
     window.__metrikaOn = true;
-    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
-    window.ym.l = Date.now();
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://mc.yandex.ru/metrika/tag.js';
-    document.head.append(script);
-    window.ym(Number(METRIKA_ID), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+    const id = METRIKA_ID;
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
+    }(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + id, 'ym'));
+    window.ym(id, 'init', {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: 'dataLayer',
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true
+    });
   }
 
   function ensureBanner() {
