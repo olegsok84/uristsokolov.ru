@@ -400,11 +400,11 @@
             <p data-quiz-channel></p>
             <p>Ответы остаются на этом экране и никуда не отправляются.</p>
             <div class="contact-actions">
-              <button class="btn btn--stack" type="button" data-copy="+7 920 382-95-93">Написать в Max<small>+7 920 382-95-93</small></button>
-              <a class="btn btn--secondary" href="tel:+79203829593" data-goal="click_phone">Позвонить</a>
-              <a class="btn btn--secondary" href="mailto:juristsokolov@mail.ru" data-goal="click_email">Написать на почту</a>
+              <button class="btn btn--stack" type="button" data-contact="copy">Написать в Max<small data-contact-text="phone"></small></button>
+              <a class="btn btn--secondary" data-contact="tel" data-goal="click_phone" href="/#contacts">Позвонить</a>
+              <a class="btn btn--secondary" data-contact="mailto" data-goal="click_email" href="/#contacts">Написать на почту</a>
               <a class="btn btn--secondary" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
-              <p class="form-note">Max: +7 920 382-95-93. Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.</p>
+              <p class="form-note" data-contact-note="max">Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.</p>
               <p class="form-note" data-copy-status role="status"></p>
             </div>
             <div class="quiz-result__again">
@@ -471,10 +471,11 @@
           <h2>Опишите ситуацию — я отвечу в течение 30 минут в рабочее время</h2>
           <p>Можно начать с короткого сообщения: что покупаете или оформляете, какие документы уже есть и насколько срочно нужен ответ.</p>
           <div class="contact-cards">
-            <a href="tel:+79203829593" data-goal="click_phone"><span>Телефон</span><strong>+7 920 382-95-93</strong></a>
+            <a data-contact="tel" data-goal="click_phone" href="/#contacts"><span>Телефон</span><strong data-contact-text="phone"></strong></a>
             <a href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>@Juristsokolov</strong></a>
-            <div class="contact-card"><span>Max</span><strong>+7 920 382-95-93</strong></div>
-            <a href="mailto:juristsokolov@mail.ru" data-goal="click_email"><span>Email</span><strong>juristsokolov@mail.ru</strong></a>
+            <div class="contact-card js-phone"><span>Max</span><strong data-contact-text="phone"></strong></div>
+            <a data-contact="mailto" data-goal="click_email" href="/#contacts"><span>Email</span><strong data-contact-text="email"></strong></a>
+            <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
           </div>
           <p>Кострома · приём по записи и онлайн</p>
           <p>8:00–18:00, по записи</p>
@@ -484,11 +485,11 @@
           <h3>Заявка на консультацию</h3>
           <p>Напишите или позвоните. Формы на сайте нет: имя, телефон и документы здесь не вводятся и никуда не отправляются.</p>
           <div class="contact-actions">
-            <button class="btn btn--stack" type="button" data-copy="+7 920 382-95-93">Написать в Max<small>+7 920 382-95-93</small></button>
-            <a class="btn btn--secondary" href="tel:+79203829593" data-goal="click_phone">Позвонить</a>
-            <a class="btn btn--secondary" href="mailto:juristsokolov@mail.ru" data-goal="click_email">Написать на почту</a>
+            <button class="btn btn--stack" type="button" data-contact="copy">Написать в Max<small data-contact-text="phone"></small></button>
+            <a class="btn btn--secondary" data-contact="tel" data-goal="click_phone" href="/#contacts">Позвонить</a>
+            <a class="btn btn--secondary" data-contact="mailto" data-goal="click_email" href="/#contacts">Написать на почту</a>
             <a class="btn btn--secondary" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
-            <p class="form-note">Max: +7 920 382-95-93. Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.</p>
+            <p class="form-note" data-contact-note="max">Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.</p>
             <p class="form-note" data-copy-status role="status"></p>
           </div>
         </div>
@@ -502,10 +503,11 @@
         <a class="brand brand--footer" href="#top"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
         <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
         <div class="footer__contacts">
-          <a href="tel:+79203829593">+7 920 382-95-93</a>
+          <a data-contact="tel" href="/#contacts"><span data-contact-text="phone"></span></a>
           <a href="https://t.me/Juristsokolov" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <span>Max: +7 920 382-95-93</span>
-          <a href="mailto:juristsokolov@mail.ru">juristsokolov@mail.ru</a>
+          <span class="js-phone">Max: <span data-contact-text="phone"></span></span>
+          <a data-contact="mailto" href="/#contacts"><span data-contact-text="email"></span></a>
+          <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
           <span>Кострома · приём по записи и онлайн</span>
           <span>8:00–18:00, по записи</span>
           <span class="footer__requisites">Соколов Олег Вячеславович, ИНН 440124298308</span>
@@ -519,6 +521,7 @@
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/privacy/">Политика персональных данных</a>
         <a href="/soglasie/">Согласие на обработку персональных данных</a>
+        <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
       </nav>
       <div class="footer__legal">
         <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>

@@ -122,7 +122,7 @@
             <a class="btn btn--secondary" href="/#consultation">Оставить заявку</a>
           </div>
           <p class="article-cta__contacts">
-            <a href="tel:+79203829593" data-goal="click_phone">+7 920 382-95-93</a>
+            <a data-contact="tel" data-goal="click_phone" href="/#contacts"><span data-contact-text="phone"></span></a>
             <a href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Telegram @Juristsokolov</a>
           </p>
         </aside>
@@ -136,10 +136,11 @@
         <a class="brand brand--footer" href="/"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
         <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
         <div class="footer__contacts">
-          <a href="tel:+79203829593">+7 920 382-95-93</a>
+          <a data-contact="tel" href="/#contacts"><span data-contact-text="phone"></span></a>
           <a href="https://t.me/Juristsokolov" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <span>Max: +7 920 382-95-93</span>
-          <a href="mailto:juristsokolov@mail.ru">juristsokolov@mail.ru</a>
+          <span class="js-phone">Max: <span data-contact-text="phone"></span></span>
+          <a data-contact="mailto" href="/#contacts"><span data-contact-text="email"></span></a>
+          <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
           <span>Кострома · приём по записи и онлайн</span>
           <span>8:00–18:00, по записи</span>
           <span class="footer__requisites">Соколов Олег Вячеславович, ИНН 440124298308</span>
@@ -153,6 +154,7 @@
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/privacy/">Политика персональных данных</a>
         <a href="/soglasie/">Согласие на обработку персональных данных</a>
+        <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
       </nav>
       <div class="footer__legal">
         <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>

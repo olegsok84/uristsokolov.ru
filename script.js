@@ -1,8 +1,83 @@
 (() => {
+  const METRIKA_ID = '';
+  const COOKIE_KEY = 'cookie-choice';
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const decode = (codes) => String.fromCharCode.apply(null, codes);
+  const phoneText = decode([43, 55, 32, 57, 50, 48, 32, 51, 56, 50, 45, 57, 53, 45, 57, 51]);
+  const phoneTel = decode([116, 101, 108, 58, 43, 55, 57, 50, 48, 51, 56, 50, 57, 53, 57, 51]);
+  const emailText = decode([106, 117, 114, 105, 115, 116, 115, 111, 107, 111, 108, 111, 118, 64, 109, 97, 105, 108, 46, 114, 117]);
+  const emailMailto = decode([109, 97, 105, 108, 116, 111, 58, 106, 117, 114, 105, 115, 116, 115, 111, 107, 111, 108, 111, 118, 64, 109, 97, 105, 108, 46, 114, 117]);
 
   document.documentElement.classList.add('js');
+
+  $$('[data-contact="tel"]').forEach((node) => { node.href = phoneTel; });
+  $$('[data-contact="mailto"]').forEach((node) => { node.href = emailMailto; });
+  $$('[data-contact-text="phone"]').forEach((node) => { node.textContent = phoneText; });
+  $$('[data-contact-text="email"]').forEach((node) => { node.textContent = emailText; });
+  $$('[data-contact="copy"]').forEach((node) => { node.setAttribute('data-copy', phoneText); });
+  $$('[data-contact-note="max"]').forEach((node) => {
+    node.textContent = `Max: ${phoneText}. Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.`;
+  });
+
+  function loadMetrika() {
+    if (!METRIKA_ID || window.__metrikaOn) return;
+    window.__metrikaOn = true;
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://mc.yandex.ru/metrika/tag.js';
+    document.head.append(script);
+    window.ym(Number(METRIKA_ID), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  }
+
+  function ensureBanner() {
+    let banner = $('[data-cookie-banner]');
+    if (banner) return banner;
+    banner = document.createElement('div');
+    banner.className = 'cookie-banner';
+    banner.setAttribute('data-cookie-banner', '');
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Файлы cookie');
+    banner.hidden = true;
+    banner.innerHTML = '<p>Мы используем файлы cookie, чтобы запомнить этот выбор. Подробнее — в <a href="/privacy/">Политике</a>.</p><div class="cookie-banner__actions"><button type="button" class="btn btn--small" data-cookie-choice="accept">Принять</button><button type="button" class="btn btn--small btn--secondary" data-cookie-choice="decline">Отказаться</button></div>';
+    document.body.append(banner);
+    return banner;
+  }
+
+  function setBanner(open) {
+    const banner = ensureBanner();
+    banner.hidden = !open;
+    document.body.classList.toggle('has-cookie-banner', open);
+  }
+
+  function storeChoice(value) {
+    try { localStorage.setItem(COOKIE_KEY, value); } catch (error) { /* private mode */ }
+    setBanner(false);
+    if (value === 'accept') loadMetrika();
+  }
+
+  ensureBanner().addEventListener('click', (event) => {
+    const button = event.target.closest('[data-cookie-choice]');
+    if (!button) return;
+    storeChoice(button.getAttribute('data-cookie-choice'));
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-cookie-open]')) return;
+    event.preventDefault();
+    setBanner(true);
+  });
+
+  let savedChoice = '';
+  try { savedChoice = localStorage.getItem(COOKIE_KEY) || ''; } catch (error) { savedChoice = ''; }
+  if (savedChoice === 'accept' || savedChoice === 'decline') {
+    setBanner(false);
+    if (savedChoice === 'accept') loadMetrika();
+  } else {
+    setBanner(true);
+  }
   const year = $('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 
@@ -62,9 +137,9 @@
 
   const CHANNEL_HINT = {
     Telegram: 'Вы выбрали Telegram — кнопка ниже открывает @Juristsokolov.',
-    MAX: 'Вы выбрали Max — напишите на номер +7 920 382-95-93. Отдельной ссылки на чат на сайте нет.',
-    'Телефон': 'Вы выбрали телефон — кнопка «Позвонить» набирает +7 920 382-95-93.',
-    Email: 'Вы выбрали почту — кнопка ниже открывает письмо на juristsokolov@mail.ru.'
+    MAX: `Вы выбрали Max — напишите на номер ${phoneText}. Отдельной ссылки на чат на сайте нет.`,
+    'Телефон': `Вы выбрали телефон — кнопка «Позвонить» набирает ${phoneText}.`,
+    Email: `Вы выбрали почту — кнопка ниже открывает письмо на ${emailText}.`
   };
 
   $$('.js-quiz').forEach((quiz) => {

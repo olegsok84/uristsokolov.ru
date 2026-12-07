@@ -227,11 +227,22 @@ details p { color: var(--muted); padding: 0 0 18px; }
 .footer__legal { text-align: right; }
 .footer__contacts { display: grid; gap: 8px; margin-top: 16px; font-size: 14px; }
 .footer__contacts span { color: rgba(255,255,255,.76); }
+.footer__contacts a span { color: #fff; }
 .footer__requisites { font-size: 13px; }
-.cookie { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 110; width: min(960px, calc(100% - 24px)); padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center; justify-content: space-between; }
-.cookie p { color: var(--muted); font-size: 13px; line-height: 1.4; }
-.cookie .btn { flex: 0 0 auto; box-shadow: none; }
-.cookie[hidden] { display: none; }
+.cookie-banner { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 110; width: min(720px, calc(100% - 24px)); padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center; justify-content: space-between; }
+.cookie-banner[hidden] { display: none !important; }
+.cookie-banner p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.cookie-banner a { color: var(--brand); font-weight: 800; }
+.cookie-banner__actions { display: flex; gap: 8px; flex: 0 0 auto; }
+.cookie-banner .btn { min-height: 42px; padding: 8px 14px; box-shadow: none; }
+body.has-cookie-banner { padding-bottom: 108px; }
+.footer-cookie { display: inline; width: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--brand); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.site-footer .footer-cookie { color: #fff; font-weight: 400; }
+.footer-cookie:hover, .footer-cookie:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.noscript-contacts { display: block; margin-top: 8px; }
+html:not(.js) a[data-contact],
+html:not(.js) button[data-contact],
+html:not(.js) .js-phone { display: none !important; }
 @media (max-width: 1180px) {
   .header-actions .text-link { display: none; }
   .nav-toggle { display: block; margin-left: auto; }
@@ -272,7 +283,10 @@ details p { color: var(--muted); padding: 0 0 18px; }
   .brand__text small { display: none; }
   .hero-card { border-radius: 26px; }
   .mini-form, .contact-form, .quiz { padding: 18px; }
-  .cookie { flex-direction: column; align-items: stretch; }
+  .cookie-banner { flex-direction: column; align-items: stretch; bottom: 8px; }
+  .cookie-banner__actions { width: 100%; }
+  .cookie-banner__actions .btn { width: auto; flex: 1 1 0; }
+  body.has-cookie-banner { padding-bottom: 168px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
