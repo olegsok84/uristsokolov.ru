@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор долей наследников — Соколов Олег, Кострома</title>
+  <meta name="description" content="Справочный расчёт долей наследников: супружеская доля, очереди, представление, отказ и обязательная доля. Считает в браузере, данные никуда не отправляются.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://uristsokolov.ru/kalkulyator-doley/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/styles.css" as="style">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#183c45">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Калькулятор долей наследников">
+  <meta property="og:description" content="Супружеская доля, очереди, представление, отказ и обязательная доля. Расчёт остаётся в браузере.">
+  <meta property="og:url" content="https://uristsokolov.ru/kalkulyator-doley/">
+  <meta property="og:image" content="https://uristsokolov.ru/assets/social-preview.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Калькулятор долей наследников",
+      "description": "Справочный расчёт долей наследников: супружеская доля, очереди по закону, право представления, отказ и обязательная доля. Считает в браузере, данные никуда не отправляются.",
+      "url": "https://uristsokolov.ru/kalkulyator-doley/",
+      "inLanguage": "ru",
+      "isAccessibleForFree": true,
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Does not send input to a server.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Соколов Олег Вячеславович",
+        "url": "https://uristsokolov.ru/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Соколов Олег Вячеславович",
+        "url": "https://uristsokolov.ru/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://uristsokolov.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Калькулятор долей наследников",
+          "item": "https://uristsokolov.ru/kalkulyator-doley/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+
+.doley{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#d9dee6;--acc:#1f4e8c;--acc2:#e8f0fb;--warn:#fff4e0;--warnb:#e0a030;--err:#fdeaea;--errb:#c0392b;--ok:#eaf6ee;--okb:#2e8b57}
+.doley, .doley *{box-sizing:border-box}
+.doley{-webkit-text-size-adjust:100%}
+.doley{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.doley .wrap{max-width:1040px;margin:0 auto;padding:16px}
+.doley h1{font-size:1.6rem;margin:.2em 0 .1em}
+.doley h2{font-size:1.2rem;margin:0 0 .6em}
+.doley h3{font-size:1rem;margin:.8em 0 .3em}
+.doley .sub{color:var(--mut);margin:0 0 .8em}
+.doley .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.doley .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.doley button{font:inherit;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:7px;padding:6px 12px}
+.doley button.sec{background:#fff;color:var(--acc)}
+.doley button.ex{background:var(--acc2);color:var(--acc);border-color:#b9cdea;padding:2px 9px;font-size:.85rem}
+.doley button.del{background:#fff;color:#a33;border-color:#e0b5b5;padding:2px 8px}
+.doley button:focus-visible, .doley input:focus-visible, .doley select:focus-visible{outline:3px solid #7aa7e0;outline-offset:1px}
+.doley input, .doley select{font:inherit;padding:5px 7px;border:1px solid #b8c0cc;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.doley input[type=number]{width:5.5em}
+.doley input.w-s{width:4.5em}
+.doley input.w-m{width:11em}
+.doley input.w-l{width:16em}
+.doley label{display:inline-block}
+.doley .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.doley .sc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fbfcfe;font-size:.92rem}
+.doley .sc b{display:block;margin-bottom:2px}
+.doley .sc .art{color:var(--mut);font-size:.82rem;display:block;margin-bottom:5px}
+.doley .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.doley .hd h2{margin:0}
+.doley .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0}
+.doley .heir{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fcfdff}
+.doley .heir .heir{border-left-color:#8aa6cc;background:#fff}
+.doley .heir.dep{border-left-color:#8a5aa8}
+.doley .heir.wl{border-left-color:#c08a2a}
+.doley .tag{font-size:.8rem;color:var(--mut)}
+.doley .note, .doley .warn, .doley .err, .doley .okbox{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem;border:1px solid}
+.doley .note{background:var(--acc2);border-color:#b9cdea}
+.doley .warn{background:var(--warn);border-color:var(--warnb)}
+.doley .err{background:var(--err);border-color:var(--errb)}
+.doley .okbox{background:var(--ok);border-color:var(--okb)}
+.doley .err ul, .doley .warn ul{margin:.2em 0 0 1.1em;padding:0}
+.doley table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+.doley th, .doley td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.doley th{background:#eef2f7}
+.doley td.num{white-space:nowrap}
+.doley .small{font-size:.85rem;color:var(--mut)}
+.doley .cite{color:#27507f;white-space:nowrap}
+.doley ol.steps{padding-left:1.3em}
+.doley ol.steps>li{margin:0 0 10px}
+.doley ol.steps li .st{font-weight:600}
+.doley .frac{font-weight:600;white-space:nowrap}
+.doley .legal li{margin:3px 0}
+.doley .printonly{display:none}
+.doley details summary{cursor:pointer;font-weight:600}
+@media (max-width:640px){.doley .wrap{padding:8px}.doley th, .doley td{padding:4px 5px}.doley table{font-size:.85rem}}
+@media print{
+ .doley{background:#fff;font-size:11pt}
+ .doley .wrap{max-width:none;padding:0}
+ .doley .noprint, .doley .toolbar, .doley button{display:none!important}
+ .doley .printonly{display:block}
+ .doley .card{border:none;padding:0;margin:0 0 8px;break-inside:auto}
+ .doley .card.res{border:none}
+ .doley table, .doley tr, .doley li{break-inside:avoid}
+ .doley h1{font-size:15pt} .doley h2{font-size:12.5pt}
+ .doley a{color:inherit;text-decoration:none}
+ .doley .note, .doley .warn, .doley .err, .doley .okbox{break-inside:avoid}
+}
+
+
+.doley h1, .doley h2, .doley h3, .doley h4 {
+  max-width: none;
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: wrap;
+}
+.doley p { margin: 1em 0; }
+.doley label { font-weight: inherit; color: inherit; gap: 0; }
+.doley input { width: auto; box-shadow: none; }
+.doley select { width: auto; max-width: 100%; box-shadow: none; }
+.doley input:focus, .doley select:focus { outline: none; border-color: #b8c0cc; box-shadow: none; }
+.doley table { min-width: 0; }
+.doley th {
+  background: #eef2f7;
+  color: inherit;
+  font-size: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.doley td:nth-child(2), .doley td:nth-child(n) { font-weight: inherit; color: inherit; }
+.doley td.num { white-space: nowrap; }
+.doley tr:last-child td { border-bottom: 1px solid var(--line); }
+.doley details { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.doley summary { padding: 0; color: inherit; }
+.doley details p { color: inherit; padding: 0; }
+.doley .card { max-width: 100%; overflow-x: auto; }
+.doley ol.steps {
+  list-style: decimal;
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  counter-reset: none;
+  margin: .4em 0;
+}
+.doley ol.steps li {
+  position: static;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-height: 0;
+}
+.doley ol.steps span, .doley ol.steps .st {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  border-radius: 0;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  place-items: normal;
+}
+.doley ol.steps p { color: inherit; margin: .4em 0; }
+.page-calc .calc-intro { padding: 32px 0 8px; }
+.page-calc .calc-follow { padding: 12px 0 56px; }
+.article p.calc-disclaimer {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff4e0;
+  border: 1px solid #e0a030;
+  color: #1c2528;
+}
+@media print {
+  body.page-print .cookie-banner { display: none !important; }
+  .doley .card { overflow: visible; }
+}
+
+  </style>
+</head>
+<body class="page-calc page-print">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="На главную">
+        <span class="brand__mark">ЮС</span>
+        <span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Основная навигация" data-nav>
+        <a href="/#services">Услуги</a>
+        <a href="/#process">Как работаю</a>
+        <a href="/#about">Обо мне</a>
+        <a href="/#prices">Цены</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/voprosy/">Вопросы</a>
+        <a href="/svetofor/">Светофор</a>
+        <a href="/kalkulyator-doley/" aria-current="page">Доли</a>
+        <a href="/#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="text-link" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn btn--small" href="/#consultation">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section article calc-intro no-print">
+      <div class="container article__wrap">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Калькулятор долей наследников</span>
+        </nav>
+        <p class="eyebrow">Наследство · Кострома</p>
+        <h1>Калькулятор долей наследников</h1>
+        <p>Я собрал здесь справочный расчёт долей наследников. Он показывает супружескую долю в общем имуществе, очереди по закону, переход по праву представления, отказ от наследства и обязательную долю.</p>
+        <p>Метки и суммы, которые вы вводите, остаются в браузере. Я не отправляю эти данные и не сохраняю их на сайте.</p>
+        <p class="calc-disclaimer">Расчёт справочный. На доли влияют документы, завещание, брачный договор и позиция нотариуса или суда — итог стоит проверить на консультации.</p>
+      </div>
+    </article>
+
+    <div class="doley" id="doley">
+<div class="wrap">
+<h1>Калькулятор долей наследников</h1>
+<p class="sub">Расчёт долей по закону и по завещанию (раздел V ГК РФ). Точные дроби, проценты и (по желанию) суммы в рублях, с пояснением каждого шага.</p>
+<div class="note noprint"><b>Конфиденциальность.</b> Страница работает только в вашем браузере: внешних запросов нет, ничего не сохраняется и никуда не отправляется. Не вводите ФИО, телефоны и адреса — используйте нейтральные метки («Наследник 1») или короткое условное обозначение.</div>
+<div class="toolbar noprint">
+ <button type="button" class="sec" data-act="clear">Очистить</button>
+ <button type="button" data-act="print">Печать / PDF</button>
+</div>
+<div class="card noprint">
+ <h2>Сценарии и примеры</h2>
+ <p class="small" style="margin-top:0">Кнопка «Пример» подставит готовый набор данных для сценария (текущие данные будут заменены).</p>
+ <div class="grid" id="sc-grid"></div>
+</div>
+<div class="card noprint" id="ed-marital"></div>
+<div class="card noprint" id="ed-heirs"></div>
+<div class="card noprint" id="ed-will"></div>
+<div class="card res" id="results" aria-live="polite"></div>
+<div class="card">
+ <details>
+  <summary>Источники и оговорки</summary>
+  <ul class="legal small">
+   <li>Гражданский кодекс РФ, часть третья: ст. 1114, 1116, 1117, 1141–1146, 1148–1150, 1153–1158, 1161 (КонсультантПлюс, Гарант).</li>
+   <li>Гражданский кодекс РФ, часть первая: ст. 256; Семейный кодекс РФ: ст. 34, 36, 39.</li>
+   <li>Постановление Пленума Верховного Суда РФ от 29.05.2012 № 9 «О судебной практике по делам о наследовании»: п. 31, 32.</li>
+   <li>Методические рекомендации по оформлению наследственных прав (утв. решением Правления ФНП от 25.03.2019, протокол № 03/19), разд. 12 «Расчёт обязательной доли в наследстве».</li>
+   <li>Калькулятор — справочный инструмент для предварительного расчёта. Он не заменяет анализ документов, не учитывает всех возможных обстоятельств и не является юридическим заключением. Тексты норм и актуальную редакцию проверяйте по официальным источникам.</li>
+  </ul>
+ </details>
+</div>
+</div>
+
+    </div>
+
+    <section class="section article calc-follow no-print">
+      <div class="container article__wrap">
+        <aside class="article-cta">
+          <p class="eyebrow">Консультация по наследству</p>
+          <h2>Проверить расчёт по документам</h2>
+          <p>Консультация по наследству — от 3 000 ₽. Напишите, кто в семье, есть ли завещание или брачный договор и кто уже принял наследство. Посмотрю документы и скажу, сходится ли схема.</p>
+          <div class="article-cta__actions">
+            <a class="btn btn--secondary" href="/#consultation">Записаться на консультацию</a>
+          </div>
+          <p class="article-cta__contacts">
+            <a data-contact="tel" data-goal="click_phone" href="/#contacts"><span data-contact-text="phone">+7 920 382 95 93 (замените пробелы)</span></a>
+            <a href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Telegram @Juristsokolov</a>
+            <a data-contact="mailto" data-goal="click_email" href="/#contacts"><span data-contact-text="email">jurist и sokolov, затем @mail.ru</span></a>
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand brand--footer" href="/"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
+        <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
+        <div class="footer__contacts">
+          <a data-contact="tel" href="/#contacts"><span data-contact-text="phone"></span></a>
+          <a href="https://t.me/Juristsokolov" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <span class="js-phone">Max: <span data-contact-text="phone"></span></span>
+          <a data-contact="mailto" href="/#contacts"><span data-contact-text="email"></span></a>
+          <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
+          <span>Кострома · приём по записи и онлайн</span>
+          <span>8:00–18:00, по записи</span>
+          <span class="footer__requisites">Соколов Олег Вячеславович, ИНН 440124298308</span>
+        </div>
+      </div>
+      <nav aria-label="Дополнительная навигация">
+        <a href="/#services">Услуги</a>
+        <a href="/#prices">Цены</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/voprosy/">Вопросы</a>
+        <a href="/svetofor/">Светофор рисков</a>
+        <a href="/kalkulyator-doley/" aria-current="page">Калькулятор долей</a>
+        <a href="/privacy/">Политика персональных данных</a>
+        <a href="/soglasie/">Согласие на обработку персональных данных</a>
+        <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
+      </nav>
+      <div class="footer__legal">
+        <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>
+        <p>Кострома · приём по записи и онлайн</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+(function(){
+'use strict';
+/* ===== Точная арифметика: рациональные числа на BigInt ===== */
+function babs(a){return a<0n?-a:a;}
+function gcd(a,b){a=babs(a);b=babs(b);while(b!==0n){var t=a%b;a=b;b=t;}return a;}
+function Q(n,d){if(d===undefined)d=1n;if(d===0n)throw new Error('div0');if(d<0n){n=-n;d=-d;}var g=gcd(n,d);if(g===0n)g=1n;this.n=n/g;this.d=d/g;}
+Q.prototype.add=function(o){return new Q(this.n*o.d+o.n*this.d,this.d*o.d);};
+Q.prototype.sub=function(o){return new Q(this.n*o.d-o.n*this.d,this.d*o.d);};
+Q.prototype.mul=function(o){return new Q(this.n*o.n,this.d*o.d);};
+Q.prototype.div=function(o){return new Q(this.n*o.d,this.d*o.n);};
+Q.prototype.cmp=function(o){var x=this.n*o.d-o.n*this.d;return x<0n?-1:(x>0n?1:0);};
+Q.prototype.isZero=function(){return this.n===0n;};
+Q.prototype.str=function(){return this.d===1n?this.n.toString():this.n.toString()+'/'+this.d.toString();};
+function q(n,d){return new Q(BigInt(n),d===undefined?1n:BigInt(d));}
+var ZERO=q(0),ONE=q(1),HALF=q(1,2);
+function sumQ(a){var s=ZERO;a.forEach(function(x){s=s.add(x);});return s;}
+function maxQ(a,b){return a.cmp(b)>=0?a:b;}
+function pctStr(x){var sc=10000n;var num=x.n*100n*sc;var exact=(num%x.d===0n);var r=(num*2n+x.d)/(2n*x.d);var ip=r/sc;var fp=(r%sc).toString();while(fp.length<4)fp='0'+fp;fp=fp.replace(/0+$/,'');return (exact?'':'≈ ')+ip.toString()+(fp?','+fp:'')+' %';}
+function fq(x){return x.str()+' ('+pctStr(x)+')';}
+function moneyFmt(cents){var rub=cents/100n,kop=(cents%100n).toString();while(kop.length<2)kop='0'+kop;return rub.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+','+kop+'\u00a0₽';}
+function amountOf(share,V){var v=share.mul(V);var c=(v.n*200n+v.d)/(2n*v.d);return moneyFmt(c);}
+function pint(s){s=String(s===undefined||s===null?'':s).trim();return /^\d{1,9}$/.test(s)?BigInt(s):null;}
+function parseMoney(s){s=String(s).replace(/[\s\u00a0]/g,'').replace(',','.');var m=/^(\d{1,13})(?:\.(\d{1,2}))?$/.exec(s);if(!m)return null;var f=(m[2]||'');while(f.length<2)f+='0';return new Q(BigInt(m[1])*100n+BigInt(f),100n);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ===== Справочники ===== */
+var ORDERS={
+ 1:{art:'ст. 1142 ГК РФ',title:'Первая очередь',desc:'дети, супруг и родители наследодателя (п. 1 ст. 1142 ГК РФ). Внуки наследодателя и их потомки наследуют по праву представления (п. 2 ст. 1142).',types:['spouse','child','parent']},
+ 2:{art:'ст. 1143 ГК РФ',title:'Вторая очередь',desc:'полнородные и неполнородные братья и сёстры, дедушка и бабушка как со стороны отца, так и со стороны матери (п. 1 ст. 1143 ГК РФ). Дети умерших братьев и сестёр (племянники) наследуют по праву представления (п. 2 ст. 1143).',types:['sibling','grand']},
+ 3:{art:'ст. 1144 ГК РФ',title:'Третья очередь',desc:'полнородные и неполнородные братья и сёстры родителей наследодателя — дяди и тёти (п. 1 ст. 1144 ГК РФ). Двоюродные братья и сёстры наследуют по праву представления (п. 2 ст. 1144).',types:['uncle']},
+ 4:{art:'п. 1–2 ст. 1145 ГК РФ',title:'Четвёртая очередь',desc:'родственники третьей степени родства — прадедушки и прабабушки наследодателя (абз. 2 п. 2 ст. 1145 ГК РФ).',types:['ggp']},
+ 5:{art:'п. 1–2 ст. 1145 ГК РФ',title:'Пятая очередь',desc:'родственники четвёртой степени родства — дети родных племянников и племянниц (двоюродные внуки и внучки) и родные братья и сёстры дедушек и бабушек (двоюродные дедушки и бабушки) (п. 2 ст. 1145 ГК РФ).',types:['g5a','g5b']},
+ 6:{art:'п. 1–2 ст. 1145 ГК РФ',title:'Шестая очередь',desc:'родственники пятой степени родства — дети двоюродных внуков и внучек (двоюродные правнуки), дети двоюродных братьев и сестёр (двоюродные племянники) и дети двоюродных дедушек и бабушек (двоюродные дяди и тёти) (п. 2 ст. 1145 ГК РФ).',types:['g6a','g6b','g6c']},
+ 7:{art:'п. 3 ст. 1145 ГК РФ',title:'Седьмая очередь',desc:'пасынки, падчерицы, отчим и мачеха наследодателя (п. 3 ст. 1145 ГК РФ).',types:['step1','step2']},
+ 8:{art:'п. 3 ст. 1148 ГК РФ',title:'Восьмая очередь',desc:'нетрудоспособные иждивенцы, не относящиеся к наследникам по закону (п. 2–3 ст. 1148 ГК РФ), когда других наследников по закону нет; а также когда никто из наследников предшествующих очередей не может или не хочет наследовать (подп. «д» п. 31 Пленума ВС РФ № 9).',types:[]}
+};
+var TYPES={
+ spouse:{label:'Супруг(а)',repr:null},
+ child:{label:'Ребёнок (в т. ч. усыновлённый)',repr:'deep',kid:'внук/внучка или более дальний потомок (п. 2 ст. 1142 ГК РФ)'},
+ parent:{label:'Родитель (в т. ч. усыновитель)',repr:null},
+ sibling:{label:'Брат или сестра (полнородные и неполнородные)',repr:'one',kid:'племянник/племянница (п. 2 ст. 1143 ГК РФ)'},
+ grand:{label:'Дедушка или бабушка (со стороны отца или матери)',repr:null},
+ uncle:{label:'Дядя или тётя (брат/сестра родителя)',repr:'one',kid:'двоюродный брат/сестра (п. 2 ст. 1144 ГК РФ)'},
+ ggp:{label:'Прадедушка или прабабушка',repr:null},
+ g5a:{label:'Двоюродный внук/внучка (ребёнок родного племянника)',repr:null},
+ g5b:{label:'Двоюродный дедушка или бабушка',repr:null},
+ g6a:{label:'Двоюродный правнук/правнучка',repr:null},
+ g6b:{label:'Двоюродный племянник/племянница',repr:null},
+ g6c:{label:'Двоюродный дядя или тётя',repr:null},
+ step1:{label:'Пасынок или падчерица',repr:null},
+ step2:{label:'Отчим или мачеха',repr:null},
+ dep:{label:'Нетрудоспособный иждивенец (ст. 1148 ГК РФ)',repr:null}
+};
+var STATUS={
+ accept:'Принимает наследство',
+ dead:'Умер(ла) до открытия наследства или одновременно с наследодателем (п. 2 ст. 1114)',
+ unworthy:'Отстранён как недостойный наследник (ст. 1117)',
+ renounce:'Отказался без указания лица (ст. 1157, п. 1 ст. 1161)',
+ renounceTo:'Отказался в пользу другого лица (ст. 1158)',
+ noaccept:'Не принял наследство (ст. 1154, п. 1 ст. 1161)',
+ transmit:'Умер(ла) после открытия наследства, не успев принять (ст. 1156)'
+};
+var STATUS_SHORT={accept:'принимает',dead:'умер до открытия наследства',unworthy:'недостойный (ст. 1117)',renounce:'отказ без указания лица',renounceTo:'отказ в пользу другого лица',noaccept:'не принял наследство',transmit:'трансмиссия (ст. 1156)'};
+
+/* ===== Состояние ===== */
+var S;var uid=0;
+function nid(){uid++;return 'n'+uid;}
+function blank(){return {common:false,ownN:'1',ownD:'2',value:'',order:1,roots:[],deps:[],willOn:false,will:[]};}
+function mk(type,o){var n={id:nid(),label:'',type:type,status:'accept',to:'',toLabel:'',flag:'none',kids:[],tr:[],mand:false};if(o)for(var k in o)n[k]=o[k];return n;}
+function mkKid(o){return mk('desc',o);}
+function mkTr(o){var t={id:nid(),label:'',w:'1',status:'accept'};if(o)for(var k in o)t[k]=o[k];return t;}
+function mkDep(o){return mk('dep',Object.assign({kind:'2',ord:'2',dis:true,sup:true,coh:true},o||{}));}
+function mkWill(o){var w={id:nid(),label:'',num:'1',den:'1',ref:'',status:'accept'};if(o)for(var k in o)w[k]=o[k];return w;}
+
+/* ===== Именование и представление ===== */
+function setRepr(n,r){n.repr=r;n.kids.forEach(function(k){setRepr(k,r==='deep'?'deep':null);});}
+function nameKids(n,rootType){
+ n.kids.forEach(function(k,j){k._num=n._num+'.'+(j+1);k._name=(k.label||'').trim()||('Потомок '+k._num);k._tl=(TYPES[rootType]&&TYPES[rootType].kid)||'потомок';nameKids(k,rootType);});
+ n.tr.forEach(function(t,j){t._num=n._num+'.'+(j+1);t._name=(t.label||'').trim()||('Наследник по трансмиссии '+t._num);t._tl='наследник умершего наследника (трансмиссия, ст. 1156)';});
+}
+function assignNames(S){
+ var i=0;
+ S.roots.forEach(function(n){i++;n._num=String(i);n._name=(n.label||'').trim()||('Наследник '+i);n._tl=(TYPES[n.type]||{label:'?'}).label;setRepr(n,(TYPES[n.type]||{}).repr||null);nameKids(n,n.type);});
+ var k=0;
+ S.deps.forEach(function(d){k++;d._num='д'+k;d._name=(d.label||'').trim()||('Иждивенец '+k);d._tl=d.kind==='1'?'нетрудоспособный иждивенец, родственник последующей очереди (п. 1 ст. 1148 ГК РФ)':'нетрудоспособный иждивенец, не родственник (п. 2 ст. 1148 ГК РФ)';d.repr=null;d.kids=[];nameKids(d,'dep');});
+ var j=0;
+ S.will.forEach(function(w){j++;w._name=(w.label||'').trim()||('Лицо по завещанию '+j);});
+}
+function included(n){
+ if(n.status==='unworthy')return false;
+ if(n.status==='dead'){if(!n.repr||n.flag==='unworthy')return false;return n.kids.some(included);}
+ return true;
+}
+function depProblem(d,order){
+ if(!d.dis)return 'не отмечена нетрудоспособность ко дню открытия наследства (п. 1–2 ст. 1148; подп. «б» п. 31 Пленума № 9)';
+ if(!d.sup)return 'не отмечено, что он не менее года до смерти находился на иждивении наследодателя (п. 1–2 ст. 1148)';
+ if(d.kind==='2'&&!d.coh)return 'для иждивенца, не относящегося к кругу наследников по закону, необходимо совместное проживание не менее года (п. 2 ст. 1148; подп. «в» п. 31 Пленума № 9)';
+ if(d.kind==='1'){
+  if(order===8)return 'п. 1 ст. 1148 относится к родственникам 2–7 очередей, не входящим в круг призванной очереди; при 8-й очереди такой иждивенец сам был бы наследником своей очереди';
+  var o=parseInt(d.ord,10);
+  if(!(o>order))return 'по п. 1 ст. 1148 иждивенец должен быть родственником очереди, более поздней, чем призванная (иначе он наследует как обычный наследник своей очереди)';
+ }
+ return '';
+}
+function holderOf(n){return n.type==='dep'||((n.type==='child'||n.type==='spouse'||n.type==='parent')&&n.mand);}
+
+function mkLeaf(n,share,chain,trans,st){
+ return {id:n.id,name:n._name,typeLabel:n._tl,status:st||n.status,node:n,init:share,chain:chain,rep:chain.length>0&&!trans,trans:!!trans,holder:(!trans&&chain.length===0&&holderOf(n)),to:n.to,toLabel:n.toLabel};
+}
+function expand(n,share,chain,ctx,R){
+ if(n.status==='dead'){
+  var ks=n.kids.filter(included);
+  var part=share.div(q(ks.length));
+  ctx.rep.push({name:n._name,share:share,kids:ks.map(function(k){return k._name;}),part:part,tl:n._tl,node:n});
+  ks.forEach(function(k){expand(k,part,chain.concat([n._name]),ctx,R);});
+  return;
+ }
+ if(n.status==='transmit'){
+  if(!n.tr.length){R.errors.push('«'+n._name+'»: при трансмиссии добавьте наследников умершего наследника (п. 1 ст. 1156 ГК РФ).');ctx.leaves.push(mkLeaf(n,share,chain,false,'noaccept'));return;}
+  var ws=[],W=0n,bad=false;
+  n.tr.forEach(function(t){var w=pint(t.w);if(w===null||w===0n){bad=true;}else{W+=w;ws.push([t,w]);}});
+  if(bad){R.errors.push('«'+n._name+'»: вес каждого наследника по трансмиссии — целое число больше 0.');ctx.leaves.push(mkLeaf(n,share,chain,false,'noaccept'));return;}
+  var rec={name:n._name,share:share,parts:[]};
+  ws.forEach(function(p){var t=p[0];var sh=share.mul(new Q(p[1],W));var lf={id:t.id,name:t._name,typeLabel:t._tl,status:t.status,node:t,init:sh,chain:chain.concat([n._name]),rep:false,trans:true,holder:false,to:'',toLabel:''};ctx.leaves.push(lf);rec.parts.push(lf);});
+  ctx.trl.push(rec);
+  return;
+ }
+ ctx.leaves.push(mkLeaf(n,share,chain,false));
+}
+/* приращение (п. 1 ст. 1161) и отказ в пользу (ст. 1158) */
+function accrue(leaves,R){
+ var lost=ZERO,gain={},others=[],recv=[];
+ leaves.forEach(function(l){
+  if(l.status==='renounce'||l.status==='noaccept'){lost=lost.add(l.init);}
+  else if(l.status==='renounceTo'){
+   if(l.to==='__other'){others.push({from:l,q:l.init});}
+   else{
+    var t=null;leaves.forEach(function(x){if(x.id===l.to)t=x;});
+    if(!t||t.id===l.id||t.status!=='accept'){R.errors.push('«'+l.name+'»: отказ в пользу — выберите другого наследника, который принимает наследство, или «иное лицо» (п. 1 ст. 1158 ГК РФ).');lost=lost.add(l.init);}
+    else{gain[t.id]=(gain[t.id]||ZERO).add(l.init);}
+   }
+  }else if(l.status==='accept'){recv.push(l);}
+ });
+ var rs=sumQ(recv.map(function(l){return l.init;}));
+ var accr={},fin={};
+ leaves.forEach(function(l){fin[l.id]=ZERO;accr[l.id]=ZERO;});
+ var fell=false;
+ if(!lost.isZero()&&rs.isZero())fell=true;
+ recv.forEach(function(l){
+  var a=(!lost.isZero()&&!rs.isZero())?lost.mul(l.init).div(rs):ZERO;
+  accr[l.id]=a;
+  fin[l.id]=l.init.add(a).add(gain[l.id]||ZERO);
+ });
+ return {lost:lost,gain:gain,others:others,accr:accr,fin:fin,fell:fell,recvSum:rs};
+}
+function distributeU(U,recv){
+ var res={},i;
+ var Rsum=sumQ(recv.map(function(r){return r.floor;}));
+ if(recv.length===0)return res;
+ if(!Rsum.isZero()&&Rsum.cmp(U)>=0){
+  recv.forEach(function(r){res[r.id]=r.floor.isZero()?ZERO:U.mul(r.floor).div(Rsum);});
+  return res;
+ }
+ var fixed={};
+ for(var it=0;it<50;it++){
+  var fs=ZERO,W=ZERO;
+  recv.forEach(function(r){if(fixed[r.id])fs=fs.add(r.floor);else W=W.add(r.f);});
+  var rem=U.sub(fs),changed=false;
+  recv.forEach(function(r){
+   if(fixed[r.id])return;
+   var a=W.isZero()?ZERO:rem.mul(r.f).div(W);res[r.id]=a;
+   if(!r.floor.isZero()&&a.cmp(r.floor)<0){fixed[r.id]=true;changed=true;}
+  });
+  if(!changed)break;
+ }
+ recv.forEach(function(r){if(fixed[r.id])res[r.id]=r.floor;});
+ var used=sumQ(recv.map(function(r){return res[r.id]||ZERO;}));
+ var left=U.sub(used);
+ if(left.cmp(ZERO)>0){
+  var fsum=sumQ(recv.map(function(r){return r.f;}));
+  recv.forEach(function(r){res[r.id]=res[r.id].add(left.mul(r.f).div(fsum));});
+ }
+ return res;
+}
+
+function C(s){return '<span class="cite">('+s+')</span>';}
+function compute(S){
+ var R={errors:[],warnings:[],steps:[],rows:[],E:ONE,own:ZERO,V:null,sum:null,leaves:[],notes:[]};
+ assignNames(S);
+ var order=S.order;
+ function err(m){R.errors.push(m);}
+ function warn(m){R.warnings.push(m);}
+ function step(t,h){R.steps.push({t:t,h:h});}
+ /* --- 1. супружеская доля --- */
+ var E=ONE,own=ZERO;
+ if(S.common){
+  var nn=pint(S.ownN),dd=pint(S.ownD);
+  if(nn===null||dd===null||dd===0n||nn===0n||nn>dd){err('Доля пережившего супруга в общем имуществе: введите дробь больше 0 и не больше 1 (по умолчанию 1/2).');own=HALF;}
+  else own=new Q(nn,dd);
+  E=ONE.sub(own);
+  if(E.isZero())err('При такой супружеской доле наследственная масса равна нулю — делить нечего.');
+ }
+ R.E=E;R.own=own;
+ var V=null;
+ if(String(S.value).trim()!==''){V=parseMoney(S.value);if(V===null){err('Стоимость имущества: введите число, например 3500000 или 3 500 000,50 (не более двух знаков после запятой).');}}
+ R.V=V;
+ if(S.common){
+  var h1='<p>Имущество нажито в браке и является общей совместной собственностью супругов '+C('п. 1 ст. 256 ГК РФ; п. 1–2 ст. 34 СК РФ')+'. По общему правилу доли супругов в общем имуществе равны '+C('п. 1 ст. 39 СК РФ')+', поэтому переживший супруг сохраняет за собой <b class="frac">'+own.str()+'</b> как собственник. Это <b>не наследство</b>, и право на неё не зависит от того, наследует ли он вообще '+C('ст. 1150 ГК РФ')+'. В состав наследства входит только доля умершего супруга: <b class="frac">'+E.str()+'</b> всего имущества '+C('ст. 1150 ГК РФ')+'. Дальше доли наследников считаются от этой части, а в итоговой таблице пересчитываются на всё имущество.</p>';
+  if(own.cmp(HALF)!==0)h1+='<p class="small">Вы указали долю пережившего супруга '+own.str()+' вместо 1/2 — расчёт сделан по вашим данным.</p>';
+  h1+='<p class="small">Равенство долей — общее правило. Иное возможно, например при брачном договоре '+C('п. 1 ст. 256 ГК РФ; п. 1 ст. 39 СК РФ')+', совместном завещании супругов или наследственном договоре '+C('ст. 1150 ГК РФ')+', а суд вправе отступить от равенства долей '+C('п. 2 ст. 39 СК РФ')+'. Калькулятор этого не проверяет: при необходимости измените размер доли в поле выше.</p>';
+  step('Супружеская доля (выделяется до наследования)',h1);
+ }else{
+  step('Состав наследства: имущество не является общим','<p>Весь объект включается в наследственную массу <b class="frac">1</b>. Имущество не входит в общее имущество супругов, если оно принадлежало супругу до брака либо получено во время брака в дар, в порядке наследования или по иным безвозмездным сделкам '+C('п. 1 ст. 36 СК РФ; п. 2 ст. 256 ГК РФ')+'. Жильё, полученное в порядке приватизации, — тоже личное имущество супруга, участвовавшего в приватизации, поскольку это безвозмездная сделка (ст. 36 СК РФ; п. 4 Постановления Пленума ВС РФ от 05.11.1998 № 15). Если имущество нажито в браке, включите соответствующую галочку выше — тогда будет выделена супружеская доля.</p>');
+ }
+ /* --- 2. очередь и «головы» --- */
+ var O=ORDERS[order];
+ if(order===8&&S.roots.length)warn('Для 8-й очереди родственники не вносятся — список наследников по очередям проигнорирован.');
+ var heads=[],dropped=[];
+ if(order!==8){S.roots.forEach(function(r){if(included(r))heads.push(r);else dropped.push(r);});}
+ var spouses=heads.filter(function(h){return h.type==='spouse';}).length;
+ if(spouses>1)err('Супруг может быть только один (п. 1 ст. 1142 ГК РФ): оставлено несколько записей «Супруг(а)».');
+ S.deps.forEach(function(d){var why=depProblem(d,order);if(why)warn('«'+d._name+'» не учитывается как иждивенец: '+why+'.');else heads.push(d);});
+ if(!heads.length){
+  err(order===8?'Для 8-й очереди добавьте хотя бы одного нетрудоспособного иждивенца (п. 2–3 ст. 1148 ГК РФ).':'Добавьте хотя бы одного наследника выбранной очереди — иначе делить не между кем. Если наследники этой очереди отсутствуют, не могут наследовать или все отказались, призывается следующая очередь (абз. 2 п. 1 ст. 1141 ГК РФ).');
+  return R;
+ }
+ var H=heads.length,each=ONE.div(q(H));
+ var ctx={leaves:[],rep:[],trl:[]};
+ heads.forEach(function(h){expand(h,each,[],ctx,R);});
+ var leaves=ctx.leaves;R.leaves=leaves;
+ var h2='<p>Наследники по закону призываются по очередям '+C('п. 1 ст. 1141 ГК РФ')+'. Наследники каждой следующей очереди наследуют, только если нет наследников предшествующих: они отсутствуют, не имеют права наследовать, отстранены '+C('ст. 1117')+', лишены наследства '+C('п. 1 ст. 1119')+', никто из них не принял наследство или все отказались '+C('абз. 2 п. 1 ст. 1141 ГК РФ')+'.</p>';
+ h2+='<p>Выбрана <b>'+esc(O.title.toLowerCase())+'</b> '+C(O.art)+': '+esc(O.desc)+'</p>';
+ h2+='<p>Наследники одной очереди наследуют в равных долях, за исключением наследников по праву представления '+C('п. 2 ст. 1141 ГК РФ')+'. Призвано <b>'+H+'</b> '+(H===1?'наследник (линия)':'наследников (линий)')+' — исходная доля каждого <b class="frac">'+each.str()+'</b> наследственной массы'+(order===8?'':' (иждивенцы, если они указаны, считаются наравне с наследниками призванной очереди '+C('п. 1–2 ст. 1148')+')')+'.</p>';
+ step('Очередь и равные доли',h2);
+ /* --- 3. представление --- */
+ if(dropped.length||ctx.rep.length){
+  var h3='';
+  ctx.rep.forEach(function(r){
+   h3+='<p><b>'+esc(r.name)+'</b> умер(ла) до открытия наследства или одновременно с наследодателем '+C('п. 2 ст. 1114')+'. Его доля <span class="frac">'+r.share.str()+'</span> переходит по праву представления к потомкам и делится между ними поровну '+C('п. 1 ст. 1146 ГК РФ; '+(r.node.type==='child'||r.node.repr==='deep'&&r.node.type==='desc'?'п. 2 ст. 1142':r.node.type==='sibling'?'п. 2 ст. 1143':'п. 2 ст. 1144'))+': '+r.kids.map(esc).join(', ')+' — по <span class="frac">'+r.part.str()+'</span>.</p>';
+  });
+  dropped.forEach(function(r){
+   var why;
+   if(r.status==='unworthy')why='отстранён(а) как недостойный наследник '+C('ст. 1117')+': его доля не учитывается, наследование идёт так, как если бы его не было; по праву представления потомки вместо живого недостойного наследника не наследуют '+C('п. 1 ст. 1146 — представление только за умершего')+'.';
+   else if(r.status==='dead'&&r.flag==='unworthy')why='умер(ла) до открытия наследства, но не имел(а) бы права наследовать как недостойный наследник — его потомки по праву представления не наследуют '+C('п. 3 ст. 1146 ГК РФ')+'.';
+   else if(r.status==='dead'&&!r.repr)why='умер(ла) до открытия наследства; для этой категории родственников право представления не предусмотрено '+C('п. 2 ст. 1142, п. 2 ст. 1143, п. 2 ст. 1144; п. 1 ст. 1146')+', поэтому его доля не возникает, а доли остальных наследников определяются без него '+C('п. 2 ст. 1141')+'.';
+   else why='у умершего(ей) нет потомков, которые могли бы наследовать по праву представления (не указаны или отстранены) — доля не возникает.';
+   h3+='<p><b>'+esc(r.name)+'</b> '+why+'</p>';
+  });
+  h3+='<p class="small">Если потомок, наследующий по праву представления, сам умер до открытия наследства, его часть делится так же между его потомками '+C('п. 1 ст. 1146; п. 2 ст. 1142 — «внуки и их потомки»')+'. Для племянников и двоюродных братьев и сестёр представление ограничено первым поколением: законом названы только «дети» умерших '+C('п. 2 ст. 1143; п. 2 ст. 1144')+'. Потомки наследника, лишённого наследства завещателем, не представляют '+C('п. 2 ст. 1146')+' — это обстоятельство калькулятор отдельно не моделирует.</p>';
+  step('Право представления',h3);
+ }
+ /* --- иждивенцы --- */
+ var depHeads=heads.filter(function(h){return h.type==='dep';});
+ if(depHeads.length){
+  var h4='<p>Нетрудоспособные иждивенцы наследодателя наследуют <b>вместе и наравне</b> с наследниками призванной очереди '+C('п. 1–2 ст. 1148 ГК РФ')+', то есть учитываются как ещё один наследник в равных долях. Условия: нетрудоспособность ко дню открытия наследства и нахождение на иждивении не менее года до смерти; для лиц, не входящих в круг наследников по закону, также совместное проживание '+C('п. 1–2 ст. 1148; подп. «б», «в» п. 31 Пленума ВС РФ № 9')+'.</p>';
+  if(order===8)h4+='<p>Других наследников по закону нет, поэтому иждивенцы наследуют самостоятельно как наследники восьмой очереди '+C('п. 3 ст. 1148 ГК РФ; подп. «д» п. 31 Пленума ВС РФ № 9')+', в равных долях.</p>';
+  h4+='<p>Иждивенцы: '+depHeads.map(function(d){return esc(d._name);}).join(', ')+'. Нетрудоспособность и иждивение подтверждаются документами; калькулятор принимает ваши отметки.</p>';
+  step('Нетрудоспособные иждивенцы',h4);
+ }
+ /* --- трансмиссия --- */
+ if(ctx.trl.length){
+  var h5='';
+  ctx.trl.forEach(function(t){
+   h5+='<p><b>'+esc(t.name)+'</b> умер(ла) после открытия наследства, не успев его принять. Право принять причитавшуюся ему долю <span class="frac">'+t.share.str()+'</span> перешло к его наследникам '+C('п. 1 ст. 1156 ГК РФ')+'. Эта доля разделена между ними '+(t.parts.every(function(p){return p.init.cmp(t.parts[0].init)===0;})?'поровну':'пропорционально указанным весам')+': '+t.parts.map(function(p){return esc(p.name)+' — <span class="frac">'+p.init.str()+'</span>';}).join('; ')+'.</p>';
+  });
+  h5+='<p class="small">Трансмиссия — не отдельная очередь: наследники умершего наследника наследуют ту долю, которая причиталась ему. Право на принятие в порядке трансмиссии не входит в состав наследства, открывшегося после его смерти '+C('п. 1 ст. 1156')+'; срок принятия — оставшийся, но не менее трёх месяцев '+C('п. 2 ст. 1156')+'. Права на обязательную долю в порядке трансмиссии не переходят '+C('п. 3 ст. 1156')+'. Деление между наследниками умершего наследника зависит от его завещания и его круга наследников — здесь принято «поровну» или по весам, которые вы указали; при необходимости проверьте это отдельно.</p>';
+  step('Наследственная трансмиссия',h5);
+ }
+ /* --- 4. отказы, непринятие, приращение --- */
+ var acc=accrue(leaves,R);
+ var n_ren=leaves.filter(function(l){return l.status==='renounce';}),n_na=leaves.filter(function(l){return l.status==='noaccept';}),n_to=leaves.filter(function(l){return l.status==='renounceTo';});
+ var willFull=false,willSum=ZERO;
+ if(S.willOn){S.will.forEach(function(b){var a=pint(b.num),d=pint(b.den);if(a!==null&&d!==null&&d!==0n)willSum=willSum.add(new Q(a,d));});willFull=willSum.cmp(ONE)===0;}
+ if(n_to.length&&S.willOn&&willFull)err('Отказ в пользу другого лица не допускается, если всё имущество завещано назначенным наследникам '+'(п. 1 ст. 1158 ГК РФ, абз. 2). Выберите «без указания лица» или измените завещание.');
+ n_to.forEach(function(l){if(l.holder&&S.willOn)err('«'+l.name+'»: отказ в пользу других лиц от обязательной доли не допускается (п. 1 ст. 1158 ГК РФ). Выберите «без указания лица» или снимите отметку об обязательной доле.');});
+ if(n_ren.length||n_na.length||n_to.length||acc.fell){
+  var h6='';
+  n_ren.forEach(function(l){h6+='<p><b>'+esc(l.name)+'</b> отказался от наследства, не указав, в чью пользу '+C('п. 1 ст. 1157 ГК РФ')+'. Его доля <span class="frac">'+l.init.str()+'</span> «отпадает» и прирастает к долям остальных наследников.</p>';});
+  n_na.forEach(function(l){h6+='<p><b>'+esc(l.name)+'</b> не принял наследство '+C('ст. 1154 ГК РФ')+'. Его доля <span class="frac">'+l.init.str()+'</span> «отпадает» и прирастает к долям остальных наследников.</p>';});
+  n_to.forEach(function(l){var t=l.to==='__other'?(l.toLabel||'иное лицо'):(leaves.filter(function(x){return x.id===l.to;})[0]||{name:'?'}).name;h6+='<p><b>'+esc(l.name)+'</b> отказался в пользу «'+esc(t)+'» '+C('п. 1 ст. 1157; п. 1 ст. 1158 ГК РФ')+': доля <span class="frac">'+l.init.str()+'</span> переходит к этому лицу, а не распределяется между остальными.'+(l.to==='__other'?' Отказ допускается только в пользу наследников по завещанию или наследников по закону любой очереди, не лишённых наследства, а также наследников по праву представления или трансмиссии '+C('п. 1 ст. 1158')+' — проверьте, что выбранное лицо входит в этот круг.':'')+'</p>';});
+  if(!acc.lost.isZero()&&!acc.fell){h6+='<p>Освободившаяся часть <span class="frac">'+acc.lost.str()+'</span> переходит к наследникам по закону, призванным к наследованию, пропорционально их наследственным долям '+C('п. 1 ст. 1161 ГК РФ')+'. Общая сумма исходных долей принявших наследство — <span class="frac">'+acc.recvSum.str()+'</span>; каждая доля умножается на <span class="frac">'+acc.recvSum.add(acc.lost).div(acc.recvSum).str()+'</span>.</p>';}
+  if(acc.fell){h6+='<p class="err">Все наследники призванной очереди отпали (отказались или не приняли наследство). Тогда наследство переходит к наследникам следующей очереди '+C('абз. 2 п. 1 ст. 1141 ГК РФ')+' — выберите следующую очередь и внесите её наследников.</p>';}
+  h6+='<p class="small">Отказ от наследства не может быть изменён или взят обратно '+C('п. 3 ст. 1157')+'; отказаться от части причитающегося наследства нельзя, кроме случая нескольких оснований призвания '+C('п. 3 ст. 1158')+'. Потомки отказавшегося не наследуют вместо него: право представления возникает только когда наследник умер до открытия наследства или одновременно с наследодателем '+C('п. 1 ст. 1146')+'.</p>';
+  step('Отказ, непринятие и приращение долей',h6);
+  if(acc.fell)err('Все наследники выбранной очереди отпали — выберите следующую очередь.');
+ }
+ /* --- строки результата --- */
+ var rowsByKey={},rowList=[];
+ function getRow(key,name,tl,status){if(!rowsByKey[key]){rowsByKey[key]={key:key,name:name,tl:tl,status:status,items:[],total:ZERO,ownWhole:ZERO};rowList.push(rowsByKey[key]);}return rowsByKey[key];}
+ function addItem(row,text,v){if(v.isZero())return;row.items.push([text,v]);row.total=row.total.add(v);}
+ leaves.forEach(function(l){getRow(l.id,l.name,l.typeLabel,l.status);});
+ var willResult=null;
+ if(!S.willOn){
+  leaves.forEach(function(l){
+   var row=rowsByKey[l.id];
+   if(l.status==='accept'){
+    addItem(row,'по закону'+(l.rep?' (по праву представления)':'')+(l.trans?' (по трансмиссии)':''),l.init);
+    addItem(row,'приращение (п. 1 ст. 1161)',acc.accr[l.id]);
+    addItem(row,'отказ в его пользу (ст. 1158)',acc.gain[l.id]||ZERO);
+   }
+  });
+  acc.others.forEach(function(o,i){var row=getRow('other'+o.from.id,o.from.toLabel||'Иное лицо','лицо, в пользу которого оформлен отказ','accept');addItem(row,'отказ в его пользу ('+o.from.name+', ст. 1158)',o.q);});
+ }else{
+  willResult=willPhase(S,R,leaves,acc,getRow,addItem,rowsByKey,step);
+ }
+ /* --- итоговая таблица --- */
+ var spLeaf=null;
+ leaves.forEach(function(l){if(l.node.type==='spouse'&&!l.trans&&l.chain.length===0)spLeaf=l;});
+ if(S.common){
+  if(spLeaf)rowsByKey[spLeaf.id].ownWhole=own;
+  else{var sr=getRow('spouse-own','Переживший супруг','собственник доли в общем имуществе (не наследник в расчёте)','');sr.ownWhole=own;}
+ }
+ var totalWhole=ZERO;
+ rowList.forEach(function(r){r.whole=r.total.mul(E).add(r.ownWhole);totalWhole=totalWhole.add(r.whole);if(V)r.amount=amountOf(r.whole,V);});
+ R.rows=rowList;R.sum=totalWhole;
+ if(totalWhole.cmp(ONE)!==0&&!R.errors.length)warn('Сумма распределённых долей равна '+totalWhole.str()+', а не 1: часть имущества не распределена (возможно, следующая очередь).');
+ var hres='<p>Итоговые доли получены сложением по каждому наследнику. '+(S.common?'Столбец «во всём имуществе» = доля в наследственной массе × '+E.str()+' (+ супружеская доля '+own.str()+' пережившего супруга).':'Имущество не общее, поэтому доли в наследственной массе и во всём имуществе совпадают.')+(V?' Суммы в рублях — справочный пересчёт от введённой стоимости, округление до копеек.':'')+'</p>';
+ step('Итог',hres);
+ return R;
+}
+
+function willPhase(S,R,leaves,acc,getRow,addItem,rowsByKey,step){
+ var e0=R.errors.length;
+ function err(m){R.errors.push(m);}
+ var bens=[],sumAll=ZERO;
+ if(!S.will.length)err('Завещание включено, но не указано ни одного назначенного лица. Добавьте лицо или снимите галочку «Есть завещание».');
+ S.will.forEach(function(b){
+  var n=pint(b.num),d=pint(b.den);
+  if(n===null||d===null||d===0n||n===0n){err('Завещание, «'+b._name+'»: доля задаётся двумя целыми числами (числитель и знаменатель), оба больше 0.');return;}
+  var w=new Q(n,d);
+  if(w.cmp(ONE)>0)err('Завещание, «'+b._name+'»: доля '+w.str()+' больше 1 — завещать больше всего имущества нельзя.');
+  bens.push({b:b,w:w});sumAll=sumAll.add(w);
+ });
+ if(sumAll.cmp(ONE)>0)err('Сумма долей в завещании ('+sumAll.str()+') больше 1. Уменьшите доли так, чтобы сумма не превышала 1.');
+ if(R.errors.length>e0)return null;
+ var acceptingSum=ZERO;
+ bens.forEach(function(x){if(x.b.status==='accept')acceptingSum=acceptingSum.add(x.w);});
+ var full=sumAll.cmp(ONE)===0,U;
+ if(full){
+  if(acceptingSum.isZero()){U=ONE;bens.forEach(function(x){x.eff=ZERO;});}
+  else{U=ZERO;bens.forEach(function(x){x.eff=x.b.status==='accept'?x.w.div(acceptingSum):ZERO;});}
+ }else{U=ONE.sub(acceptingSum);bens.forEach(function(x){x.eff=x.b.status==='accept'?x.w:ZERO;});}
+ var fallen=bens.filter(function(x){return x.b.status!=='accept';});
+ var hw='<p>Завещатель распорядился долями на общую сумму <b class="frac">'+sumAll.str()+'</b>: '+bens.map(function(x){return esc(x.b._name)+' — <span class="frac">'+x.w.str()+'</span>';}).join('; ')+'. ';
+ hw+=full?'Завещано всё имущество.':'Незавещанная часть — <b class="frac">'+ONE.sub(sumAll).str()+'</b>.';
+ hw+=' Незавещанная часть наследуется по закону '+C('ст. 1111 ГК РФ')+'. Свобода завещания ограничена правилами об обязательной доле '+C('п. 1 ст. 1119; ст. 1149 ГК РФ')+'.</p>';
+ if(fallen.length){
+  hw+='<p>Отпали (отказались или не приняли): '+fallen.map(function(x){return esc(x.b._name);}).join(', ')+'. ';
+  if(full)hw+=(acceptingSum.isZero()?'Принявших по завещанию нет — всё имущество наследуется по закону.':'Так как всё имущество завещано назначенным наследникам, освободившаяся часть переходит к остальным наследникам по завещанию пропорционально их долям, если завещанием не предусмотрено иное '+C('абз. 2 п. 1 ст. 1161 ГК РФ')+'. Подназначение наследника '+C('ст. 1121')+' калькулятор не учитывает.');
+  else hw+='Так как завещана только часть имущества, освободившаяся часть наследуется по закону '+C('абз. 1 п. 1 ст. 1161 ГК РФ')+'. Незавещанная часть становится <b class="frac">'+U.str()+'</b>.';
+  hw+='</p>';
+ }
+ step('Завещание',hw);
+ /* обязательная доля */
+ var claim={};
+ leaves.forEach(function(l){
+  if(l.holder&&l.status==='accept'&&!l.trans){
+   var m=l.init.mul(HALF),w=ZERO;
+   bens.forEach(function(x){if(x.b.ref===l.id)w=w.add(x.eff);});
+   claim[l.id]={l:l,m:m,w:w,r:maxQ(ZERO,m.sub(w))};
+  }
+ });
+ var claimIds=Object.keys(claim);
+ var hm='';
+ if(!claimIds.length){
+  hm='<p>Не отмечено ни одного наследника с правом на обязательную долю (несовершеннолетние или нетрудоспособные дети, нетрудоспособные супруг и родители, нетрудоспособные иждивенцы по п. 1–2 ст. 1148 '+C('п. 1 ст. 1149 ГК РФ')+'). Поэтому завещание исполняется без сокращения, а незавещанная часть делится по закону. Если такие наследники есть, отметьте это у соответствующего наследника выше.</p>';
+ }else{
+  hm='<p>Несовершеннолетние или нетрудоспособные дети, нетрудоспособные супруг и родители и нетрудоспособные иждивенцы (по п. 1–2 ст. 1148) наследуют независимо от содержания завещания не менее половины доли, которая причиталась бы каждому при наследовании по закону '+C('п. 1 ст. 1149 ГК РФ')+'. Для расчёта учитываются все наследники по закону, которые были бы призваны к наследованию (в том числе по праву представления) '+C('подп. «в» п. 32 Пленума ВС РФ № 9')+'; отстранённые как недостойные в расчёт не входят '+C('п. 12.1 Методических рекомендаций ФНП')+'. Здесь в расчёт включены и те, кто впоследствии отказался или не принял наследство.</p>';
+  hm+='<p>Доли по закону для расчёта (если бы завещания не было): '+leaves.map(function(l){return esc(l.name)+' — <span class="frac">'+l.init.str()+'</span>';}).join('; ')+'.</p>';
+  hm+='<ul>';
+  claimIds.forEach(function(id){var c=claim[id];hm+='<li><b>'+esc(c.l.name)+'</b>: обязательная доля = 1/2 × '+c.l.init.str()+' = <span class="frac">'+c.m.str()+'</span>'+(c.w.isZero()?'':'; по завещанию ему назначено '+c.w.str()+', что засчитывается в обязательную долю '+C('п. 3 ст. 1149')+', — недостаёт '+c.r.str())+(c.r.isZero()?' (право на обязательную долю не реализуется: по завещанию получает не меньше половины законной доли)':'')+'.</li>';});
+  hm+='</ul>';
+ }
+ var recv=[];
+ leaves.forEach(function(l){var f=acc.fin[l.id];if(f&&!f.isZero())recv.push({id:l.id,f:f,floor:claim[l.id]?claim[l.id].r:ZERO});});
+ acc.others.forEach(function(o){recv.push({id:'other'+o.from.id,f:o.q,floor:ZERO});});
+ var a=distributeU(U,recv);
+ if(!U.isZero()&&!recv.length)R.warnings.push('Незавещанная часть ('+U.str()+') никому не достаётся: наследников по закону нет или все отпали. Она переходит к наследникам следующей очереди.');
+ var Stot=ZERO;
+ claimIds.forEach(function(id){var c=claim[id];c.a=a[id]||ZERO;c.s=maxQ(ZERO,c.r.sub(c.a));Stot=Stot.add(c.s);});
+ var reducible=bens.filter(function(x){return x.eff.cmp(ZERO)>0&&!(x.b.ref&&claim[x.b.ref]&&claim[x.b.ref].m.cmp(ZERO)>0);});
+ var sumRed=sumQ(reducible.map(function(x){return x.eff;}));
+ if(Stot.cmp(ZERO)>0&&sumRed.cmp(Stot)<0){err('Недостаточно завещанных долей, чтобы удовлетворить обязательную долю: проверьте данные.');return null;}
+ bens.forEach(function(x){x.red=ZERO;});
+ if(Stot.cmp(ZERO)>0)reducible.forEach(function(x){x.red=Stot.mul(x.eff).div(sumRed);});
+ if(claimIds.length){
+  hm+='<p>Обязательная доля удовлетворяется <b>прежде всего из незавещанной части</b>, даже если это уменьшает права других наследников по закону на эту часть '+C('п. 2 ст. 1149 ГК РФ')+'; из завещанной части — только если всё имущество завещано или незавещанной части недостаточно '+C('п. 2 ст. 1149; подп. «г» п. 32 Пленума ВС РФ № 9')+'. Остаток незавещанной части делится между остальными наследниками по закону '+C('п. 12.5 Методических рекомендаций ФНП')+'.</p>';
+  hm+='<p>Незавещанная часть <span class="frac">'+U.str()+'</span> распределена так: '+(recv.length?recv.map(function(r){var lf=leaves.filter(function(l){return l.id===r.id;})[0];return esc(lf?lf.name:'иное лицо')+' — <span class="frac">'+(a[r.id]||ZERO).str()+'</span>';}).join('; '):'получателей нет')+'.</p>';
+  if(Stot.cmp(ZERO)>0){
+   hm+='<p>Незавещанной части недостаточно: не хватает <b class="frac">'+Stot.str()+'</b>. Недостающее берётся из завещанных долей — их доли уменьшаются пропорционально '+C('п. 2 ст. 1149 ГК РФ; п. 12.5–12.6 Методических рекомендаций ФНП')+': '+reducible.map(function(x){return esc(x.b._name)+' — была <span class="frac">'+x.eff.str()+'</span>, станет <span class="frac">'+x.eff.sub(x.red).str()+'</span>';}).join('; ')+'.</p>';
+  }else hm+='<p>Незавещанной части хватает — завещанные доли не сокращаются.</p>';
+  hm+='<p class="small">Суд может уменьшить размер обязательной доли или отказать в её присуждении, если её выделение сделает невозможным передать наследнику по завещанию жилое помещение, которым он пользовался для проживания, или имущество — основной источник средств к существованию '+C('п. 4 ст. 1149 ГК РФ')+'. Это решается судом с учётом имущественного положения; в расчёт не включено. Наследник, не потребовавший выделения обязательной доли, не лишается права наследовать по закону '+C('подп. «е» п. 32 Пленума ВС РФ № 9')+' — калькулятор исходит из того, что отмеченный наследник её требует.</p>';
+ }
+ step('Обязательная доля'+(claimIds.length?'':' (не применяется)'),hm);
+ /* строки */
+ bens.forEach(function(x){
+  var key=(x.b.ref&&rowsByKey[x.b.ref])?x.b.ref:'w'+x.b.id;
+  var row=getRow(key,x.b._name,'назначен(а) в завещании',x.b.status==='accept'?'accept':'fall');
+  addItem(row,'по завещанию'+(x.red.isZero()?'':' (после сокращения ради обязательной доли)'),x.eff.sub(x.red));
+ });
+ recv.forEach(function(r){
+  var row=rowsByKey[r.id];
+  if(!row){var o=acc.others.filter(function(t){return 'other'+t.from.id===r.id;})[0];row=getRow(r.id,(o&&o.from.toLabel)||'Иное лицо','лицо, в пользу которого оформлен отказ','accept');}
+  addItem(row,'из незавещанной части (по закону)',a[r.id]||ZERO);
+ });
+ claimIds.forEach(function(id){var c=claim[id];addItem(rowsByKey[id],'обязательная доля: недостающая часть за счёт завещанного (п. 2 ст. 1149)',c.s);});
+ return {U:U,claim:claim};
+}
+
+/* ===== Примеры ===== */
+var EXAMPLES=[
+ {k:'marital',title:'Супружеская доля',art:'ст. 1150 ГК РФ; ст. 34, 36, 39 СК РФ',text:'Квартира нажита в браке: половина — супругу как собственнику, остальное — наследство. Супруг и двое детей.',build:function(){var s=blank();s.common=true;s.value='6000000';s.roots=[mk('spouse'),mk('child'),mk('child')];return s;}},
+ {k:'orders',title:'Очереди наследников',art:'ст. 1141–1145 ГК РФ',text:'Нет детей, супруга и родителей: наследуют две сестры и бабушка (вторая очередь), по 1/3.',build:function(){var s=blank();s.order=2;s.roots=[mk('sibling'),mk('sibling'),mk('grand')];return s;}},
+ {k:'repr',title:'Право представления',art:'ст. 1146; п. 2 ст. 1142 ГК РФ',text:'Трое детей, один умер до наследодателя и оставил двух детей: 1/3, 1/3, 1/6, 1/6.',build:function(){var s=blank();var d=mk('child',{status:'dead'});d.kids=[mkKid(),mkKid()];s.roots=[mk('child'),mk('child'),d];return s;}},
+ {k:'trans',title:'Трансмиссия',art:'ст. 1156 ГК РФ',text:'Двое детей; один умер после открытия наследства, не успев его принять. Его долю принимают его супруг и дочь (поровну).',build:function(){var s=blank();var t=mk('child',{status:'transmit'});t.tr=[mkTr(),mkTr()];s.roots=[mk('child'),t];return s;}},
+ {k:'refuse',title:'Отказ от наследства',art:'ст. 1157, 1158, 1161 ГК РФ',text:'Трое детей, один отказался без указания лица: остальные получают по 1/2.',build:function(){var s=blank();s.roots=[mk('child'),mk('child'),mk('child',{status:'renounce'})];return s;}},
+ {k:'noacc',title:'Непринятие наследства',art:'п. 1 ст. 1161 ГК РФ',text:'Супруг и трое детей; один ребёнок не принял наследство: доля прирастает пропорционально, остальные получают по 1/3.',build:function(){var s=blank();s.roots=[mk('spouse'),mk('child'),mk('child'),mk('child',{status:'noaccept'})];return s;}},
+ {k:'dep',title:'Нетрудоспособный иждивенец',art:'ст. 1148 ГК РФ',text:'Двое детей и нетрудоспособный иждивенец, жившая с наследодателем (не родственница): наследуют вместе и наравне, по 1/3.',build:function(){var s=blank();s.roots=[mk('child'),mk('child')];s.deps=[mkDep({kind:'2'})];return s;}},
+ {k:'will',title:'Завещание и обязательная доля',art:'ст. 1149 ГК РФ; п. 31–32 Пленума ВС РФ № 9',text:'Всё имущество завещано постороннему лицу; по закону наследовали бы нетрудоспособный супруг и взрослый сын. Обязательная доля супруга — 1/4.',build:function(){var s=blank();s.willOn=true;s.roots=[mk('spouse',{mand:true}),mk('child')];s.will=[mkWill({label:'Посторонний'})];return s;}}
+];
+
+/* ===== Редакторы ===== */
+function opts(list,cur){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(cur)?' selected':'')+'>'+esc(o[1])+'</option>';}).join('');}
+function fld(id,f,val,cls,ph,extra){return '<input type="text" class="'+(cls||'')+'" data-id="'+id+'" data-f="'+f+'" value="'+esc(val)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+' autocomplete="off" spellcheck="false" '+(extra||'')+'>';}
+function chk(id,f,val,text,struct){return '<label><input type="checkbox" data-id="'+id+'" data-f="'+f+'"'+(struct?' data-s="1"':'')+(val?' checked':'')+'> '+text+'</label>';}
+function statusOpts(n,kind){
+ var base=kind==='tr'?['accept','renounce','noaccept']:['accept','dead','unworthy','renounce','renounceTo','noaccept','transmit'];
+ if(kind==='dep'||kind==='kid0')base=base.filter(function(x){return x!=='dead';});
+ return base.map(function(k){return [k,STATUS[k]];});
+}
+function allLeafNodes(){
+ var out=[];
+ function walk(n){if(n.status==='dead'){n.kids.forEach(walk);}else if(n.status!=='unworthy'){out.push(n);}}
+ S.roots.forEach(walk);S.deps.forEach(function(d){out.push(d);});
+ return out;
+}
+function nodeEditor(n,kind,parent){
+ var h='<div class="heir'+(n.type==='dep'?' dep':'')+'"><div class="row"><b>'+esc(n._name)+'</b> <span class="tag">'+esc(n._tl)+'</span>';
+ h+=fld(n.id,'label',n.label,'w-m','метка (необязательно)','maxlength="24" aria-label="Условная метка"');
+ var sk=kind;if(kind==='kid'&&!n.repr)sk='kid0';
+ h+='<select data-id="'+n.id+'" data-f="status" data-s="1" aria-label="Статус">'+opts(statusOpts(n,sk),n.status)+'</select>';
+ h+='<button type="button" class="del" data-act="del" data-id="'+n.id+'" title="Удалить" aria-label="Удалить">✕</button></div>';
+ if(n.type==='dep'){
+  h+='<div class="row">'+'<label>Кто он: <select data-id="'+n.id+'" data-f="kind" data-s="1">'+opts([['2','не относится к наследникам по закону (п. 2 ст. 1148)'],['1','родственник 2–7 очереди, не входящий в круг призванной (п. 1 ст. 1148)']],n.kind)+'</select></label>';
+  if(n.kind==='1')h+='<label>Его очередь: <select data-id="'+n.id+'" data-f="ord">'+opts([['2','2-я'],['3','3-я'],['4','4-я'],['5','5-я'],['6','6-я'],['7','7-я']],n.ord)+'</select></label>';
+  h+='</div><div class="row">'+chk(n.id,'dis',n.dis,'нетрудоспособен ко дню открытия наследства')+chk(n.id,'sup',n.sup,'не менее года до смерти был на иждивении')+(n.kind==='2'?chk(n.id,'coh',n.coh,'жил совместно с наследодателем'):'')+'</div>';
+ }
+ if(n.status==='dead'){
+  if(n.repr){
+   h+='<div class="row"><label>Ограничение: <select data-id="'+n.id+'" data-f="flag" data-s="1">'+opts([['none','нет'],['unworthy','не имел бы права наследовать как недостойный (п. 3 ст. 1146)']],n.flag)+'</select></label></div>';
+   if(n.flag==='unworthy')h+='<div class="warn">Потомки такого наследника по праву представления не наследуют (п. 3 ст. 1146 ГК РФ).</div>';
+   else{
+    h+='<div class="tag">Доля перейдёт потомкам и разделится между ними поровну (п. 1 ст. 1146 ГК РФ). Добавьте потомков:</div>';
+    n.kids.forEach(function(k){h+=nodeEditor(k,'kid',n);});
+    h+='<div class="row"><button type="button" class="sec" data-act="add-kid" data-id="'+n.id+'">+ потомок</button></div>';
+   }
+  }else h+='<div class="warn">Для этой категории право представления законом не предусмотрено (п. 2 ст. 1142, п. 2 ст. 1143, п. 2 ст. 1144; п. 1 ст. 1146): доля не возникает, остальные наследуют без него.</div>';
+ }
+ if(n.status==='renounceTo'){
+  var tgt=allLeafNodes().filter(function(x){return x.id!==n.id;}).map(function(x){return [x.id,x._name];});
+  tgt.push(['__other','Иное лицо (укажите метку)']);
+  h+='<div class="row"><label>В пользу: <select data-id="'+n.id+'" data-f="to" data-s="1"><option value="">— выберите —</option>'+opts(tgt,n.to)+'</select></label>';
+  if(n.to==='__other')h+=fld(n.id,'toLabel',n.toLabel,'w-m','метка лица','maxlength="24"');
+  h+='</div><div class="tag">Допускается только в пользу наследников по завещанию или по закону любой очереди, не лишённых наследства, а также по праву представления или трансмиссии (п. 1 ст. 1158).</div>';
+ }
+ if(n.status==='transmit'){
+  h+='<div class="tag">Наследники умершего наследника (ст. 1156). «Вес» — относительная доля каждого (по умолчанию 1 — поровну).</div>';
+  n.tr.forEach(function(t){
+   h+='<div class="heir wl"><div class="row"><b>'+esc(t._name)+'</b>'+fld(t.id,'label',t.label,'w-m','метка','maxlength="24"')+'<label>вес <input type="text" class="w-s" data-id="'+t.id+'" data-f="w" value="'+esc(t.w)+'" inputmode="numeric"></label><select data-id="'+t.id+'" data-f="status" data-s="1">'+opts(statusOpts(t,'tr'),t.status)+'</select><button type="button" class="del" data-act="del" data-id="'+t.id+'" aria-label="Удалить">✕</button></div></div>';
+  });
+  h+='<div class="row"><button type="button" class="sec" data-act="add-tr" data-id="'+n.id+'">+ наследник по трансмиссии</button></div>';
+ }
+ if(S.willOn&&(n.type==='child'||n.type==='spouse'||n.type==='parent')&&kind==='root'){
+  var tx=n.type==='child'?'несовершеннолетний или нетрудоспособный — имеет право на обязательную долю (п. 1 ст. 1149)':'нетрудоспособен — имеет право на обязательную долю (п. 1 ст. 1149)';
+  h+='<div class="row">'+chk(n.id,'mand',n.mand,tx,true)+'</div>';
+ }
+ return h+'</div>';
+}
+function renderMarital(){
+ var h='<div class="hd"><h2>1. Имущество и супружеская доля</h2></div>';
+ h+='<div class="row">'+chk('__S','common',S.common,'Имущество нажито в браке — общая совместная собственность умершего и <b>пережившего</b> супруга (ст. 1150 ГК РФ; ст. 34, 39 СК РФ)',true)+'</div>';
+ if(S.common){
+  h+='<div class="row">Доля пережившего супруга в общем имуществе: <input type="text" class="w-s" data-id="__S" data-f="ownN" value="'+esc(S.ownN)+'" inputmode="numeric"> / <input type="text" class="w-s" data-id="__S" data-f="ownD" value="'+esc(S.ownD)+'" inputmode="numeric"> <span class="tag">по умолчанию 1/2 (п. 1 ст. 39 СК РФ)</span></div>';
+  h+='<div class="note">Половина общего имущества принадлежит пережившему супругу как собственнику — это не наследство; наследуется только доля умершего супруга (ст. 1150 ГК РФ). Размер доли можно изменить, если есть брачный договор, совместное завещание, наследственный договор или решение суда (п. 1 ст. 256 ГК РФ; ст. 1150; п. 2 ст. 39 СК РФ).</div>';
+ }else{
+  h+='<div class="note">Оставьте галочку выключенной, если имущество — личное: приобретено до брака, получено в дар, по наследству или по иной безвозмездной сделке (п. 1 ст. 36 СК РФ; п. 2 ст. 256 ГК РФ). Приватизированное жильё — также личное имущество участника приватизации (п. 4 Постановления Пленума ВС РФ от 05.11.1998 № 15).</div>';
+ }
+ h+='<div class="row"><label>Стоимость имущества, ₽ (необязательно): '+fld('__S','value',S.value,'w-m','например 3 500 000','inputmode="decimal"')+'</label> <span class="tag">'+(S.common?'вся стоимость объекта (до выделения супружеской доли)':'стоимость наследуемого имущества')+'; кадастровая стоимость — лишь ориентир</span></div>';
+ document.getElementById('ed-marital').innerHTML=h;
+}
+function renderHeirs(){
+ var O=ORDERS[S.order];
+ var h='<div class="hd"><h2>2. Наследники по закону</h2></div>';
+ h+='<div class="row"><label>Призываемая очередь: <select data-id="__S" data-f="order" data-s="1">'+opts([1,2,3,4,5,6,7,8].map(function(i){return [i,ORDERS[i].title+' ('+ORDERS[i].art+')'];}),S.order)+'</select></label></div>';
+ h+='<div class="note"><b>'+esc(O.title)+':</b> '+esc(O.desc)+'</div>';
+ if(S._msg){h+='<div class="warn">'+esc(S._msg)+'</div>';}
+ h+='<details class="noprint"><summary>Все очереди и статьи</summary><ul class="legal small">'+[1,2,3,4,5,6,7,8].map(function(i){return '<li><b>'+esc(ORDERS[i].title)+'</b> ('+esc(ORDERS[i].art)+'): '+esc(ORDERS[i].desc)+'</li>';}).join('')+'<li>Наследники одной очереди наследуют в равных долях (п. 2 ст. 1141); следующая очередь — если нет наследников предшествующих (п. 1 ст. 1141).</li></ul></details>';
+ if(S.order!==8){
+  S.roots.forEach(function(n){h+=nodeEditor(n,'root',null);});
+  h+='<div class="row"><select id="add-type" aria-label="Кого добавить">'+opts(O.types.map(function(t){return [t,TYPES[t].label];}),O.types[0])+'</select><button type="button" class="sec" data-act="add-root">+ добавить наследника</button></div>';
+ }else{
+  h+='<div class="tag">Для 8-й очереди родственники не вносятся — добавьте иждивенцев ниже.</div>';
+ }
+ h+='<h3>Нетрудоспособные иждивенцы (ст. 1148 ГК РФ)</h3>';
+ S.deps.forEach(function(d){h+=nodeEditor(d,'dep',null);});
+ h+='<div class="row"><button type="button" class="sec" data-act="add-dep">+ иждивенец</button> <span class="tag">наследуют вместе и наравне с призванной очередью (п. 1–2); при отсутствии других наследников — как 8-я очередь (п. 3)</span></div>';
+ document.getElementById('ed-heirs').innerHTML=h;
+}
+function renderWill(){
+ var h='<div class="hd"><h2>3. Завещание и обязательная доля</h2></div>';
+ h+='<div class="row">'+chk('__S','willOn',S.willOn,'Есть завещание (полностью или в части имущества)',true)+'</div>';
+ if(S.willOn){
+  var refs=[['','— иное лицо (не из списка выше) —']].concat(allLeafNodes().filter(function(n){return true;}).map(function(n){return [n.id,'это наследник по закону: '+n._name];}));
+  S.will.forEach(function(b){
+   h+='<div class="heir wl"><div class="row"><b>'+esc(b._name)+'</b>'+fld(b.id,'label',b.label,'w-m','метка','maxlength="24"')+'<label>доля <input type="text" class="w-s" data-id="'+b.id+'" data-f="num" value="'+esc(b.num)+'" inputmode="numeric"> / <input type="text" class="w-s" data-id="'+b.id+'" data-f="den" value="'+esc(b.den)+'" inputmode="numeric"></label>';
+   h+='<select data-id="'+b.id+'" data-f="ref" data-s="1" aria-label="Кто это">'+opts(refs,b.ref)+'</select>';
+   h+='<select data-id="'+b.id+'" data-f="status" data-s="1" aria-label="Статус">'+opts([['accept','принимает'],['fall','отпал: отказался или не принял (п. 1 ст. 1161)']],b.status)+'</select><button type="button" class="del" data-act="del" data-id="'+b.id+'" aria-label="Удалить">✕</button></div></div>';
+  });
+  h+='<div class="row"><button type="button" class="sec" data-act="add-will">+ назначенное лицо</button> <span class="tag">«1/1» — всё имущество. Доли — от наследственной массы.</span></div>';
+  h+='<div class="note">Отметьте галочкой у наследников выше тех, кто имеет право на обязательную долю (п. 1 ст. 1149). Иждивенцы по п. 1–2 ст. 1148 учитываются автоматически.</div>';
+ }
+ document.getElementById('ed-will').innerHTML=h;
+}
+function renderScGrid(){
+ document.getElementById('sc-grid').innerHTML=EXAMPLES.map(function(e){return '<div class="sc"><b>'+esc(e.title)+'</b><span class="art">'+esc(e.art)+'</span>'+esc(e.text)+'<div style="margin-top:6px"><button type="button" class="ex" data-act="example" data-ex="'+e.k+'">Пример</button></div></div>';}).join('');
+}
+function renderEditors(){
+ var ae=document.activeElement,keep=null;
+ if(ae&&ae.getAttribute&&ae.getAttribute('data-id')){keep=[ae.getAttribute('data-id'),ae.getAttribute('data-f')];}
+ assignNames(S);
+ renderMarital();renderHeirs();renderWill();
+ if(keep){var els=document.querySelectorAll('[data-id="'+keep[0]+'"]');for(var i=0;i<els.length;i++){if(els[i].getAttribute('data-f')===keep[1]){els[i].focus();break;}}}
+}
+
+/* ===== Результат ===== */
+function renderResults(){
+ var R=compute(S),h='<h2>Результат расчёта</h2>';
+ var empty=!S.roots.length&&!S.deps.length&&!S.willOn;
+ if(empty){
+  h+='<div class="note">Добавьте наследников в разделе 2 или нажмите «Пример» в одном из сценариев — здесь появятся доли в виде дробей и процентов с пояснением каждого шага.</div>';
+  document.getElementById('results').innerHTML=h;return R;
+ }
+ if(R.errors.length)h+='<div class="err"><b>Нужно исправить:</b><ul>'+R.errors.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></div>';
+ if(R.warnings.length)h+='<div class="warn"><b>Обратите внимание:</b><ul>'+R.warnings.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></div>';
+ if(!R.errors.length&&R.rows.length){
+  var E=R.E;
+  h+='<table><thead><tr><th>Наследник</th><th>Доля в наследственной массе</th>'+(S.common?'<th>Доля во всём имуществе</th>':'')+(R.V?'<th>Сумма</th>':'')+'<th>Из чего складывается'+(S.common?' (доли от всего имущества)':'')+'</th></tr></thead><tbody>';
+  R.rows.forEach(function(r){
+   var comp=[];
+   if(!r.ownWhole.isZero())comp.push('<span class="frac">'+r.ownWhole.str()+'</span> — супружеская доля в общем имуществе (не наследство; ст. 1150 ГК РФ)');
+   r.items.forEach(function(it){comp.push('<span class="frac">'+it[1].mul(E).str()+'</span> — '+esc(it[0]));});
+   if(!comp.length)comp.push(r.status==='accept'?'— доли нет: имущество распределено завещанием (обязательная доля не заявлена или не положена)':'— доли нет ('+esc(STATUS_SHORT[r.status]||'отпал')+')');
+   var tot=r.items.length||!r.ownWhole.isZero()?'':'';
+   h+='<tr><td><b>'+esc(r.name)+'</b><div class="small">'+esc(r.tl||'')+(r.status&&STATUS_SHORT[r.status]&&r.status!=='accept'?' · '+esc(STATUS_SHORT[r.status]):'')+'</div></td>';
+   h+='<td class="num"><span class="frac">'+r.total.str()+'</span><div class="small">'+esc(pctStr(r.total))+'</div></td>';
+   if(S.common)h+='<td class="num"><span class="frac">'+r.whole.str()+'</span><div class="small">'+esc(pctStr(r.whole))+'</div></td>';
+   if(R.V)h+='<td class="num">'+(r.amount||'')+'</td>';
+   h+='<td class="small">'+comp.join('<br>')+'</td></tr>';
+  });
+  h+='<tr><th>Итого</th><th class="num">'+sumQ(R.rows.map(function(r){return r.total;})).str()+'</th>'+(S.common?'<th class="num">'+R.sum.str()+'</th>':'')+(R.V?'<th></th>':'')+'<th class="small">'+(R.sum.cmp(ONE)===0?'проверка: сумма долей всего имущества равна 1':'сумма не равна 1 — см. предупреждения')+'</th></tr>';
+  h+='</tbody></table>';
+  if(S.common&&R.rows.length){var nt=sumQ(R.rows.map(function(r){return r.total;}));if(nt.cmp(ONE)!==0&&R.sum.cmp(ONE)!==0)h+='';}
+ }
+ if(R.steps.length){
+  h+='<h3>Как получен результат</h3><ol class="steps">'+R.steps.map(function(s){return '<li><span class="st">'+esc(s.t)+'.</span> '+s.h+'</li>';}).join('')+'</ol>';
+ }
+ h+='<h3>Принятые допущения (консервативное толкование)</h3><ul class="legal small">'+NOTES.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+ document.getElementById('results').innerHTML=h;
+ return R;
+}
+var NOTES=[
+ 'Все доли считаются от наследственной массы; при общей собственности супругов сначала выделяется доля пережившего супруга (по умолчанию 1/2) — ст. 1150 ГК РФ; п. 1 ст. 39 СК РФ. Возможные отступления (брачный договор, п. 2 ст. 39 СК РФ, наследственный договор) задаются вручную.',
+ 'Приращение долей (п. 1 ст. 1161 ГК РФ) распределяется между всеми принявшими наследство наследниками призванной очереди пропорционально их исходным долям — по буквальному тексту пункта («наследникам по закону, призванным к наследованию»). Внутри линий представления отдельное правило не применяется; спорные ситуации проверяйте по документам и практике.',
+ 'Потомки отказавшегося или не принявшего наследство наследника не наследуют вместо него: право представления связано только со смертью до открытия наследства или одновременно с наследодателем (п. 1 ст. 1146 ГК РФ). Отказ в пользу выбранного лица принят как переход его исходной доли этому лицу (ст. 1158).',
+ 'Трансмиссия: доля умершего наследника делится между его наследниками поровну или по указанным весам; реальная доля зависит от его завещания и круга его наследников. Если наследник по трансмиссии отказывается, его часть прирастает остальным наследникам по п. 1 ст. 1161 — это допущение калькулятора, текст ст. 1156 этот вопрос прямо не решает. Право на обязательную долю по трансмиссии не переходит (п. 3 ст. 1156).',
+ 'Обязательная доля: в расчёт «долей по закону» включены все наследники, которые были бы призваны (п. 32 Пленума ВС РФ № 9), в том числе позднее отказавшиеся или не принявшие; недостойные наследники исключены (п. 12.1 Методрекомендаций ФНП). Считается, что отмеченный наследник свою обязательную долю требует. Если недостаточно незавещанной части, она делится между обязательными наследниками пропорционально недостающему — порядок ст. 1149 прямо не определяет. Сокращение завещанных долей — пропорционально (п. 12.5–12.6 Методрекомендаций ФНП). Для внуков, наследующих по праву представления, право на обязательную долю не моделируется.',
+ 'Не учитываются: лишение наследства завещателем (п. 1 ст. 1119; п. 2 ст. 1146), подназначение наследника (ст. 1121), завещательный отказ (ст. 1137), наследственный фонд (п. 5 ст. 1149), выморочное имущество (ст. 1151), наследственный договор, особый порядок наследования отдельных видов имущества, долги наследодателя, возможность суда уменьшить обязательную долю (п. 4 ст. 1149, только информационно).',
+ 'Нетрудоспособность, нахождение на иждивении и совместное проживание — вопросы факта, подтверждаются документами (п. 31 Пленума ВС РФ № 9). Калькулятор принимает ваши отметки.',
+ 'Суммы в рублях — справочный пересчёт от введённой стоимости с округлением до копеек (сумма строк может отличаться на копейки). Оценка наследственного имущества выполняется отдельно.'
+];
+function recalc(){renderResults();}
+function renderAll(){renderEditors();renderResults();}
+function findById(id){
+ if(id==='__S')return S;
+ var found=null;
+ function walk(n){if(n.id===id)found=n;n.kids.forEach(walk);n.tr.forEach(function(t){if(t.id===id)found=t;});}
+ S.roots.forEach(walk);S.deps.forEach(walk);S.will.forEach(function(w){if(w.id===id)found=w;});
+ return found;
+}
+function removeById(id){
+ function filt(arr){for(var i=arr.length-1;i>=0;i--){if(arr[i].id===id){arr.splice(i,1);return true;}if(arr[i].kids){if(filt(arr[i].kids))return true;}if(arr[i].tr){if(filt(arr[i].tr))return true;}}return false;}
+ return filt(S.roots)||filt(S.deps)||filt(S.will);
+}
+function onField(e){
+ var t=e.target,id=t.getAttribute&&t.getAttribute('data-id');
+ if(!id)return;
+ var f=t.getAttribute('data-f'),o=findById(id);
+ if(!o)return;
+ var v=(t.type==='checkbox')?t.checked:t.value;
+ if(id==='__S'&&f==='order'){
+  v=parseInt(v,10);
+  if(e.type!=='change'){return;}
+  o.order=v;var keep=S.roots.filter(function(r){return ORDERS[v].types.indexOf(r.type)>=0;});
+  S._msg=keep.length<S.roots.length?'При смене очереди удалены наследники, не относящиеся к выбранной очереди.':'';
+  S.roots=keep;renderAll();return;
+ }
+ o[f]=v;
+ if(t.getAttribute('data-s')==='1'){if(e.type==='change'){renderAll();}return;}
+ recalc();
+}
+function onClick(e){
+ var b=e.target.closest?e.target.closest('[data-act]'):null;
+ if(!b)return;
+ var act=b.getAttribute('data-act'),id=b.getAttribute('data-id'),o;
+ if(act==='print'){window.print();return;}
+ if(act==='clear'){S=blank();renderAll();return;}
+ if(act==='example'){var ex=EXAMPLES.filter(function(x){return x.k===b.getAttribute('data-ex');})[0];if(ex){S=ex.build();renderAll();var r=document.getElementById('results');if(r.scrollIntoView)r.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+ if(act==='add-root'){var sel=document.getElementById('add-type');S.roots.push(mk(sel.value));S._msg='';}
+ else if(act==='add-kid'){o=findById(id);if(o)o.kids.push(mkKid());}
+ else if(act==='add-tr'){o=findById(id);if(o)o.tr.push(mkTr());}
+ else if(act==='add-dep'){S.deps.push(mkDep());}
+ else if(act==='add-will'){S.will.push(mkWill({num:S.will.length?'1':'1',den:S.will.length?'2':'1'}));}
+ else if(act==='del'){removeById(id);}
+ renderAll();
+}
+function init(){
+ S=blank();
+ renderScGrid();
+ document.addEventListener('click',onClick);
+ document.addEventListener('input',onField);
+ document.addEventListener('change',onField);
+ renderAll();
+}
+window.__calc={blank:blank,mk:mk,mkKid:mkKid,mkTr:mkTr,mkDep:mkDep,mkWill:mkWill,compute:function(s){return compute(s);},setState:function(s){S=s;renderAll();},getState:function(){return S;},examples:EXAMPLES,Q:Q};
+init();
+})();
+</script>
+  <script src="/script.js" defer></script>
+</body>
+</html>
