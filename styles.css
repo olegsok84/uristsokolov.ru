@@ -166,6 +166,7 @@ input[type="radio"], input[type="checkbox"] { width: auto; }
 .case-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .case-card p { margin-top: 14px; color: var(--muted); }
 .prices { background: #fffaf2; }
+.prices .small-note { margin: 14px 0 0; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 table { width: 100%; border-collapse: collapse; min-width: 760px; }
 th, td { text-align: left; padding: 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -245,9 +246,12 @@ body.has-cookie-banner { padding-bottom: 108px; }
 .site-footer .footer-cookie { color: #fff; font-weight: 400; }
 .footer-cookie:hover, .footer-cookie:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
 .noscript-contacts { display: block; margin-top: 8px; }
-html:not(.js) a[data-contact],
-html:not(.js) button[data-contact],
-html:not(.js) .js-phone { display: none !important; }
+/* No-JS: hide script-only actions and footer contacts (the footer keeps its noscript). Body contact text stays in the sentence. */
+html:not(.js) .site-footer a[data-contact],
+html:not(.js) .site-footer .js-phone,
+html:not(.js) .contact-actions a[data-contact],
+html:not(.js) button[data-contact] { display: none !important; }
+html:not(.js) .contact-cards .noscript-contacts { display: none; }
 @media (max-width: 1180px) {
   .header-actions .text-link { display: none; }
   .nav-toggle { display: block; margin-left: auto; }
