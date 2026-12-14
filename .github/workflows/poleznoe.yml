@@ -1,0 +1,66 @@
+# Собирает страницы раздела «Полезное» из текстовых файлов и выкладывает сайт.
+name: Собрать статьи
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: poleznoe-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Взять файлы
+        uses: actions/checkout@v4
+
+      - name: Собрать страницы из текстов
+        run: python3 scripts/build_poleznoe.py
+
+      - name: Сохранить страницы в репозиторий
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poleznoe sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Страницы уже совпадают с текстами."
+          else
+            git commit -m "Обновить страницы раздела «Полезное»"
+            git push
+          fi
+
+      - name: Подготовить выкладку
+        run: |
+          rm -rf _site
+          rsync -a --exclude .git --exclude .github --exclude _site --exclude content ./ _site/
+
+      - name: Узнать, как сейчас публикуется сайт
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type || echo unknown)
+          echo "build_type=$build_type" >> "$GITHUB_OUTPUT"
+          echo "Сейчас источник публикации: $build_type"
+          if [ "$build_type" != "workflow" ]; then
+            echo "Сайт всё ещё публикуется из ветки. Чтобы правки текста выходили сами, в Settings → Pages выберите Source: GitHub Actions."
+          fi
+
+      - name: Загрузить сайт
+        if: steps.pages.outputs.build_type == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Опубликовать сайт
+        if: steps.pages.outputs.build_type == 'workflow'
+        uses: actions/deploy-pages@v4

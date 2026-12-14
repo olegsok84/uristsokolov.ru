@@ -128,6 +128,8 @@
 
   const TOPIC_LINKS = {
     'Покупка недвижимости': [
+      ['/poleznoe/proverka-kvartiry/', 'Как проверить квартиру: подробный разбор'],
+      ['/poleznoe/soglasie-supruga/', 'Согласие супруга на сделку'],
       ['/voprosy/proverka-kvartiry/', 'Как проверить квартиру перед покупкой'],
       ['/voprosy/soglasie-supruga-na-prodazhu/', 'Согласие супруга на продажу'],
       ['/voprosy/otkaznik-ot-privatizacii/', 'Отказник от приватизации'],
@@ -139,6 +141,9 @@
       ['/chek-list/', 'Чек-лист документов']
     ],
     'Наследство': [
+      ['/poleznoe/prinyatie-nasledstva/', 'Как принять наследство и не пропустить срок'],
+      ['/poleznoe/fakticheskoe-prinyatie/', 'Фактическое принятие наследства'],
+      ['/poleznoe/dolgi-nasledodatelya/', 'Долги наследодателя'],
       ['/voprosy/kak-vstupit-v-nasledstvo/', 'Как вступить в наследство'],
       ['/voprosy/propushchen-srok-nasledstva/', 'Если срок принятия наследства пропущен'],
       ['/kalkulyator-doley/', 'Калькулятор долей наследников']
@@ -148,6 +153,8 @@
       ['/#prices', 'Цены консультаций']
     ],
     'Семейное имущество': [
+      ['/poleznoe/razdel-imushchestva/', 'Раздел имущества при разводе'],
+      ['/poleznoe/privatizaciya-i-razvod/', 'Приватизированная квартира при разводе'],
       ['/voprosy/soglasie-supruga-na-prodazhu/', 'Согласие супруга на продажу'],
       ['/#prices', 'Цены консультаций']
     ],

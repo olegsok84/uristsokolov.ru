@@ -51,7 +51,7 @@ button { cursor: pointer; }
 .brand__text strong { font-size: 16px; }
 .brand__text small { color: var(--muted); font-size: 12px; }
 .main-nav { margin-left: auto; display: flex; gap: 2px; align-items: center; }
-.main-nav a { padding: 10px 9px; border-radius: 999px; color: #334246; text-decoration: none; font-size: 14.5px; white-space: nowrap; transition: background .2s, color .2s; }
+.main-nav a { padding: 10px 6px; border-radius: 999px; color: #334246; text-decoration: none; font-size: 14px; white-space: nowrap; transition: background .2s, color .2s; }
 .main-nav a[aria-current="page"] { background: #ede6dc; color: var(--brand); }
 .main-nav a:hover, .main-nav a:focus-visible { background: #ede6dc; color: var(--brand); outline: none; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
