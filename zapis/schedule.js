@@ -185,7 +185,7 @@
     if (from == null) from = 8 * 60;
     if (to == null) to = 18 * 60;
     var slot = Number(data && data.slot_minutes);
-    if (!isFinite(slot) || slot < 15 || slot > 240) slot = 60;
+    if (!isFinite(slot) || slot < 15 || slot > 240) slot = 30;
     var ahead = Number(data && data.days_ahead);
     if (!isFinite(ahead) || ahead < 7 || ahead > 28) ahead = 21;
     var working = asList(data && data.working_days);

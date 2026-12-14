@@ -9,7 +9,7 @@ const data = lib.parse(yaml);
 assert.strictEqual(lib.isVisible(data), true);
 assert.strictEqual(data.hours_from, '08:00');
 assert.strictEqual(data.hours_to, '18:00');
-assert.strictEqual(data.slot_minutes, 60);
+assert.strictEqual(data.slot_minutes, 30);
 assert.strictEqual(data.days_ahead, 21);
 assert.deepStrictEqual(data.working_days, [1, 2, 3, 4, 5]);
 assert.ok(data.days_off.includes('2026-12-23'));
@@ -28,11 +28,19 @@ const tuesday = model.days.find((day) => day.iso === '2026-12-15');
 assert.ok(tuesday);
 assert.strictEqual(tuesday.weekday, 2);
 assert.deepStrictEqual(tuesday.slots.map((slot) => slot.time), [
-  '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'
+  '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+  '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
+  '16:00', '16:30', '17:00', '17:30'
 ]);
 assert.strictEqual(tuesday.slots.find((slot) => slot.time === '10:00').busy, true);
-assert.strictEqual(tuesday.slots.find((slot) => slot.time === '15:00').busy, true);
+assert.strictEqual(tuesday.slots.find((slot) => slot.time === '10:30').busy, true);
+assert.strictEqual(tuesday.slots.find((slot) => slot.time === '15:00').busy, false);
+assert.strictEqual(tuesday.slots.find((slot) => slot.time === '15:30').busy, true);
 assert.strictEqual(tuesday.slots.find((slot) => slot.time === '08:00').busy, false);
+assert.strictEqual(
+  tuesday.slots.find((slot) => slot.time === '10:30').message,
+  'Здравствуйте! Хочу записаться на консультацию 15.12 в 10:30'
+);
 assert.strictEqual(
   tuesday.slots.find((slot) => slot.time === '08:00').message,
   'Здравствуйте! Хочу записаться на консультацию 15.12 в 08:00'
@@ -43,6 +51,7 @@ assert.strictEqual(
   'Здравствуйте! Хочу записаться на консультацию 15.12 в 08:00'
 );
 assert.ok(!tuesday.slots.some((slot) => slot.time === '18:00'));
+assert.strictEqual(tuesday.slots[tuesday.slots.length - 1].time, '17:30');
 
 const saturday = model.days.find((day) => day.iso === '2026-12-19');
 assert.strictEqual(saturday.off, true);
@@ -56,10 +65,10 @@ assert.strictEqual(last.iso, '2027-01-03');
 
 const morning = lib.build(data, new Date('2026-12-15T06:30:00Z'));
 const sameMorning = morning.days.find((day) => day.iso === '2026-12-15');
-assert.deepStrictEqual(sameMorning.slots.map((slot) => slot.time), [
-  '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'
-]);
+assert.strictEqual(sameMorning.slots[0].time, '10:00');
 assert.strictEqual(sameMorning.slots[0].busy, true);
+assert.strictEqual(sameMorning.slots.find((slot) => slot.time === '09:30'), undefined);
+assert.strictEqual(sameMorning.slots[sameMorning.slots.length - 1].time, '17:30');
 
 const hidden = lib.parse('visible: false\nhours_from: "09:00"\nhours_to: "12:00"\nslot_minutes: 30\ndays_ahead: 14\nworking_days: [1, 2, 3, 4, 5]\n');
 assert.strictEqual(lib.isVisible(hidden), false);
