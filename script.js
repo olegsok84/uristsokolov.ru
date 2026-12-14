@@ -276,4 +276,65 @@
       history.pushState(null, '', anchor.getAttribute('href'));
     });
   });
+
+  /* Пункт «Запись» появляется только если в data/zapis.yml стоит visible: true.
+     Страница читает тот же файл сама, без сборки. */
+  function closeNav() {
+    if (!navToggle || !nav) return;
+    nav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function onZapisPage() {
+    return /\/zapis\/?$/.test(location.pathname.replace(/\/index\.html$/, ''));
+  }
+
+  function mountZapisLink(parent, before) {
+    if (!parent || parent.querySelector(':scope > [data-zapis-link]')) return;
+    const link = document.createElement('a');
+    link.href = '/zapis/';
+    link.textContent = 'Запись';
+    link.setAttribute('data-zapis-link', '');
+    if (onZapisPage()) link.setAttribute('aria-current', 'page');
+    link.addEventListener('click', closeNav);
+    if (before && before.parentNode === parent) parent.insertBefore(link, before);
+    else parent.append(link);
+  }
+
+  function loadZapisLib() {
+    if (window.ZapisLib) return Promise.resolve(window.ZapisLib);
+    return new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = '/zapis/schedule.js';
+      script.onload = () => resolve(window.ZapisLib || null);
+      script.onerror = () => resolve(null);
+      document.head.append(script);
+    });
+  }
+
+  window.__zapisReady = loadZapisLib().then((lib) => {
+    if (!lib) return null;
+    return fetch('/data/zapis.yml', { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) throw new Error('schedule');
+        return response.text();
+      })
+      .then((text) => ({ data: lib.parse(text), lib }))
+      .catch(() => null);
+  });
+
+  window.__zapisReady.then((result) => {
+    if (!result || !result.lib.isVisible(result.data)) return;
+    const headerNav = document.querySelector('[data-nav]');
+    if (headerNav) {
+      const contacts = Array.from(headerNav.querySelectorAll('a')).find((link) => {
+        const href = link.getAttribute('href') || '';
+        return href === '#contacts' || href.endsWith('#contacts');
+      });
+      mountZapisLink(headerNav, contacts || null);
+    }
+    document.querySelectorAll('footer nav').forEach((footerNav) => {
+      mountZapisLink(footerNav, footerNav.querySelector('a[href="/privacy/"]'));
+    });
+  });
 })();
