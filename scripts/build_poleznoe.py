@@ -283,6 +283,7 @@ def header(current: bool) -> str:
         <a href="/voprosy/">Вопросы</a>
         <a href="/poleznoe/"{mark}>Полезное</a>
         <a href="/svetofor/">Светофор</a>
+        <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/#contacts">Контакты</a>
       </nav>
       <div class="header-actions">
@@ -319,6 +320,7 @@ def footer(index: bool) -> str:
         <a href="/poleznoe/"{mark}>Полезное</a>
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/kalkulyator-doley/">Калькулятор долей</a>
+        <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/privacy/">Политика персональных данных</a>
         <a href="/soglasie/">Согласие на обработку персональных данных</a>
         <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
@@ -337,9 +339,9 @@ def cta_block(title: str, text: str, with_eyebrow: bool) -> str:
 {eyebrow}          <h2>{html.escape(title)}</h2>
           <p>{html.escape(text)}</p>
           <div class="article-cta__actions">
-            <a class="btn btn--secondary" href="/#contacts">Контакты</a>
-            <a class="btn btn--secondary" href="/zapis/">Запись на приём</a>
+            <a class="btn" href="/zapis/">Запись на приём</a>
             <a class="btn btn--secondary" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+            <a class="btn btn--secondary" href="/#contacts">Контакты</a>
           </div>
           <p class="article-cta__contacts">
             <a data-contact="tel" data-goal="click_phone" href="/#contacts"><span data-contact-text="phone">+7 920 382 95 93 (замените пробелы)</span></a>
@@ -376,7 +378,7 @@ def render_article(article: dict, by_slug: dict) -> str:
             "inLanguage": "ru",
             "datePublished": article["date"],
             "dateModified": article["date"],
-            "image": f"{SITE}/assets/social-preview.svg",
+            "image": f"{SITE}/assets/social-preview.png",
             "author": AUTHOR,
             "publisher": {"@type": "Organization", "name": "Соколов Олег Вячеславович", "url": f"{SITE}/"},
             "mainEntityOfPage": {"@type": "WebPage", "@id": url},
@@ -420,7 +422,9 @@ def render_article(article: dict, by_slug: dict) -> str:
   <meta property="og:title" content="{html.escape(article['og_title'])}">
   <meta property="og:description" content="{html.escape(article['og_description'])}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/assets/social-preview.svg">
+  <meta property="og:image" content="{SITE}/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{SITE}/assets/social-preview.png">
   <meta property="article:published_time" content="{article['date']}">
   <meta property="article:modified_time" content="{article['date']}">
   <meta property="article:author" content="Соколов Олег Вячеславович">
@@ -531,7 +535,9 @@ def render_index(section: dict, articles: list[dict]) -> str:
   <meta property="og:title" content="{html.escape(section['og_title'])}">
   <meta property="og:description" content="{html.escape(section['og_description'])}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/assets/social-preview.svg">
+  <meta property="og:image" content="{SITE}/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{SITE}/assets/social-preview.png">
   <script type="application/ld+json">
   {jdump({"@context": "https://schema.org", "@graph": graph})}
   </script>
@@ -588,17 +594,32 @@ def update_sitemap(articles: list[dict], section_date: str) -> None:
             f"  <url><loc>{SITE}/poleznoe/{article['slug']}/</loc>"
             f"<lastmod>{article['date']}</lastmod><priority>0.8</priority></url>\n"
         )
+    zapis_line = f"  <url><loc>{SITE}/zapis/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>\n"
     lines = []
     inserted = False
+    has_zapis = False
     for line in text.splitlines(keepends=True):
-        if "/poleznoe/" in line:
+        if "/poleznoe/" in line or "/thank-you/" in line:
             continue
+        if "/zapis/" in line:
+            has_zapis = True
         lines.append(line)
         if not inserted and line.startswith("  <url><loc>https://uristsokolov.ru/voprosy/</loc>"):
             lines.extend(block)
             inserted = True
     if not inserted:
         fail("В sitemap.xml не найдена строка раздела «Вопросы», некуда добавить статьи.")
+    if not has_zapis:
+        rebuilt = []
+        placed = False
+        for line in lines:
+            rebuilt.append(line)
+            if not placed and "/kalkulyator-doley/" in line:
+                rebuilt.append(zapis_line)
+                placed = True
+        if not placed:
+            rebuilt.insert(-1, zapis_line)
+        lines = rebuilt
     SITEMAP.write_text("".join(lines), encoding="utf-8")
 
 

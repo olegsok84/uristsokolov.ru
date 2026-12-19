@@ -13,7 +13,7 @@ assert.strictEqual(data.slot_minutes, 30);
 assert.strictEqual(data.days_ahead, 21);
 assert.deepStrictEqual(data.working_days, [1, 2, 3, 4, 5]);
 assert.ok(data.days_off.includes('2026-12-23'));
-assert.ok(data.busy.includes('2026-12-15 10:00'));
+assert.deepStrictEqual(data.busy, []);
 
 const evening = new Date('2026-12-14T15:43:00Z');
 const model = lib.build(data, evening);
@@ -32,10 +32,10 @@ assert.deepStrictEqual(tuesday.slots.map((slot) => slot.time), [
   '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
   '16:00', '16:30', '17:00', '17:30'
 ]);
-assert.strictEqual(tuesday.slots.find((slot) => slot.time === '10:00').busy, true);
-assert.strictEqual(tuesday.slots.find((slot) => slot.time === '10:30').busy, true);
+assert.strictEqual(tuesday.slots.find((slot) => slot.time === '10:00').busy, false);
+assert.strictEqual(tuesday.slots.find((slot) => slot.time === '10:30').busy, false);
 assert.strictEqual(tuesday.slots.find((slot) => slot.time === '15:00').busy, false);
-assert.strictEqual(tuesday.slots.find((slot) => slot.time === '15:30').busy, true);
+assert.strictEqual(tuesday.slots.find((slot) => slot.time === '15:30').busy, false);
 assert.strictEqual(tuesday.slots.find((slot) => slot.time === '08:00').busy, false);
 assert.strictEqual(
   tuesday.slots.find((slot) => slot.time === '10:30').message,
@@ -66,7 +66,7 @@ assert.strictEqual(last.iso, '2027-01-03');
 const morning = lib.build(data, new Date('2026-12-15T06:30:00Z'));
 const sameMorning = morning.days.find((day) => day.iso === '2026-12-15');
 assert.strictEqual(sameMorning.slots[0].time, '10:00');
-assert.strictEqual(sameMorning.slots[0].busy, true);
+assert.strictEqual(sameMorning.slots[0].busy, false);
 assert.strictEqual(sameMorning.slots.find((slot) => slot.time === '09:30'), undefined);
 assert.strictEqual(sameMorning.slots[sameMorning.slots.length - 1].time, '17:30');
 
@@ -95,7 +95,10 @@ assert.ok(html.includes('jurist и sokolov, затем @mail.ru'));
 assert.ok(html.includes('Консультация — от 3 000 ₽'));
 assert.ok(html.includes('Проверка объекта недвижимости — 30 000 ₽. Точную стоимость называю после знакомства с ситуацией и фиксирую до начала работы — в процессе цена не меняется.'));
 assert.ok(html.includes('Запись через сайт временно недоступна — напишите в Telegram'));
-assert.ok(html.includes('noindex, nofollow'));
-assert.ok(!fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8').includes('/zapis/'));
+assert.ok(html.includes('index, follow'));
+assert.ok(html.includes('data-zapis-robots'));
+assert.ok(fs.readFileSync(path.join(__dirname, '../zapis/zapis.js'), 'utf8').includes('noindex, nofollow'));
+assert.ok(fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8').includes('/zapis/'));
+assert.ok(!fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8').includes('/thank-you/'));
 
 console.log('zapis tests ok');

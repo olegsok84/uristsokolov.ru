@@ -324,7 +324,11 @@
   });
 
   window.__zapisReady.then((result) => {
-    if (!result || !result.lib.isVisible(result.data)) return;
+    const visible = Boolean(result && result.lib.isVisible(result.data));
+    document.querySelectorAll('[data-zapis-link]').forEach((link) => {
+      link.hidden = !visible;
+    });
+    if (!visible) return;
     const headerNav = document.querySelector('[data-nav]');
     if (headerNav) {
       const contacts = Array.from(headerNav.querySelectorAll('a')).find((link) => {
