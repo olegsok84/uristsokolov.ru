@@ -16,7 +16,9 @@
   <meta property="og:title" content="Калькулятор долей наследников">
   <meta property="og:description" content="Супружеская доля, очереди, представление, отказ и обязательная доля. Расчёт остаётся в браузере.">
   <meta property="og:url" content="https://uristsokolov.ru/kalkulyator-doley/">
-  <meta property="og:image" content="https://uristsokolov.ru/assets/social-preview.svg">
+  <meta property="og:image" content="https://uristsokolov.ru/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://uristsokolov.ru/assets/social-preview.png">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +71,7 @@
   </script>
   <style>
 
-.doley{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#d9dee6;--acc:#1f4e8c;--acc2:#e8f0fb;--warn:#fff4e0;--warnb:#e0a030;--err:#fdeaea;--errb:#c0392b;--ok:#eaf6ee;--okb:#2e8b57}
+.doley{--bg:#f7f4ee;--card:#fff;--ink:#1c2528;--mut:#66777b;--line:#e5ded3;--acc:#183c45;--acc2:#e8d5bf;--warn:#fff4e0;--warnb:#b9824c;--err:#fdeaea;--errb:#c0392b;--ok:#eaf6ee;--okb:#2f7b5f}
 .doley, .doley *{box-sizing:border-box}
 .doley{-webkit-text-size-adjust:100%}
 .doley{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -82,39 +84,39 @@
 .doley .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .doley button{font:inherit;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:7px;padding:6px 12px}
 .doley button.sec{background:#fff;color:var(--acc)}
-.doley button.ex{background:var(--acc2);color:var(--acc);border-color:#b9cdea;padding:2px 9px;font-size:.85rem}
+.doley button.ex{background:var(--acc2);color:var(--acc);border-color:#d4b896;padding:2px 9px;font-size:.85rem}
 .doley button.del{background:#fff;color:#a33;border-color:#e0b5b5;padding:2px 8px}
-.doley button:focus-visible, .doley input:focus-visible, .doley select:focus-visible{outline:3px solid #7aa7e0;outline-offset:1px}
-.doley input, .doley select{font:inherit;padding:5px 7px;border:1px solid #b8c0cc;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.doley button:focus-visible, .doley input:focus-visible, .doley select:focus-visible{outline:3px solid #b9824c;outline-offset:1px}
+.doley input, .doley select{font:inherit;padding:5px 7px;border:1px solid #d4cbbd;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
 .doley input[type=number]{width:5.5em}
 .doley input.w-s{width:4.5em}
 .doley input.w-m{width:11em}
 .doley input.w-l{width:16em}
 .doley label{display:inline-block}
 .doley .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.doley .sc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fbfcfe;font-size:.92rem}
+.doley .sc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fbfaf7;font-size:.92rem}
 .doley .sc b{display:block;margin-bottom:2px}
 .doley .sc .art{color:var(--mut);font-size:.82rem;display:block;margin-bottom:5px}
 .doley .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .doley .hd h2{margin:0}
 .doley .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0}
-.doley .heir{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fcfdff}
-.doley .heir .heir{border-left-color:#8aa6cc;background:#fff}
+.doley .heir{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fbfaf7}
+.doley .heir .heir{border-left-color:#b9824c;background:#fff}
 .doley .heir.dep{border-left-color:#8a5aa8}
 .doley .heir.wl{border-left-color:#c08a2a}
 .doley .tag{font-size:.8rem;color:var(--mut)}
 .doley .note, .doley .warn, .doley .err, .doley .okbox{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem;border:1px solid}
-.doley .note{background:var(--acc2);border-color:#b9cdea}
+.doley .note{background:var(--acc2);border-color:#d4b896}
 .doley .warn{background:var(--warn);border-color:var(--warnb)}
 .doley .err{background:var(--err);border-color:var(--errb)}
 .doley .okbox{background:var(--ok);border-color:var(--okb)}
 .doley .err ul, .doley .warn ul{margin:.2em 0 0 1.1em;padding:0}
 .doley table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
 .doley th, .doley td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.doley th{background:#eef2f7}
+.doley th{background:#f3eee6}
 .doley td.num{white-space:nowrap}
 .doley .small{font-size:.85rem;color:var(--mut)}
-.doley .cite{color:#27507f;white-space:nowrap}
+.doley .cite{color:#183c45;white-space:nowrap}
 .doley ol.steps{padding-left:1.3em}
 .doley ol.steps>li{margin:0 0 10px}
 .doley ol.steps li .st{font-weight:600}
@@ -232,6 +234,7 @@
         <a href="/poleznoe/">Полезное</a>
         <a href="/svetofor/">Светофор</a>
         <a href="/kalkulyator-doley/" aria-current="page">Доли</a>
+        <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/#contacts">Контакты</a>
       </nav>
       <div class="header-actions">
@@ -259,7 +262,6 @@
 
     <div class="doley" id="doley">
 <div class="wrap">
-<h1>Калькулятор долей наследников</h1>
 <p class="sub">Расчёт долей по закону и по завещанию (раздел V ГК РФ). Точные дроби, проценты и (по желанию) суммы в рублях, с пояснением каждого шага.</p>
 <div class="note noprint"><b>Конфиденциальность.</b> Страница работает только в вашем браузере: внешних запросов нет, ничего не сохраняется и никуда не отправляется. Не вводите ФИО, телефоны и адреса — используйте нейтральные метки («Наследник 1») или короткое условное обозначение.</div>
 <div class="toolbar noprint">
@@ -334,6 +336,7 @@
         <a href="/poleznoe/">Полезное</a>
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/kalkulyator-doley/" aria-current="page">Калькулятор долей</a>
+        <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/privacy/">Политика персональных данных</a>
         <a href="/soglasie/">Согласие на обработку персональных данных</a>
         <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
