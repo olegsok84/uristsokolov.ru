@@ -18,6 +18,7 @@ related:
   - /poleznoe/obyazatelnaya-dolya/ | Обязательная доля
   - /poleznoe/proverka-kvartiry/ | Как проверить квартиру
   - /voprosy/kvartira-po-nasledstvu-riski/ | Риски покупки наследственной квартиры
+  - /poleznoe/nasledovanie-avtomobilya/ | Наследование автомобиля
   - /poleznoe/ | Все статьи
 ---
 

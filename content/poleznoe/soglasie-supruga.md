@@ -18,6 +18,8 @@ related:
   - /poleznoe/proverka-kvartiry/ | Как проверить квартиру
   - /poleznoe/darenie-nedvizhimosti/ | Дарение недвижимости
   - /voprosy/soglasie-supruga-na-prodazhu/ | Коротко для покупателя
+  - /poleznoe/brachnyj-dogovor/ | Брачный договор
+  - /poleznoe/dogovor-renty/ | Договор ренты
   - /poleznoe/ | Все статьи
 ---
 

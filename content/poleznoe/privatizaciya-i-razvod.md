@@ -17,6 +17,7 @@ related:
   - /poleznoe/soglasie-supruga/ | Согласие супруга на сделку
   - /poleznoe/proverka-kvartiry/ | Как проверить квартиру
   - /voprosy/otkaznik-ot-privatizacii/ | Отказник от приватизации
+  - /poleznoe/propiska-i-pravo-zhit/ | Прописка и право жить
   - /poleznoe/ | Все статьи
 ---
 

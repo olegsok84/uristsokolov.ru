@@ -17,6 +17,7 @@ related:
   - /poleznoe/dolgi-nasledodatelya/ | Долги наследодателя
   - /poleznoe/obyazatelnaya-dolya/ | Обязательная доля
   - /voprosy/propushchen-srok-nasledstva/ | Если срок уже пропущен
+  - /poleznoe/nasledovanie-avtomobilya/ | Наследование автомобиля
   - /poleznoe/ | Все статьи
 ---
 

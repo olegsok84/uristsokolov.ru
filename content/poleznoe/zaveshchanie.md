@@ -18,6 +18,7 @@ related:
   - /poleznoe/darenie-nedvizhimosti/ | Дарение недвижимости
   - /poleznoe/dolgi-nasledodatelya/ | Долги наследодателя
   - /voprosy/kak-vstupit-v-nasledstvo/ | Коротко о вступлении в наследство
+  - /poleznoe/dogovor-renty/ | Договор ренты
   - /poleznoe/ | Все статьи
 ---
 

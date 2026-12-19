@@ -338,6 +338,7 @@ def cta_block(title: str, text: str, with_eyebrow: bool) -> str:
           <p>{html.escape(text)}</p>
           <div class="article-cta__actions">
             <a class="btn btn--secondary" href="/#contacts">Контакты</a>
+            <a class="btn btn--secondary" href="/zapis/">Запись на приём</a>
             <a class="btn btn--secondary" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
           </div>
           <p class="article-cta__contacts">

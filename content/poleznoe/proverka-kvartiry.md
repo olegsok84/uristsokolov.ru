@@ -19,6 +19,8 @@ related:
   - /poleznoe/dolgi-nasledodatelya/ | Долги наследодателя
   - /voprosy/proverka-kvartiry/ | Короткий чек-лист проверки
   - /voprosy/kvartira-po-nasledstvu-riski/ | Квартира, полученная по наследству
+  - /poleznoe/propiska-i-pravo-zhit/ | Прописка и право жить
+  - /poleznoe/osparivanie-sdelok/ | Оспаривание сделок с недвижимостью
   - /poleznoe/ | Все статьи
 ---
 

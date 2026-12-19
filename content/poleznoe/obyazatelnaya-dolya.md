@@ -18,6 +18,7 @@ related:
   - /poleznoe/darenie-nedvizhimosti/ | Дарение недвижимости
   - /poleznoe/dolgi-nasledodatelya/ | Долги наследодателя
   - /kalkulyator-doley/ | Калькулятор долей
+  - /poleznoe/nasledovanie-doli/ | Наследование доли в квартире
   - /poleznoe/ | Все статьи
 ---
 

@@ -17,6 +17,9 @@ related:
   - /poleznoe/privatizaciya-i-razvod/ | Приватизированная квартира при разводе
   - /poleznoe/darenie-nedvizhimosti/ | Дарение недвижимости
   - /poleznoe/proverka-kvartiry/ | Как проверить квартиру перед покупкой
+  - /poleznoe/brachnyj-dogovor/ | Брачный договор
+  - /poleznoe/ipoteka-i-matkapital/ | Ипотека и материнский капитал
+  - /poleznoe/alimenty/ | Алименты и содержание
   - /poleznoe/ | Все статьи
 ---
 
