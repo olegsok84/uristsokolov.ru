@@ -17,6 +17,9 @@ related:
   - /poleznoe/obyazatelnaya-dolya/ | Обязательная доля
   - /poleznoe/soglasie-supruga/ | Согласие супруга на сделку
   - /poleznoe/proverka-kvartiry/ | Как проверить квартиру
+  - /poleznoe/dogovor-renty/ | Договор ренты
+  - /poleznoe/osparivanie-sdelok/ | Оспаривание сделок
+  - /poleznoe/nalogi-pri-prodazhe/ | Налоги при продаже и наследстве
   - /poleznoe/ | Все статьи
 ---
 

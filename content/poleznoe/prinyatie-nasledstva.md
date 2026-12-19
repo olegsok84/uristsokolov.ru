@@ -19,6 +19,9 @@ related:
   - /poleznoe/zaveshchanie/ | Завещание и его оспаривание
   - /voprosy/kak-vstupit-v-nasledstvo/ | Коротко: как вступить в наследство
   - /kalkulyator-doley/ | Калькулятор долей
+  - /poleznoe/nasledovanie-doli/ | Наследование доли в квартире
+  - /poleznoe/nasledovanie-avtomobilya/ | Наследование автомобиля
+  - /poleznoe/nalogi-pri-prodazhe/ | Налоги при продаже и наследстве
   - /poleznoe/ | Все статьи
 ---
 
