@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "poleznoe"
 OUT = ROOT / "poleznoe"
 SITEMAP = ROOT / "sitemap.xml"
+ZAPIS_YML = ROOT / "data" / "zapis.yml"
+TG_SLOTS = ROOT / "tg-zapis" / "slots.json"
 SITE = "https://uristsokolov.ru"
 
 MONTHS = (
@@ -599,7 +601,7 @@ def update_sitemap(articles: list[dict], section_date: str) -> None:
     inserted = False
     has_zapis = False
     for line in text.splitlines(keepends=True):
-        if "/poleznoe/" in line or "/thank-you/" in line:
+        if "/poleznoe/" in line or "/thank-you/" in line or "/tg-zapis/" in line:
             continue
         if "/zapis/" in line:
             has_zapis = True
@@ -631,7 +633,111 @@ def remove_stale(slugs: set[str]) -> None:
             shutil.rmtree(child)
 
 
+def parse_zapis_scalar(value: str):
+    text = value.strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
+        text = text[1:-1]
+    if text in ("true", "True", "TRUE"):
+        return True
+    if text in ("false", "False", "FALSE"):
+        return False
+    if re.fullmatch(r"-?\d+", text):
+        return int(text)
+    return text
+
+
+def strip_zapis_comment(value: str) -> str:
+    out = []
+    quote = ""
+    for index, char in enumerate(value):
+        if quote:
+            out.append(char)
+            if char == quote and (index == 0 or value[index - 1] != "\\"):
+                quote = ""
+            continue
+        if char in "\"'":
+            quote = char
+            out.append(char)
+            continue
+        if char == "#":
+            break
+        out.append(char)
+    return "".join(out).strip()
+
+
+def parse_zapis_yml(text: str) -> dict:
+    data: dict = {}
+    list_key = None
+    for line_no, raw in enumerate(text.replace("\ufeff", "").splitlines(), start=1):
+        line = raw.replace("\t", "  ")
+        trimmed = line.strip()
+        if not trimmed or trimmed.startswith("#"):
+            continue
+        item = re.match(r"^\s*-\s*(.*?)\s*$", line)
+        if item:
+            if not list_key:
+                fail(f"data/zapis.yml: список без названия в строке {line_no}")
+            scalar = parse_zapis_scalar(strip_zapis_comment(item.group(1)))
+            if scalar != "" and scalar is not None:
+                data[list_key].append(scalar)
+            continue
+        key = re.match(r"^\s*([A-Za-z0-9_]+)\s*:\s*(.*?)\s*$", line)
+        if not key:
+            fail(f"data/zapis.yml: не понял строку {line_no}: {trimmed}")
+        list_key = None
+        name = key.group(1)
+        raw_value = strip_zapis_comment(key.group(2))
+        if raw_value in ("", "|", ">"):
+            data[name] = []
+            list_key = name
+            continue
+        if raw_value.startswith("[") and raw_value.endswith("]"):
+            inner = raw_value[1:-1].strip()
+            data[name] = (
+                [parse_zapis_scalar(part.strip()) for part in inner.split(",") if part.strip()]
+                if inner
+                else []
+            )
+            continue
+        data[name] = parse_zapis_scalar(raw_value)
+    return data
+
+
+def write_tg_slots() -> None:
+    if not ZAPIS_YML.exists():
+        fail(f"Нет файла {ZAPIS_YML}")
+    parsed = parse_zapis_yml(ZAPIS_YML.read_text(encoding="utf-8"))
+    busy = []
+    for entry in parsed.get("busy") or []:
+        match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})[ T](\d{1,2}:\d{2})", str(entry).strip())
+        if not match:
+            fail(f"data/zapis.yml: занятое окно пишите как ГГГГ-ММ-ДД ЧЧ:ММ, сейчас: {entry}")
+        hour, minute = match.group(2).split(":")
+        busy.append(f"{match.group(1)} {int(hour):02d}:{minute}")
+    days_off = []
+    for entry in parsed.get("days_off") or []:
+        match = re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry).strip())
+        if not match:
+            fail(f"data/zapis.yml: выходной пишите как ГГГГ-ММ-ДД, сейчас: {entry}")
+        days_off.append(match.group(0))
+    working = parsed.get("working_days") or [1, 2, 3, 4, 5]
+    if not isinstance(working, list):
+        working = [working]
+    payload = {
+        "hours_from": str(parsed.get("hours_from") or "08:00"),
+        "hours_to": str(parsed.get("hours_to") or "18:00"),
+        "slot_minutes": int(parsed.get("slot_minutes") or 30),
+        "working_days": [int(day) for day in working],
+        "days_off": days_off,
+        "busy": busy,
+    }
+    TG_SLOTS.parent.mkdir(parents=True, exist_ok=True)
+    TG_SLOTS.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Записан {TG_SLOTS.relative_to(ROOT)}: занятых окон {len(busy)}")
+
+
 def build() -> None:
+    write_tg_slots()
     if not CONTENT.exists():
         fail(f"Нет папки {CONTENT}")
     section_path = CONTENT / "_razdel.md"
