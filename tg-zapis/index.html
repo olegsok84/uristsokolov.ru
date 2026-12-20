@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Запись на приём — Telegram</title>
+  <meta name="description" content="Запись на консультацию юриста через Telegram. Страница для Mini App.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#183C45">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app__header">
+      <p class="app__brand">Олег Соколов</p>
+      <p class="app__role">юрист по недвижимости и наследству</p>
+      <h1 class="app__title">Запись на приём</h1>
+      <p class="app__hours">08:00–18:00 · онлайн или очно в Костроме</p>
+    </header>
+
+    <p class="demo-banner" data-demo-banner hidden>Демо-режим (открыто вне Telegram)</p>
+
+    <ol class="steps" aria-label="Шаги записи">
+      <li class="steps__item is-current" data-step-dot="1"><span>1</span> Услуга</li>
+      <li class="steps__item" data-step-dot="2"><span>2</span> Время</li>
+      <li class="steps__item" data-step-dot="3"><span>3</span> Данные</li>
+      <li class="steps__item" data-step-dot="4"><span>4</span> Готово</li>
+    </ol>
+
+    <main class="app__main">
+      <section class="panel" data-step="1">
+        <h2>Услуга и формат</h2>
+        <p class="lead">Выберите услугу и как удобнее встретиться.</p>
+        <div class="cards" role="radiogroup" aria-label="Услуга">
+          <button type="button" class="card" data-service="consult" aria-pressed="false">
+            <strong>Консультация — от 3 000 ₽</strong>
+            <span>Разбор ситуации и порядок действий.</span>
+          </button>
+          <button type="button" class="card" data-service="check" aria-pressed="false">
+            <strong>Проверка объекта недвижимости</strong>
+            <span>Проверка объекта недвижимости — 30 000 ₽. Точную стоимость называю после знакомства с ситуацией и фиксирую до начала работы — в процессе цена не меняется.</span>
+          </button>
+          <button type="button" class="card" data-service="heritage" aria-pressed="false">
+            <strong>Наследство и споры</strong>
+            <span>Вступление в наследство, доли, споры между наследниками.</span>
+          </button>
+          <button type="button" class="card" data-service="deal" aria-pressed="false">
+            <strong>Сопровождение сделки / договор</strong>
+            <span>Подготовка документов и сопровождение сделки.</span>
+          </button>
+          <button type="button" class="card" data-service="other" aria-pressed="false">
+            <strong>Другой вопрос</strong>
+            <span>Коротко опишите ситуацию на следующем шаге.</span>
+          </button>
+        </div>
+        <fieldset class="format">
+          <legend>Формат</legend>
+          <div class="format__row" role="radiogroup" aria-label="Формат приёма">
+            <button type="button" class="chip" data-format="online" aria-pressed="false">Онлайн</button>
+            <button type="button" class="chip" data-format="office" aria-pressed="false">Очно в Костроме</button>
+          </div>
+        </fieldset>
+        <p class="error" data-error="1" hidden></p>
+        <button type="button" class="btn" data-next="2">Далее</button>
+      </section>
+
+      <section class="panel" data-step="2" hidden>
+        <h2>Дата и время</h2>
+        <p class="lead">Ближайшие рабочие дни, окна по 30 минут. Занятое время отмечено серым.</p>
+        <p class="status" data-slots-status>Загружаю свободное время…</p>
+        <div class="days" data-days role="listbox" aria-label="Рабочие дни"></div>
+        <div class="slots" data-slots role="listbox" aria-label="Время приёма"></div>
+        <p class="error" data-error="2" hidden></p>
+        <div class="nav-row">
+          <button type="button" class="btn btn--ghost" data-back="1">Назад</button>
+          <button type="button" class="btn" data-next="3">Далее</button>
+        </div>
+      </section>
+
+      <section class="panel" data-step="3" hidden>
+        <h2>Ваши данные</h2>
+        <p class="lead">Имя и телефон нужны, чтобы подтвердить запись. Данные уходят юристу в Telegram только после вашего согласия.</p>
+
+        <aside class="summary" data-choice-summary>
+          <p class="summary__label">Ваш выбор</p>
+          <p data-choice-text></p>
+        </aside>
+
+        <form class="form" data-form novalidate>
+          <label class="field">
+            <span>Имя</span>
+            <input type="text" name="name" autocomplete="name" maxlength="80" required>
+          </label>
+          <label class="field">
+            <span>Телефон</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7" required>
+          </label>
+          <fieldset class="format">
+            <legend>Как удобнее связаться</legend>
+            <div class="format__row" role="radiogroup" aria-label="Способ связи">
+              <button type="button" class="chip" data-contact-method="Telegram" aria-pressed="false">Telegram</button>
+              <button type="button" class="chip" data-contact-method="Телефон" aria-pressed="false">Телефон</button>
+              <button type="button" class="chip" data-contact-method="MAX" aria-pressed="false">MAX</button>
+            </div>
+          </fieldset>
+          <label class="field">
+            <span>Кратко о ситуации</span>
+            <textarea name="note" rows="4" maxlength="600" placeholder="Что случилось и какой результат нужен"></textarea>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consent" data-consent>
+            <span>Даю согласие на обработку персональных данных по 152-ФЗ. С <a href="https://uristsokolov.ru/privacy/" target="_blank" rel="noopener noreferrer">политикой</a> ознакомлен.</span>
+          </label>
+          <p class="error" data-error="3" hidden></p>
+          <div class="nav-row">
+            <button type="button" class="btn btn--ghost" data-back="2">Назад</button>
+            <button type="submit" class="btn" data-submit disabled>Отправить запись</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" data-step="4" hidden>
+        <h2 data-confirm-title>Запись отправлена</h2>
+        <p class="lead" data-confirm-lead>Проверьте выбранное время. Слот подтверждается после ответа юриста.</p>
+        <aside class="summary summary--done">
+          <p class="summary__label">Ваш выбор</p>
+          <dl class="confirm" data-confirm-list></dl>
+        </aside>
+        <p class="note">Если нужно изменить время, напишите юристу в Telegram.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="./telegram-web-app.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -100,5 +100,32 @@ assert.ok(html.includes('data-zapis-robots'));
 assert.ok(fs.readFileSync(path.join(__dirname, '../zapis/zapis.js'), 'utf8').includes('noindex, nofollow'));
 assert.ok(fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8').includes('/zapis/'));
 assert.ok(!fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8').includes('/thank-you/'));
+assert.ok(!fs.readFileSync(path.join(__dirname, '../sitemap.xml'), 'utf8').includes('/tg-zapis/'));
+
+const tgHtml = fs.readFileSync(path.join(__dirname, '../tg-zapis/index.html'), 'utf8');
+assert.ok(tgHtml.includes('noindex, nofollow'));
+assert.ok(tgHtml.includes('Консультация — от 3 000 ₽'));
+assert.ok(tgHtml.includes('Проверка объекта недвижимости — 30 000 ₽. Точную стоимость называю после знакомства с ситуацией и фиксирую до начала работы — в процессе цена не меняется.'));
+assert.ok(tgHtml.includes('Онлайн'));
+assert.ok(tgHtml.includes('Очно в Костроме'));
+assert.ok(tgHtml.includes('https://uristsokolov.ru/privacy/'));
+assert.ok(!tgHtml.includes('juristsokolov@mail.ru'));
+assert.ok(!tgHtml.includes('+7 920 382-95-93'));
+assert.ok(!tgHtml.includes('+79203829593'));
+assert.ok(!/cdn\.|googleapis|telegram\.org\/js/i.test(tgHtml));
+assert.ok(tgHtml.includes('./telegram-web-app.js'));
+
+const slots = JSON.parse(fs.readFileSync(path.join(__dirname, '../tg-zapis/slots.json'), 'utf8'));
+assert.strictEqual(slots.hours_from, '08:00');
+assert.strictEqual(slots.hours_to, '18:00');
+assert.strictEqual(slots.slot_minutes, 30);
+assert.deepStrictEqual(slots.busy, []);
+assert.ok(!JSON.stringify(slots).includes('@'));
+
+const privacy = fs.readFileSync(path.join(__dirname, '../privacy/index.html'), 'utf8');
+assert.ok(privacy.includes('Обычные страницы сайта'));
+assert.ok(privacy.includes('/tg-zapis/'));
+assert.ok(privacy.includes('152-ФЗ'));
+assert.ok(!privacy.toLowerCase().includes('due diligence'));
 
 console.log('zapis tests ok');
