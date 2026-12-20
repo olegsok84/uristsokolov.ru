@@ -286,6 +286,7 @@ def header(current: bool) -> str:
         <a href="/poleznoe/"{mark}>Полезное</a>
         <a href="/svetofor/">Светофор</a>
         <a href="/kalkulyator-ndfl/">НДФЛ</a>
+        <a href="/kalkulyator-matkapital/" title="Калькулятор выделения долей по материнскому капиталу">МК</a>
         <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/#contacts">Контакты</a>
       </nav>
@@ -324,6 +325,7 @@ def footer(index: bool) -> str:
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/kalkulyator-doley/">Калькулятор долей</a>
         <a href="/kalkulyator-ndfl/">Калькулятор НДФЛ</a>
+        <a href="/kalkulyator-matkapital/">Калькулятор маткапитала</a>
         <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/privacy/">Политика персональных данных</a>
         <a href="/soglasie/">Согласие на обработку персональных данных</a>
