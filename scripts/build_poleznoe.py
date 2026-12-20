@@ -285,6 +285,7 @@ def header(current: bool) -> str:
         <a href="/voprosy/">Вопросы</a>
         <a href="/poleznoe/"{mark}>Полезное</a>
         <a href="/svetofor/">Светофор</a>
+        <a href="/kalkulyator-ndfl/">НДФЛ</a>
         <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/#contacts">Контакты</a>
       </nav>
@@ -322,6 +323,7 @@ def footer(index: bool) -> str:
         <a href="/poleznoe/"{mark}>Полезное</a>
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/kalkulyator-doley/">Калькулятор долей</a>
+        <a href="/kalkulyator-ndfl/">Калькулятор НДФЛ</a>
         <a href="/zapis/" data-zapis-link>Запись</a>
         <a href="/privacy/">Политика персональных данных</a>
         <a href="/soglasie/">Согласие на обработку персональных данных</a>
@@ -616,7 +618,10 @@ def update_sitemap(articles: list[dict], section_date: str) -> None:
         placed = False
         for line in lines:
             rebuilt.append(line)
-            if not placed and "/kalkulyator-doley/" in line:
+            if not placed and "/kalkulyator-ndfl/" in line:
+                rebuilt.append(zapis_line)
+                placed = True
+            elif not placed and "/kalkulyator-doley/" in line:
                 rebuilt.append(zapis_line)
                 placed = True
         if not placed:

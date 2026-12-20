@@ -138,6 +138,7 @@
       ['/voprosy/pokupka-u-pozhilogo-prodavca/', 'Покупка у пожилого продавца'],
       ['/voprosy/prodazha-po-doverennosti/', 'Квартиру продают по доверенности'],
       ['/svetofor/', 'Светофор рисков'],
+      ['/kalkulyator-ndfl/', 'Калькулятор НДФЛ при продаже'],
       ['/chek-list/', 'Чек-лист документов']
     ],
     'Наследство': [
