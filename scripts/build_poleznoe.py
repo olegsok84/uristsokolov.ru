@@ -292,7 +292,6 @@ def header(current: bool) -> str:
       </nav>
       <div class="header-actions">
         <a class="text-link" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a class="btn btn--small" href="/#consultation">Записаться</a>
       </div>
     </div>
   </header>"""
