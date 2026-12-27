@@ -159,6 +159,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
       min-height: 52px;
       padding: 12px 18px;
       border-radius: 12px;
@@ -167,6 +168,19 @@
       font-weight: 800;
       font-size: 15px;
       line-height: 1.3;
+      cursor: pointer;
+    }
+    .svetofor-next__choice {
+      margin: 0 0 8px;
+      color: #1c2528;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .svetofor-next__max-note {
+      margin: 0;
+      color: #405155;
+      font-size: 13px;
+      line-height: 1.45;
     }
     .svetofor-next__btn--primary {
       background: #183c45;
@@ -202,6 +216,19 @@
       color: #405155;
       font-size: 13px;
       line-height: 1.45;
+    }
+    .svetofor-next__fallback {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid #e5ded3;
+      border-radius: 12px;
+      background: #fbfaf7;
+      color: #1c2528;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      resize: vertical;
     }
     @media (max-width: 680px) {
       .svetofor-guide .article__wrap { width: min(100% - 24px, 48rem); }
@@ -574,7 +601,8 @@
     }
 
     const TELEGRAM_CHAT = 'https://t.me/Juristsokolov';
-    const TELEGRAM_URL_LIMIT = 3500;
+    const TELEGRAM_URL_LIMIT = 8000;
+    const MAILTO_URL_LIMIT = 8000;
     const STANDARD_DOCS = 'свежая выписка из ЕГРН об объекте и о переходе прав, правоустанавливающий документ (ДКП/ДДУ), паспорта собственников, адресная справка МВД об отсутствии зарегистрированных лиц и справки об отсутствии задолженностей по ЖКХ и капремонту';
 
     function signalWord(status) {
@@ -635,20 +663,77 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         return navigator.clipboard.writeText(message);
       }
-      return Promise.reject(new Error('clipboard'));
+      return new Promise((resolve, reject) => {
+        const area = document.createElement('textarea');
+        area.value = message;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.append(area);
+        area.select();
+        try {
+          if (document.execCommand('copy')) resolve();
+          else reject(new Error('clipboard'));
+        } catch (error) {
+          reject(error);
+        }
+        area.remove();
+      });
+    }
+
+    function setSendStatus(text) {
+      const status = document.querySelector('[data-svetofor-send-status]');
+      if (status) status.textContent = text;
+    }
+
+    function fillResultPhone() {
+      const source = document.querySelector('.site-footer [data-contact-text="phone"]');
+      const phone = source ? source.textContent.trim() : '';
+      document.querySelectorAll('#svetofor-root [data-contact-text="phone"]').forEach((node) => {
+        node.textContent = phone;
+      });
+    }
+
+    function mailtoBase() {
+      const source = document.querySelector('.site-footer [data-contact="mailto"]');
+      const href = source ? (source.getAttribute('href') || '') : '';
+      if (href.indexOf('mailto:') === 0) return href.split('?')[0];
+      return '';
+    }
+
+    function fillResultMailto() {
+      const link = document.querySelector('#svetofor-root [data-svetofor-mailto]');
+      if (!link) return;
+      const base = mailtoBase();
+      if (!base) {
+        link.setAttribute('href', '/#contacts');
+        return;
+      }
+      const result = calculateResult();
+      const message = buildResultMessage(result);
+      const subject = 'Результат «Светофора рисков»: ' + signalWord(result.status) + ' сигнал';
+      let href = base + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+      if (href.length > MAILTO_URL_LIMIT) {
+        const short = 'Здравствуйте! Прошёл «Светофор рисков». Полный результат скопирован — вставлю его в это письмо.';
+        href = base + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(short);
+      }
+      link.setAttribute('href', href);
+    }
+
+    function fillResultContacts() {
+      fillResultPhone();
+      fillResultMailto();
     }
 
     function setTelegramStatus(copied, shortened) {
-      const status = document.querySelector('[data-svetofor-tg-status]');
-      if (!status) return;
       if (shortened && copied) {
-        status.textContent = 'Открыт Telegram. Полный текст скопирован — если поле короткое, вставьте его. Сообщение отправляете сами.';
+        setSendStatus('Открыт Telegram. Полный текст скопирован — если поле короткое, вставьте его. Сообщение отправляете сами.');
       } else if (shortened) {
-        status.textContent = 'Открыт Telegram. Если поле пустое, скопируйте результат с этой страницы и вставьте его. Сообщение отправляете сами.';
+        setSendStatus('Открыт Telegram. Если поле пустое, скопируйте результат с этой страницы и вставьте его. Сообщение отправляете сами.');
       } else if (copied) {
-        status.textContent = 'Открыт Telegram с готовым текстом. Если поле пустое — вставьте скопированный результат. Сообщение отправляете сами.';
+        setSendStatus('Открыт Telegram с готовым текстом. Если поле пустое — вставьте скопированный результат. Сообщение отправляете сами.');
       } else {
-        status.textContent = 'Открыт Telegram с готовым текстом. Сообщение отправляете сами.';
+        setSendStatus('Открыт Telegram с готовым текстом. Сообщение отправляете сами.');
       }
     }
 
@@ -662,6 +747,44 @@
       copyText(message).then(
         () => setTelegramStatus(true, shortened),
         () => setTelegramStatus(false, shortened)
+      );
+    }
+
+    function showMaxFallback(message) {
+      const box = document.querySelector('[data-svetofor-max-fallback]');
+      if (!box) return;
+      box.hidden = false;
+      box.value = message;
+      box.focus();
+      box.select();
+    }
+
+    function sendResultToMax() {
+      const message = buildResultMessage(calculateResult());
+      copyText(message).then(
+        () => {
+          const box = document.querySelector('[data-svetofor-max-fallback]');
+          if (box) box.hidden = true;
+          setSendStatus('Текст результата скопирован. Вставьте его в Max и отправьте сами. Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.');
+        },
+        () => {
+          showMaxFallback(message);
+          setSendStatus('Не удалось скопировать текст автоматически. Выделите текст ниже и вставьте его в Max. Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении.');
+        }
+      );
+    }
+
+    function prepareEmailSend() {
+      const message = buildResultMessage(calculateResult());
+      fillResultMailto();
+      const link = document.querySelector('#svetofor-root [data-svetofor-mailto]');
+      const href = link ? (link.getAttribute('href') || '') : '';
+      const shortened = href.indexOf(encodeURIComponent(message)) === -1;
+      copyText(message).then(
+        () => setSendStatus(shortened
+          ? 'Открыто письмо. Полный текст скопирован — если поле короткое, вставьте его. Письмо отправляете сами.'
+          : 'Открыто письмо с готовой темой и текстом результата. Письмо отправляете сами.'),
+        () => setSendStatus('Открыто письмо с готовой темой и текстом результата. Письмо отправляете сами.')
       );
     }
 
@@ -859,13 +982,18 @@
           </div>
           <div class="svetofor-next">
             <h3>Что сделать дальше</h3>
-            <p class="svetofor-next__lead">Отправьте результат юристу или запишитесь на консультацию. Сообщение в Telegram вы отправите сами — сайт ничего не сохраняет и никуда не отправляет.</p>
+            <p class="svetofor-next__lead">Выберите, куда отправить результат: в Telegram, в Max или на почту. Сообщение или письмо вы отправите сами — сайт ничего не сохраняет и никуда не отправляет.</p>
             <div class="svetofor-next__actions">
+              <p class="svetofor-next__choice">Куда отправить результат</p>
               <a class="svetofor-next__btn svetofor-next__btn--primary" href="${telegramHref(buildResultMessage(result))}" target="_blank" rel="noopener noreferrer" data-goal="click_telegram" onclick="prepareTelegramSend('result')">Отправить результат в Telegram</a>
+              <button type="button" class="svetofor-next__btn svetofor-next__btn--secondary" onclick="sendResultToMax()">Отправить результат в Max</button>
+              <p class="svetofor-next__max-note">Ссылки на личный чат в Max на сайте нет — напишите на этот номер в приложении: <span data-contact-text="phone"></span></p>
+              <a class="svetofor-next__btn svetofor-next__btn--secondary" href="/#contacts" data-contact="mailto" data-svetofor-mailto data-goal="click_email" onclick="prepareEmailSend()">Отправить результат на почту</a>
               <a class="svetofor-next__btn svetofor-next__btn--secondary" href="/zapis/">Записаться на консультацию</a>
               ${result.status === 'YELLOW' || result.status === 'RED' ? `<a class="svetofor-next__btn svetofor-next__btn--check" href="${telegramHref('Здравствуйте! Хочу заказать проверку объекта недвижимости — 30 000 ₽. Прошёл «Светофор рисков»: ' + signalWord(result.status) + ' сигнал, сумма баллов: ' + result.totalScore + ', критических ответов: ' + result.redFlagsCount + '.')}" target="_blank" rel="noopener noreferrer" data-goal="click_telegram" onclick="prepareTelegramSend('check')">Заказать проверку объекта — 30 000 ₽</a>` : ''}
             </div>
-            <p class="svetofor-next__status" data-svetofor-tg-status role="status"></p>
+            <p class="svetofor-next__status" data-svetofor-send-status role="status"></p>
+            <textarea class="svetofor-next__fallback" data-svetofor-max-fallback hidden readonly rows="8" aria-label="Текст результата для Max"></textarea>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200">
             <button onclick="resetQuiz()" class="flex-1 py-3.5 px-6 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm md:text-base transition">Пройти заново</button>
@@ -873,6 +1001,7 @@
           </div>
         </div>
       `;
+      fillResultContacts();
     }
 
     renderWelcome();
