@@ -480,6 +480,7 @@ def render_article(article: dict, by_slug: dict) -> str:
 {footer(False)}
 
   <script src="/script.js" defer></script>
+  <script src="/slovar-tooltip.js" defer></script>
 </body>
 </html>
 """
@@ -588,6 +589,7 @@ def render_index(section: dict, articles: list[dict]) -> str:
 {footer(True)}
 
   <script src="/script.js" defer></script>
+  <script src="/slovar-tooltip.js" defer></script>
 </body>
 </html>
 """
