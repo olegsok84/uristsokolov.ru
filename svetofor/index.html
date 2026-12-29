@@ -418,6 +418,21 @@
     });
   </script>
   <script>
+    const RISK_HELP = {
+      1: { href: '/voprosy/kvartira-po-nasledstvu-riski/', label: 'Риски покупки квартиры, полученной по наследству', name: 'наследство или недавнее дарение' },
+      2: { href: '/voprosy/otkaznik-ot-privatizacii/', label: 'Отказник от приватизации', name: 'отказник от приватизации' },
+      3: { href: '/voprosy/matkapital-i-doli/', label: 'Квартира с маткапиталом', name: 'материнский капитал' },
+      4: { href: '/voprosy/prodazha-po-doverennosti/', label: 'Продажа по доверенности', name: 'доверенность' },
+      5: { href: '/proverka-prodavca/', label: 'Проверьте продавца сами', name: 'долги или банкротство продавца' },
+      6: { href: '/srok-vladeniya/', label: 'Когда можно продать без налога', name: 'цена в договоре' },
+      7: { href: '/voprosy/soglasie-supruga-na-prodazhu/', label: 'Согласие супруга на продажу', name: 'согласие супруга' },
+      8: { href: '/voprosy/pokupka-u-pozhilogo-prodavca/', label: 'Покупка у пожилого продавца', name: 'возраст или состояние продавца' },
+      9: { href: '/voprosy/proverka-kvartiry/', label: 'Как проверить квартиру перед покупкой', name: 'частые переходы права' },
+      10: { href: '/voprosy/zadatok-ili-avans/', label: 'Задаток или аванс', name: 'способ расчётов' },
+      11: { href: '/poleznoe/propiska-i-pravo-zhit/', label: 'Прописка и право жить в квартире', name: 'зарегистрированные лица' },
+      12: { href: '/poleznoe/proverka-kvartiry/', label: 'Как проверить квартиру', name: 'перепланировка или долги по ЖКХ' }
+    };
+
     const QUESTIONS = [
       {
         id: 1,
@@ -789,6 +804,17 @@
       );
     }
 
+    function riskHelpHtml(id) {
+      const help = RISK_HELP[id];
+      if (!help) return '';
+      const text = 'Здравствуйте! Прошёл «Светофор рисков». Хочу разобрать ситуацию: ' + help.name + '. Консультация — от 3 000 ₽.';
+      return '<div class="mt-3 text-xs md:text-sm text-slate-700">' +
+        '<p>Коротко по этой теме: <a class="font-bold text-indigo-700 underline" href="' + help.href + '">' + help.label + '</a>.</p>' +
+        '<p class="mt-1">Разобрать именно эту ситуацию на консультации — от 3 000 ₽. ' +
+        '<a class="font-bold text-indigo-700 underline" href="' + telegramHref(text) + '" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>.</p>' +
+        '</div>';
+    }
+
     function renderWelcome() {
       const app = document.getElementById('app');
       app.innerHTML = `
@@ -927,6 +953,7 @@
                 <div class="text-xs md:text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
                   <span class="font-bold">Рекомендация:</span> ${opt.rec}
                 </div>
+                ${riskHelpHtml(q.id)}
               </div>
             `;
             const docKey = 'doc_' + q.id;
