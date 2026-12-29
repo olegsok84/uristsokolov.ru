@@ -284,6 +284,7 @@ def header(current: bool) -> str:
         <a href="/#faq">FAQ</a>
         <a href="/voprosy/">Вопросы</a>
         <a href="/poleznoe/"{mark}>Полезное</a>
+        <a href="/proverit-kvartiru/">Проверить</a>
         <a href="/svetofor/">Светофор</a>
         <a href="/kalkulyator-doley/">Доли</a>
         <a href="/kalkulyator-ndfl/">НДФЛ</a>
@@ -322,6 +323,21 @@ def footer(index: bool) -> str:
         <a href="/#faq">FAQ</a>
         <a href="/voprosy/">Вопросы</a>
         <a href="/poleznoe/"{mark}>Полезное</a>
+        <a href="/proverit-kvartiru/">Проверить квартиру</a>
+        <a href="/proverka-prodavca/">Проверка продавца</a>
+        <a href="/chek-list/">Чек-лист документов</a>
+        <a href="/kalkulyator-rashodov/">Расходы на сделку</a>
+        <a href="/srok-vladeniya/">Срок владения</a>
+        <a href="/shablony/">Шаблоны документов</a>
+        <a href="/soprovozhdenie-sdelki/">Сопровождение сделки</a>
+        <a href="/imushchestvennyj-vychet/">Имущественный вычет</a>
+        <a href="/voprosy-prodavcu/">Вопросы продавцу</a>
+        <a href="/razbory/">Разборы ситуаций</a>
+        <a href="/slovar/">Словарь</a>
+        <a href="/kto-nasleduet/">Кто наследует</a>
+        <a href="/sroki-nasledstva/">Сроки наследства</a>
+        <a href="/notarialnye-rashody-nasledstvo/">Расходы на наследство</a>
+        <a href="/nalog-darenie-nasledstvo/">Налог при дарении</a>
         <a href="/svetofor/">Светофор рисков</a>
         <a href="/kalkulyator-doley/">Калькулятор долей</a>
         <a href="/kalkulyator-ndfl/">Калькулятор НДФЛ</a>
@@ -472,6 +488,7 @@ def render_article(article: dict, by_slug: dict) -> str:
 {footer(False)}
 
   <script src="/script.js" defer></script>
+  <script src="/slovar-tooltip.js" defer></script>
 </body>
 </html>
 """
@@ -580,6 +597,7 @@ def render_index(section: dict, articles: list[dict]) -> str:
 {footer(True)}
 
   <script src="/script.js" defer></script>
+  <script src="/slovar-tooltip.js" defer></script>
 </body>
 </html>
 """
