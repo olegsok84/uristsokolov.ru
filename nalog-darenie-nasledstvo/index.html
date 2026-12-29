@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Налог при дарении и наследстве квартиры</title>
+  <meta name="description" content="Когда наследство и подарок недвижимости не облагаются НДФЛ, и справочный расчёт налога, если даритель не близкий родственник.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://uristsokolov.ru/nalog-darenie-nasledstvo/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/styles.css" as="style">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#183c45">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Налог при дарении и наследстве квартиры">
+  <meta property="og:description" content="Когда наследство и подарок недвижимости не облагаются НДФЛ, и справочный расчёт налога, если даритель не близкий родственник.">
+  <meta property="og:url" content="https://uristsokolov.ru/nalog-darenie-nasledstvo/">
+  <meta property="og:image" content="https://uristsokolov.ru/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://uristsokolov.ru/assets/social-preview.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="На главную">
+        <span class="brand__mark">ЮС</span>
+        <span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Основная навигация" data-nav>
+        <a href="/#services">Услуги</a>
+        <a href="/#process">Как работаю</a>
+        <a href="/#about">Обо мне</a>
+        <a href="/#prices">Цены</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/voprosy/">Вопросы</a>
+        <a href="/poleznoe/">Полезное</a>
+        <a href="/proverit-kvartiru/">Проверить</a>
+        <a href="/svetofor/">Светофор</a>
+        <a href="/kalkulyator-doley/">Доли</a>
+        <a href="/kalkulyator-ndfl/">НДФЛ</a>
+        <a href="/kalkulyator-matkapital/" title="Калькулятор выделения долей по материнскому капиталу">МК</a>
+        <a href="/zapis/" data-zapis-link>Запись</a>
+        <a href="/#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="text-link" href="https://t.me/Juristsokolov" data-goal="click_telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <article class="section article buyer-hero">
+      <div class="container article__wrap">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Налог при дарении и наследстве</span>
+        </nav>
+        <p class="eyebrow">Налоги · дарение и наследство</p>
+        <h1>Налог при дарении и наследстве</h1>
+        <p class="buyer-lead">Наследство квартиры обычно не облагается НДФЛ. Подарок недвижимости облагается, если даритель не член семьи и не близкий родственник. Калькулятор считает ориентир налога. Данные остаются в браузере.</p>
+        <p class="source-note">Данные на 29.12.2026. Наследство — п. 18 ст. 217 НК РФ. Дарение — п. 18.1 ст. 217 НК РФ: освобождение действует, если даритель и одаряемый члены семьи или близкие родственники по Семейному кодексу: супруги, родители и дети, дедушки, бабушки и внуки, полнородные и неполнородные братья и сёстры. С 01.01.2027 закон № 363-ФЗ включает облагаемый подарок в общую шкалу 13–22% вместе с другими доходами. В 2026 году для такого подарка тоже смотрят прогрессивную шкалу основной базы. Деньги в дар между людьми обычно не облагаются. Подробнее о налогах при продаже — в <a href="/kalkulyator-ndfl/">калькуляторе НДФЛ</a>. Итог приблизительный.</p>
+
+        <form class="tool-panel" id="gift-form">
+          <div class="tool-grid">
+            <label class="tool-field">Что получили
+              <select name="kind">
+                <option value="inherit">Наследство</option>
+                <option value="gift">Подарок недвижимости или доли</option>
+              </select>
+            </label>
+            <label class="tool-field">Кто подарил или оставил
+              <select name="rel">
+                <option value="close">Близкий родственник или член семьи</option>
+                <option value="other">Другой человек</option>
+              </select>
+            </label>
+            <label class="tool-field">Стоимость для налога, ₽ <input name="value" inputmode="numeric" placeholder="кадастровая или рыночная"></label>
+            <label class="tool-field">Другие доходы за год, ₽ <input name="other" inputmode="numeric" value="0"></label>
+            <label class="tool-field">Год получения
+              <select name="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+            </label>
+          </div>
+          <div class="tool-actions"><button class="btn" type="submit">Посчитать</button></div>
+        </form>
+        <div class="tool-panel" id="gift-result" hidden>
+          <h2>Ориентир</h2>
+          <p data-gift-main></p>
+          <p class="buyer-note">Для облагаемого подарка налог считают со стоимости имущества. Какую стоимость возьмёт налоговая, зависит от документов. Расчёт приблизительный.</p>
+        </div>
+
+        <aside class="help-calm">
+          <p class="eyebrow">Если нужна помощь</p>
+          <h2>Разобраться вместе</h2>
+          <p>Если даритель не близкий родственник или в документах несколько стоимостей, лучше сверить налог до подачи декларации. Консультация — от 3 000 ₽.</p>
+          <div class="help-calm__actions">
+            <a class="btn" href="/zapis/">Запись на приём</a>
+            <a class="btn btn--secondary" href="/poleznoe/darenie-nedvizhimosti/">Дарение недвижимости</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand brand--footer" href="/"><span class="brand__mark">ЮС</span><span class="brand__text"><strong>Олег Соколов</strong><small>юрист по недвижимости и наследству</small></span></a>
+        <p>Информация на сайте носит справочный характер и не является индивидуальной юридической консультацией. Точные рекомендации возможны после изучения документов и обстоятельств.</p>
+        <div class="footer__contacts">
+          <a data-contact="tel" href="/#contacts"><span data-contact-text="phone"></span></a>
+          <a href="https://t.me/Juristsokolov" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <span class="js-phone">Max: <span data-contact-text="phone"></span></span>
+          <a data-contact="mailto" href="/#contacts"><span data-contact-text="email"></span></a>
+          <noscript><span class="noscript-contacts">Телефон: +7 920 382 95 93 (замените пробелы). Почта: jurist и sokolov, затем @mail.ru.</span></noscript>
+          <span>Кострома · приём по записи и онлайн</span>
+          <span>8:00–18:00, по записи</span>
+          <span class="footer__requisites">Соколов Олег Вячеславович, ИНН 440124298308</span>
+        </div>
+      </div>
+      <nav aria-label="Дополнительная навигация">
+        <a href="/#services">Услуги</a>
+        <a href="/#prices">Цены</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/voprosy/">Вопросы</a>
+        <a href="/poleznoe/">Полезное</a>
+        <a href="/proverit-kvartiru/">Проверить квартиру</a>
+        <a href="/proverka-prodavca/">Проверка продавца</a>
+        <a href="/chek-list/">Чек-лист документов</a>
+        <a href="/kalkulyator-rashodov/">Расходы на сделку</a>
+        <a href="/srok-vladeniya/">Срок владения</a>
+        <a href="/shablony/">Шаблоны документов</a>
+        <a href="/soprovozhdenie-sdelki/">Сопровождение сделки</a>
+        <a href="/svetofor/">Светофор рисков</a>
+        <a href="/kalkulyator-doley/">Калькулятор долей</a>
+        <a href="/kalkulyator-ndfl/">Калькулятор НДФЛ</a>
+        <a href="/kalkulyator-matkapital/">Калькулятор маткапитала</a>
+        <a href="/zapis/" data-zapis-link>Запись</a>
+        <a href="/privacy/">Политика персональных данных</a>
+        <a href="/soglasie/">Согласие на обработку персональных данных</a>
+        <button type="button" class="footer-cookie" data-cookie-open>Настройки cookie</button>
+      </nav>
+      <div class="footer__legal">
+        <p>© <span data-year></span> Олег Соколов. Все права защищены.</p>
+        <p>Кострома · приём по записи и онлайн</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+  <script>
+    (function () {
+      const form = document.getElementById('gift-form');
+      const box = document.getElementById('gift-result');
+      function num(name) {
+        const n = Number(String(form.elements[name].value || '0').replace(/\s/g, '').replace(',', '.'));
+        return isFinite(n) && n > 0 ? n : 0;
+      }
+      function money(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+      function tax(base) {
+        const brackets = [[2400000, 0.13], [5000000, 0.15], [20000000, 0.18], [50000000, 0.20], [Infinity, 0.22]];
+        let left = Math.max(0, base), prev = 0, sum = 0;
+        for (const [up, rate] of brackets) {
+          const chunk = Math.min(left, up - prev);
+          if (chunk <= 0) break;
+          sum += chunk * rate;
+          left -= chunk;
+          prev = up;
+        }
+        return sum;
+      }
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const kind = form.elements.kind.value;
+        const rel = form.elements.rel.value;
+        const value = num('value');
+        const other = num('other');
+        let text;
+        if (kind === 'inherit') {
+          text = 'Получение наследства обычно не облагается НДФЛ, независимо от родства. Налог может появиться позже, если наследник продаст имущество раньше минимального срока.';
+        } else if (rel === 'close') {
+          text = 'Подарок недвижимости от члена семьи или близкого родственника обычно не облагается НДФЛ.';
+        } else {
+          const totalTax = tax(other + value) - tax(other);
+          text = 'Подарок от человека, который не входит в круг близких родственников, обычно облагается НДФЛ. При указанных доходах ориентир налога с подарка — ' + money(totalTax) + '. Ставка зависит от суммы всех таких доходов за год: 13–22%.';
+        }
+        document.querySelector('[data-gift-main]').textContent = text;
+        box.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
