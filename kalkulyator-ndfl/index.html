@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Калькулятор НДФЛ при продаже недвижимости в РФ (актуально на 2026 год)</title>
-  <meta name="description" content="Справочный расчёт НДФЛ при продаже квартиры, дома или доли в 2026 году: срок владения, кадастровый минимум, вычеты и ставка. Считает в браузере, данные никуда не отправляются.">
+  <title>Калькулятор НДФЛ при продаже недвижимости в РФ (2026 и 2027 годы)</title>
+  <meta name="description" content="Справочный расчёт НДФЛ при продаже квартиры, дома или доли: срок владения, кадастровый минимум, вычеты и ставка. В 2026 году — 13% и 15%, с 2027 года ставка зависит от всех доходов за год. Считает в браузере, данные никуда не отправляются.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://uristsokolov.ru/kalkulyator-ndfl/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#183c45">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Калькулятор НДФЛ при продаже недвижимости в РФ (актуально на 2026 год)">
-  <meta property="og:description" content="Срок владения, кадастровый минимум, вычеты и налог. Расчёт остаётся в браузере.">
+  <meta property="og:title" content="Калькулятор НДФЛ при продаже недвижимости в РФ (2026 и 2027 годы)">
+  <meta property="og:description" content="Срок владения, кадастровый минимум, вычеты и налог. В 2026 году ставка 13% или 15%, с 2027 года она зависит от всех доходов за год. Расчёт остаётся в браузере.">
   <meta property="og:url" content="https://uristsokolov.ru/kalkulyator-ndfl/">
   <meta property="og:image" content="https://uristsokolov.ru/assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,8 +26,8 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "Калькулятор НДФЛ при продаже недвижимости в РФ (актуально на 2026 год)",
-      "description": "Справочный расчёт НДФЛ при продаже недвижимости: минимальный срок владения, кадастровый минимум, имущественные вычеты и ставка. Считает в браузере, данные никуда не отправляются.",
+      "name": "Калькулятор НДФЛ при продаже недвижимости в РФ (2026 и 2027 годы)",
+      "description": "Справочный расчёт НДФЛ при продаже недвижимости: минимальный срок владения, кадастровый минимум, имущественные вычеты и ставка. В 2026 году ставка 13% или 15%, с 2027 года она зависит от всех доходов за год. Считает в браузере, данные никуда не отправляются.",
       "url": "https://uristsokolov.ru/kalkulyator-ndfl/",
       "inLanguage": "ru",
       "isAccessibleForFree": true,
@@ -112,9 +112,9 @@
           <span aria-hidden="true">/</span>
           <span aria-current="page">Калькулятор НДФЛ</span>
         </nav>
-        <p class="eyebrow">Налоги · 2026</p>
-        <h1>Калькулятор НДФЛ при продаже недвижимости в РФ (актуально на 2026 год)</h1>
-        <p>Я собрал справочный расчёт налога при продаже квартиры, дома, доли или нежилого объекта. Калькулятор смотрит срок владения, кадастровый минимум, вычеты и ставку по правилам, которые действуют в 2026 году.</p>
+        <p class="eyebrow">Налоги · 2026 и 2027</p>
+        <h1>Калькулятор НДФЛ при продаже недвижимости в РФ (2026 и 2027 годы)</h1>
+        <p>Я собрал справочный расчёт налога при продаже квартиры, дома, доли или нежилого объекта. Калькулятор смотрит срок владения, кадастровый минимум, вычеты и ставку. Для дохода 2026 года ставка 13% или 15% считается по базе продажи. С 2027 года доход от продажи входит в общую совокупность налоговых баз, и ставка от 13% до 22% зависит от всех доходов за год.</p>
         <p>Суммы и даты остаются в браузере. Я не отправляю эти данные и не сохраняю их на сайте. Не вводите ФИО, телефон и адрес объекта.</p>
         <p class="calc-disclaimer">Расчёт справочный. На налог влияют документы, другие доходы за год и региональные правила — итог стоит проверить до сделки. Подробный разбор — в статье <a href="/poleznoe/nalogi-pri-prodazhe/">о налогах при продаже</a>.</p>
       </div>
@@ -194,6 +194,21 @@
               </label>
             </div>
             <p class="ndfl-hint">Дату продажи можно указать будущую — калькулятор покажет, сколько ждать до освобождения.</p>
+            <label class="ndfl-field">Год продажи (получения дохода)
+              <select name="incomeYear">
+                <option value="2026">2026</option>
+                <option value="2027" selected>2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+                <option value="2031">2031</option>
+                <option value="2032">2032</option>
+                <option value="2033">2033</option>
+                <option value="2034">2034</option>
+                <option value="2035">2035</option>
+              </select>
+            </label>
+            <p class="ndfl-hint">В 2026 году ставку считают только по доходу от продажи: 13% до 2 400 000 ₽ и 15% с превышения. С 2027 года ставка зависит от всех доходов за год.</p>
             <div id="continuous-wrap">
               <label class="ndfl-check">
                 <input type="checkbox" name="continuous" checked>
@@ -237,6 +252,12 @@
               <input class="js-money" type="text" name="expenses" inputmode="numeric" placeholder="необязательно">
             </label>
             <p class="ndfl-hint">ДКП или ДДУ, либо расходы дарителя или наследодателя, если их раньше не учитывали.</p>
+            <div id="other-income-wrap">
+              <label class="ndfl-field">Другие доходы за год (зарплата и прочее), ₽
+                <input class="js-money" type="text" name="otherIncome" value="0" inputmode="numeric" placeholder="0">
+              </label>
+              <p class="ndfl-hint">Это другие налогооблагаемые доходы продавца за тот же год. Они не увеличивают базу продажи, но с 2027 года влияют на ставку.</p>
+            </div>
             <div id="buy-wrap">
               <label class="ndfl-check">
                 <input type="checkbox" name="buyDeductionOn">
