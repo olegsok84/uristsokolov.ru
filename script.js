@@ -137,6 +137,7 @@
       ['/voprosy/zadatok-ili-avans/', 'Задаток или аванс'],
       ['/voprosy/pokupka-u-pozhilogo-prodavca/', 'Покупка у пожилого продавца'],
       ['/voprosy/prodazha-po-doverennosti/', 'Квартиру продают по доверенности'],
+      ['/proverit-kvartiru/', 'Проверить квартиру: порядок шагов'],
       ['/svetofor/', 'Светофор рисков'],
       ['/kalkulyator-ndfl/', 'Калькулятор НДФЛ при продаже'],
       ['/chek-list/', 'Чек-лист документов']
