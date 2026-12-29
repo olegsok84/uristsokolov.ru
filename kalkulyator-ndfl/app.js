@@ -192,6 +192,71 @@
     return Math.round(312000 + (taxBase - 2400000) * 0.15);
   }
 
+  var PROGRESSIVE_BRACKETS = [
+    { upTo: 2400000, rate: 0.13 },
+    { upTo: 5000000, rate: 0.15 },
+    { upTo: 20000000, rate: 0.18 },
+    { upTo: 50000000, rate: 0.20 },
+    { upTo: Infinity, rate: 0.22 }
+  ];
+
+  function parseIncomeYear(value) {
+    var n = Number(String(value === undefined || value === null || value === '' ? 2027 : value).trim());
+    if (!isFinite(n)) return 2027;
+    n = Math.round(n);
+    if (n < 2026) return 2026;
+    return n;
+  }
+
+  function progressiveTax(income) {
+    if (income <= 0) return 0;
+    var tax = 0;
+    var prev = 0;
+    for (var i = 0; i < PROGRESSIVE_BRACKETS.length; i++) {
+      var bracket = PROGRESSIVE_BRACKETS[i];
+      var slice = Math.min(income, bracket.upTo) - prev;
+      if (slice > 0) tax += slice * bracket.rate;
+      if (income <= bracket.upTo) break;
+      prev = bracket.upTo;
+    }
+    return Math.round(tax);
+  }
+
+  function saleTax2027(saleBase, otherIncome) {
+    var other = Math.max(0, otherIncome || 0);
+    var base = Math.max(0, saleBase || 0);
+    return Math.max(0, progressiveTax(other + base) - progressiveTax(other));
+  }
+
+  function saleBracketParts(saleBase, otherIncome) {
+    var start = Math.max(0, otherIncome || 0);
+    var end = start + Math.max(0, saleBase || 0);
+    var parts = [];
+    var prev = 0;
+    for (var i = 0; i < PROGRESSIVE_BRACKETS.length; i++) {
+      var bracket = PROGRESSIVE_BRACKETS[i];
+      var from = Math.max(start, prev);
+      var to = Math.min(end, bracket.upTo);
+      if (to > from) {
+        parts.push({
+          amount: to - from,
+          rate: bracket.rate
+        });
+      }
+      if (end <= bracket.upTo) break;
+      prev = bracket.upTo;
+    }
+    return parts;
+  }
+
+  function formatSaleBrackets(parts, tax) {
+    if (!parts.length) return 'Налог с продажи = 0 ₽.';
+    var expr = parts.map(function (part) {
+      return formatMoneyPlain(part.amount) + ' × ' + Math.round(part.rate * 100) + '%';
+    }).join(' + ');
+    return 'Налог с продажи по ступеням, в которые попала база продажи: ' + expr + ' = ' + formatMoneyPlain(tax) + '.';
+  }
+
   function defaultInput() {
     return {
       propertyType: 'residential',
@@ -210,7 +275,9 @@
       regionalCoeff: 0.7,
       expenses: '',
       buyDeductionOn: false,
-      buyDeduction: '2000000'
+      buyDeduction: '2000000',
+      incomeYear: 2027,
+      otherIncome: '0'
     };
   }
 
@@ -257,6 +324,21 @@
     if (String(input.expenses || '').trim() && expenses === null) {
       errors.push('Расходы на покупку: введите сумму в рублях или оставьте поле пустым.');
       expenses = 0;
+    }
+    var incomeYear = parseIncomeYear(input.incomeYear);
+    var progressiveYear = incomeYear >= 2027;
+    var otherIncomeRaw = String(input.otherIncome === undefined || input.otherIncome === null ? '' : input.otherIncome).trim();
+    var otherIncome = 0;
+    if (progressiveYear && resident) {
+      if (!otherIncomeRaw) {
+        otherIncome = 0;
+      } else {
+        otherIncome = parseMoney(input.otherIncome);
+        if (otherIncome === null) {
+          errors.push('Другие доходы за год: введите сумму в рублях или оставьте 0.');
+          otherIncome = 0;
+        }
+      }
     }
     var buyOn = residential && resident && !!input.buyDeductionOn;
     var buyDeduction = 0;
@@ -346,19 +428,32 @@
     } else {
       reason = 'standard';
       taxBase = Math.max(0, taxableIncome - bestDeduction - buyDeduction);
-      tax = residentTax(taxBase);
       var threshold = residential ? 1000000 : 250000;
-      need3ndfl = !(tax === 0 && salePrice <= threshold && cadastralFloor <= threshold);
-      if (tax === 0 && (salePrice > threshold || cadastralFloor > threshold)) need3ndfl = true;
       formula = [
         'Доход для налога: max(цена договора ' + formatMoneyPlain(salePrice) + ', кадастровый минимум ' + formatMoneyPlain(cadastralFloor) + ') = ' + formatMoneyPlain(taxableIncome) + '.',
         'Вычет: фиксированный ' + formatMoneyPlain(fixedDeduction) + ' или расходы ' + formatMoneyPlain(expenses || 0) + '. Берём большее — ' + formatMoneyPlain(bestDeduction) + (deductionKind === 'expenses' ? ' (расходы)' : ' (фиксированный вычет)') + '.',
         buyDeduction ? 'Неиспользованный вычет на покупку жилья: ' + formatMoneyPlain(buyDeduction) + '.' : 'Вычет на покупку жилья в этом расчёте не применяется.',
-        'Налоговая база = max(0, ' + formatMoneyPlain(taxableIncome) + ' − ' + formatMoneyPlain(bestDeduction) + (buyDeduction ? ' − ' + formatMoneyPlain(buyDeduction) : '') + ') = ' + formatMoneyPlain(taxBase) + '.',
-        taxBase <= 2400000
-          ? 'Налог = ' + formatMoneyPlain(taxBase) + ' × 13% = ' + formatMoneyPlain(tax) + ' (база не больше 2 400 000 ₽).'
-          : 'Налог = 312 000 ₽ + (' + formatMoneyPlain(taxBase) + ' − 2 400 000 ₽) × 15% = ' + formatMoneyPlain(tax) + '.'
+        'Налоговая база = max(0, ' + formatMoneyPlain(taxableIncome) + ' − ' + formatMoneyPlain(bestDeduction) + (buyDeduction ? ' − ' + formatMoneyPlain(buyDeduction) : '') + ') = ' + formatMoneyPlain(taxBase) + '.'
       ];
+      if (progressiveYear) {
+        tax = saleTax2027(taxBase, otherIncome);
+        var combined = otherIncome + taxBase;
+        var taxOnCombined = progressiveTax(combined);
+        var taxOnOther = progressiveTax(otherIncome);
+        formula.push('С 2027 года ставка зависит от всех доходов за год. Базу продажи считают отдельно: вычет и расходы уменьшают только её.');
+        formula.push(otherIncome
+          ? 'Другие доходы за год: ' + formatMoneyPlain(otherIncome) + '. Для ставки складывают базы: ' + formatMoneyPlain(otherIncome) + ' + ' + formatMoneyPlain(taxBase) + ' = ' + formatMoneyPlain(combined) + '.'
+          : 'Другие доходы за год не указаны, в расчёте они равны 0 ₽. Если есть зарплата или иной доход, ставка может стать выше.');
+        formula.push('Налог с продажи = налог(' + formatMoneyPlain(combined) + ') − налог(' + formatMoneyPlain(otherIncome) + ') = ' + formatMoneyPlain(taxOnCombined) + ' − ' + formatMoneyPlain(taxOnOther) + ' = ' + formatMoneyPlain(tax) + '.');
+        formula.push(formatSaleBrackets(saleBracketParts(taxBase, otherIncome), tax));
+      } else {
+        tax = residentTax(taxBase);
+        formula.push(taxBase <= 2400000
+          ? 'Налог = ' + formatMoneyPlain(taxBase) + ' × 13% = ' + formatMoneyPlain(tax) + ' (база не больше 2 400 000 ₽).'
+          : 'Налог = 312 000 ₽ + (' + formatMoneyPlain(taxBase) + ' − 2 400 000 ₽) × 15% = ' + formatMoneyPlain(tax) + '.');
+      }
+      need3ndfl = !(tax === 0 && salePrice <= threshold && cadastralFloor <= threshold);
+      if (tax === 0 && (salePrice > threshold || cadastralFloor > threshold)) need3ndfl = true;
     }
 
     var saleYear = sale ? sale.y : new Date().getFullYear();
@@ -417,6 +512,9 @@
       reason: reason,
       need3ndfl: need3ndfl,
       formula: formula,
+      incomeYear: incomeYear,
+      otherIncome: progressiveYear && resident ? otherIncome : 0,
+      progressiveYear: progressiveYear,
       saleYear: saleYear,
       deadline3ndfl: '30 апреля ' + (saleYear + 1) + ' г.',
       deadlinePay: '15 июля ' + (saleYear + 1) + ' г.',
@@ -429,7 +527,7 @@
 
   function resultText(result, input) {
     var lines = [
-      'Калькулятор НДФЛ при продаже недвижимости в РФ (актуально на 2026 год)',
+      'Калькулятор НДФЛ при продаже недвижимости в РФ (2026 и 2027 годы)',
       'Справочный расчёт, не налоговая консультация.',
       '',
       'Налог: ' + formatMoneyPlain(result.tax),
@@ -475,7 +573,11 @@
     resultText: resultText,
     reasonLabel: reasonLabel,
     isoToday: isoToday,
-    residentTax: residentTax
+    residentTax: residentTax,
+    progressiveTax: progressiveTax,
+    saleTax2027: saleTax2027,
+    saleBracketParts: saleBracketParts,
+    parseIncomeYear: parseIncomeYear
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -523,7 +625,9 @@
       regionalCoeff: form.regionalCoeff.value,
       expenses: form.expenses.value,
       buyDeductionOn: form.buyDeductionOn.checked,
-      buyDeduction: form.buyDeduction.value
+      buyDeduction: form.buyDeduction.value,
+      incomeYear: form.incomeYear ? form.incomeYear.value : 2027,
+      otherIncome: form.otherIncome ? form.otherIncome.value : '0'
     };
   }
 
@@ -539,6 +643,7 @@
     setHidden($('#family-step', form), !residential);
     setHidden($('#buy-wrap', form), !(residential && result.resident));
     setHidden($('#buy-amount', form), !(residential && result.resident && form.buyDeductionOn.checked));
+    setHidden($('#other-income-wrap', form), !(result.progressiveYear && result.resident));
     setHidden($('#share-mode', form), !result.sharePartial);
     setHidden($('#family-conditions', form), !form.familyToggle.checked);
     $('#acq-hint', form).textContent = result.acquisitionHint;
@@ -641,7 +746,11 @@
     html += '<p class="ndfl-cta__price">Консультация — от 3 000 ₽</p>';
     html += '<a class="btn" href="/zapis/">Записаться</a>';
     html += '</aside>';
-    html += '<p class="ndfl-disclaimer">Расчёт справочный и не заменяет проверку документов. Калькулятор не учитывает другие доходы за год, региональное уменьшение срока владения, продажу имущества в предпринимательской деятельности и особые ставки. Итог сверяйте с действующей редакцией НК РФ.</p>';
+    html += '<p class="ndfl-disclaimer">Расчёт справочный и не заменяет проверку документов. ' +
+      (result.progressiveYear && result.resident
+        ? 'Для 2027 года и позже калькулятор учитывает указанные другие доходы только чтобы выбрать ставку. '
+        : 'Для 2026 года калькулятор считает ставку только по доходу от продажи и не учитывает другие доходы за год. ') +
+      'Калькулятор не учитывает региональное уменьшение срока владения, продажу имущества в предпринимательской деятельности и особые ставки. Итог сверяйте с действующей редакцией НК РФ.</p>';
 
     panel.innerHTML = html;
     panel.setAttribute('data-reason', result.reason);
@@ -669,6 +778,8 @@
     if (!form.share.value) form.share.value = '100%';
     if (!form.regionalCoeff.value) form.regionalCoeff.value = '0.7';
     if (!form.buyDeduction.value) form.buyDeduction.value = '2 000 000';
+    if (form.incomeYear && !form.incomeYear.value) form.incomeYear.value = '2027';
+    if (form.otherIncome && !String(form.otherIncome.value || '').trim()) form.otherIncome.value = '0';
 
     form.addEventListener('input', function (e) {
       var t = e.target;
