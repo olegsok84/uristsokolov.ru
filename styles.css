@@ -445,11 +445,19 @@ html:not(.js) .contact-cards .noscript-contacts { display: none; }
 .registry-card p { margin-top: 8px; color: #405155; }
 .registry-card a.ext { color: var(--brand); font-weight: 800; }
 .if-found { margin-top: 10px; padding: 12px 14px; background: var(--paper-soft); border-radius: 14px; }
-.summary-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.summary-table { width: 100%; min-width: 0; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
+.summary-table th, .summary-table td { overflow-wrap: anywhere; }
 .summary-table th, .summary-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .summary-table th { color: var(--muted); font-size: 13px; }
 .summary-table td:last-child, .summary-table th:last-child { text-align: right; white-space: normal; }
 .tool-panel .table-wrap { overflow-x: auto; }
+@media (max-width: 680px) {
+  .summary-table, .summary-table tbody, .summary-table tr, .summary-table td { display: block; width: 100%; }
+  .summary-table thead { display: none; }
+  .summary-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .summary-table td { border: 0; padding: 2px 12px; }
+  .summary-table td:last-child { text-align: left; font-weight: 800; }
+}
 .check-group { margin-top: 18px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
 .check-group h2 { max-width: none; margin: 0 0 8px; font-size: 1.15rem; }
 .missing-box { margin-top: 16px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
